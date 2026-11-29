@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<title>[Bug]: agy acp --agent &lt;custom-agent&gt; consumes 4x Gemini quota per token in 1.5.17 vs 1.5.16 - AI热点快照</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:#f8f9fa;color:#1a1a2e;line-height:1.8;min-height:100vh}
+.top-bar{background:#fff;border-bottom:1px solid #e5e7eb;padding:10px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10}
+.top-bar .logo{font-size:14px;font-weight:700;color:#0d9488}
+.top-bar .sep{color:#d1d5db}
+.top-bar .source{font-size:13px;color:#6b7280}
+.top-bar .back{margin-left:auto;font-size:13px;color:#0d9488;text-decoration:none}
+.top-bar .back:hover{text-decoration:underline}
+.container{max-width:760px;margin:0 auto;padding:40px 24px 80px}
+.article-title{font-size:1.8rem;font-weight:700;line-height:1.35;margin-bottom:16px;color:#1a1a2e}
+.article-meta{display:flex;flex-wrap:wrap;gap:16px;padding-bottom:20px;margin-bottom:28px;border-bottom:1px solid #e5e7eb;font-size:14px;color:#6b7280}
+.article-meta a{color:#0d9488;text-decoration:none}
+.article-meta a:hover{text-decoration:underline}
+.article-body{font-size:16.5px;line-height:1.85;color:#1f2937}
+.article-body p{margin-bottom:1.2em;text-align:justify}
+.article-body h1,.article-body h2,.article-body h3{font-size:1.25em;font-weight:700;margin:1.6em 0 0.6em;color:#1a1a2e}
+.article-body a{color:#0d9488}
+.article-body pre,.article-body code{background:#f1f5f9;border-radius:4px;font-size:0.9em}
+.article-body pre{padding:16px;overflow-x:auto;margin:1em 0}
+.article-body code{padding:2px 6px}
+.article-body blockquote{border-left:3px solid #0d9488;padding-left:16px;color:#4b5563;margin:1em 0}
+.article-body ul,.article-body ol{padding-left:1.6em;margin-bottom:1em}
+.article-body li{margin-bottom:0.4em}
+.article-body figure{margin:1.2em 0}
+.article-body figcaption{font-size:13px;color:#9ca3af;text-align:center;margin-top:6px}
+.footer{margin-top:48px;padding-top:20px;border-top:1px solid #e5e7eb;font-size:13px;color:#9ca3af;text-align:center}
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <a class="back" href="../" style="font-size:13px;color:#6b7280;text-decoration:none">← 日报首页</a>
+  <span class="sep">|</span>
+  <span class="logo">AI热点快照</span>
+  <span class="sep">|</span>
+  <span class="source">GitHub</span>
+  <a class="back" href="https://github.com/google-antigravity/antigravity-cli/issues/1890" target="_blank" rel="noopener noreferrer">查看原文 ↗</a>
+</div>
+<div class="container">
+  <h1 class="article-title">[Bug]: agy acp --agent &lt;custom-agent&gt; consumes 4x Gemini quota per token in 1.5.17 vs 1.5.16</h1>
+  <div class="article-meta">
+    <span>作者: mascarenhas</span>
+    <span>来源: GitHub</span>
+    <span>快照日期: 2026-11-29</span>
+  </div>
+  <div class="article-body"><div><div><h2>Description</h2><div><div><p><a href="https://github.com/mascarenhas" target="_blank" rel="noopener noreferrer nofollow"></a></p></div><div><div><h3>Antigravity CLI Version</h3>
+<p>1.5.17 (regressed vs 1.5.16)</p>
+<h3>Environment Context</h3>
+<ul>
+<li><strong>OS:</strong> Linux x86_64 (Fedora 45)</li>
+<li><strong>Shell:</strong> bash</li>
+<li><strong>Terminal Emulator:</strong> not applicable (reproduced via headless <code>agy acp</code> stdio client)</li>
+<li><strong>Runtime Version:</strong> Antigravity CLI 1.5.16 vs 1.5.17 (consumer OAuth plan, Gemini Models)</li>
+<li><strong>Hardware Details:</strong> x86_64 desktop, single isolated process per run (no concurrent sessions)</li>
+</ul>
+<h3>Steps to Reproduce</h3>
+<p><strong>Summary</strong></p>
+<p>Starting in <code>agy</code> <strong>1.5.17</strong>, running <code>agy acp --agent &lt;custom-agent&gt;</code> consumes <strong>exactly 4.00× Gemini weekly and 5-hour quota per token</strong> compared to <strong>1.5.16</strong> on the exact same custom agent, model, and prompt. On the default agent (<code>agy acp</code> without <code>--agent</code>), 1.5.16 and 1.5.17 consume the exact same quota per token. Nothing in the 1.5.17 release notes mentions a 4× multiplier for custom agents.</p>
+<p><strong>Minimal reproduction</strong></p>
+<ol>
+<li>Create an empty directory with a <code>.git/</code> folder and a minimal custom agent (no tools, minimal 1-line prompt) at <code>.agents/agents/notools-custom.md</code>:
+<div><pre><span>---</span>
+<span>name</span>: <span>notools-custom</span>
+<span>description</span>: <span>Minimal custom agent with no tools</span>
+<span>mainAgent</span>: <span>true</span>
+<span>subagent</span>: <span>false</span>
+<span>tools</span>: <span>[]</span>
+<span>inheritCustomizations</span>: <span>false</span>
+<span>excludeDefaultComponents</span>: <span>true</span>
+<span>---</span>
+You are a terse assistant. Answer directly.</pre></div>
+</li>
+<li>Check baseline quota until two consecutive reads agree:
+<div><pre>AGY_CLI_DISABLE_AUTO_UPDATE=1 agy -p <span><span>"</span>/usage<span>"</span></span> --output-format json</pre></div>
+Record <code>remaining_fraction</code> for <code>gemini-weekly</code> and <code>gemini-5h</code> under <code>Gemini Models</code>.</li>
+<li>Run one turn against <code>agy acp --agent notools-custom</code> with <code>Gemini 4 Neon (XHigh)</code> using a minimal stdio ACP client (<code>initialize</code> → <code>authenticate</code> → <code>session/new</code> with <code>mcpServers: []</code> and no <code>_meta</code> → <code>session/set_model</code> → <code>session/prompt</code>, then exit):
+<div><pre><span>import</span> <span>json</span>, <span>os</span>, <span>subprocess</span>, <span>sys</span>, <span>threading</span>
+
+<span>binary</span>, <span>work</span>, <span>prompt</span> <span>=</span> <span>sys</span>.<span>argv</span>[<span>1</span>], <span>sys</span>.<span>argv</span>[<span>2</span>], <span>sys</span>.<span>argv</span>[<span>3</span>]
+<span>extra</span> <span>=</span> <span>sys</span>.<span>argv</span>[<span>4</span>:]  <span># e.g. ["--agent", "notools-custom"]</span>
+<span>proc</span> <span>=</span> <span>subprocess</span>.<span>Popen</span>(
+    [<span>binary</span>, <span>"acp"</span>, <span>*</span><span>extra</span>], <span>cwd</span><span>=</span><span>work</span>,
+    <span>env</span><span>=</span>{<span>**</span><span>os</span>.<span>environ</span>, <span>"AGY_CLI_DISABLE_AUTO_UPDATE"</span>: <span>"1"</span>},
+    <span>stdin</span><span>=</span><span>subprocess</span>.<span>PIPE</span>, <span>stdout</span><span>=</span><span>subprocess</span>.<span>PIPE</span>, <span>stderr</span><span>=</span><span>subprocess</span>.<span>DEVNULL</span>,
+    <span>text</span><span>=</span><span>True</span>, <span>bufsize</span><span>=</span><span>1</span>,
+)
+<span>results</span>, <span>lock</span>, <span>nid</span> <span>=</span> {}, <span>threading</span>.<span>Condition</span>(), [<span>0</span>]
+
+<span>def</span> <span>send</span>(<span>obj</span>):
+    <span>proc</span>.<span>stdin</span>.<span>write</span>(<span>json</span>.<span>dumps</span>(<span>obj</span>) <span>+</span> <span>"<span>\n</span>"</span>)
+    <span>proc</span>.<span>stdin</span>.<span>flush</span>()
+
+<span>def</span> <span>req</span>(<span>method</span>, <span>params</span>):
+    <span>nid</span>[<span>0</span>] <span>+=</span> <span>1</span>
+    <span>rid</span> <span>=</span> <span>nid</span>[<span>0</span>]
+    <span>send</span>({<span>"jsonrpc"</span>: <span>"2.0"</span>, <span>"id"</span>: <span>rid</span>, <span>"method"</span>: <span>method</span>, <span>"params"</span>: <span>params</span>})
+    <span>with</span> <span>lock</span>:
+        <span>while</span> <span>rid</span> <span><span>not</span> <span>in</span></span> <span>results</span>:
+            <span>lock</span>.<span>wait</span>(<span>timeout</span><span>=</span><span>300</span>)
+        <span>return</span> <span>results</span>.<span>pop</span>(<span>rid</span>)
+
+<span>def</span> <span>reader</span>():
+    <span>for</span> <span>line</span> <span>in</span> <span>proc</span>.<span>stdout</span>:
+        <span>msg</span> <span>=</span> <span>json</span>.<span>loads</span>(<span>line</span>)
+        <span>if</span> <span>"method"</span> <span>in</span> <span>msg</span> <span>and</span> <span>"id"</span> <span>in</span> <span>msg</span>:
+            <span>send</span>({<span>"jsonrpc"</span>: <span>"2.0"</span>, <span>"id"</span>: <span>msg</span>[<span>"id"</span>], <span>"error"</span>: {<span>"code"</span>: <span>-</span><span>32601</span>, <span>"message"</span>: <span>"unsupported"</span>}})
+        <span>elif</span> <span>"id"</span> <span>in</span> <span>msg</span>:
+            <span>with</span> <span>lock</span>:
+                <span>results</span>[<span>msg</span>[<span>"id"</span>]] <span>=</span> <span>msg</span>
+                <span>lock</span>.<span>notify_all</span>()
+
+<span>threading</span>.<span>Thread</span>(<span>target</span><span>=</span><span>reader</span>, <span>daemon</span><span>=</span><span>True</span>).<span>start</span>()
+<span>try</span>:
+    <span>init</span> <span>=</span> <span>req</span>(<span>"initialize"</span>, {<span>"protocolVersion"</span>: <span>1</span>, <span>"clientCapabilities"</span>: {<span>"fs"</span>: {<span>"readTextFile"</span>: <span>False</span>, <span>"writeTextFile"</span>: <span>False</span>}, <span>"terminal"</span>: <span>False</span>}})
+    <span>methods</span> <span>=</span> (<span>init</span>.<span>get</span>(<span>"result"</span>) <span>or</span> {}).<span>get</span>(<span>"authMethods"</span>) <span>or</span> []
+    <span>if</span> <span>methods</span>:
+        <span>req</span>(<span>"authenticate"</span>, {<span>"methodId"</span>: <span>methods</span>[<span>0</span>][<span>"id"</span>]})
+    <span>res</span> <span>=</span> <span>req</span>(<span>"session/new"</span>, {<span>"cwd"</span>: <span>work</span>, <span>"mcpServers"</span>: []})[<span>"result"</span>]
+    <span>sid</span> <span>=</span> <span>res</span>[<span>"sessionId"</span>]
+    <span>pick</span> <span>=</span> <span>next</span>(<span>m</span>[<span>"modelId"</span>] <span>for</span> <span>m</span> <span>in</span> <span>res</span>[<span>"models"</span>][<span>"availableModels"</span>] <span>if</span> <span>"Neon (XHigh)"</span> <span>in</span> <span>m</span>[<span>"name"</span>])
+    <span>req</span>(<span>"session/set_model"</span>, {<span>"sessionId"</span>: <span>sid</span>, <span>"modelId"</span>: <span>pick</span>})
+    <span>req</span>(<span>"session/prompt"</span>, {<span>"sessionId"</span>: <span>sid</span>, <span>"prompt"</span>: [{<span>"type"</span>: <span>"text"</span>, <span>"text"</span>: <span>prompt</span>}]})
+    <span>print</span>(<span>"session:"</span>, <span>sid</span>)
+<span>finally</span>:
+    <span>proc</span>.<span>terminate</span>()
+    <span>proc</span>.<span>wait</span>(<span>timeout</span><span>=</span><span>10</span>)</pre></div>
+Prompt used (with a fresh UUID nonce per run to avoid caching):
+<blockquote>
+<p><code>Nonce &lt;uuid&gt;. List the first 25 prime numbers, give their sum, and state in one sentence why 1 is not prime. Then stop.</code></p>
+</blockquote>
+</li>
+<li>Re-read <code>AGY_CLI_DISABLE_AUTO_UPDATE=1 agy -p "/usage" --output-format json</code> until two consecutive reads agree, and compare the quota delta against the token usage recorded in <code>~/.gemini/antigravity-cli/conversations/&lt;session&gt;.db</code> (<code>gen_metadata</code>).</li>
+<li>Repeat step 2–4 with <code>agy</code> <strong>1.5.16</strong> vs <strong>1.5.17</strong>, and as a control without <code>--agent</code> (default agent).</li>
+</ol>
+<h3>Expected Behavior</h3>
+<p>A custom agent with no tools and a minimal prompt should draw Gemini quota at the same per-token rate in 1.5.17 as in 1.5.16 and as the default agent (~$6.00 API-equivalent per weekly percentage point on Gemini 4 Neon).</p>
+<h3>Actual Behavior / Error Screenshots</h3>
+<p>In 1.5.17, <code>--agent notools-custom</code> draws <strong>exactly 4.00×</strong> the Gemini weekly and 5-hour quota per token compared to 1.5.16 and compared to the default agent in 1.5.17.</p>
+<p>Normalizing each run by native Neon token usage at API rates ($3/M uncached input, $15/M output; 0 cached tokens on fresh sessions):</p>
+<table>
+<thead>
+<tr>
+<th>Run</th>
+<th><code>agy</code> version</th>
+<th><code>agentScript</code></th>
+<th><code>streamGenerateContent</code> calls</th>
+<th>Native Neon tokens (in / out)</th>
+<th>API equiv. ($)</th>
+<th>Weekly Δ (pp)</th>
+<th>5h Δ (pp)</th>
+<th>$/weekly pp</th>
+<th>Relative burn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>agy acp --agent notools-custom</code></td>
+<td>1.5.16</td>
+<td><code>true</code></td>
+<td>2</td>
+<td>740 / 2,441 (2,307 thinking + 134 resp.)</td>
+<td>$0.038835</td>
+<td>0.006470 pp</td>
+<td>0.025886 pp</td>
+<td><strong>$6.0022</strong></td>
+<td>1.00×</td>
+</tr>
+<tr>
+<td><code>agy acp --agent notools-custom</code></td>
+<td>1.5.17</td>
+<td><code>true</code></td>
+<td>2</td>
+<td>737 / 3,066 (2,924 thinking + 142 resp.)</td>
+<td>$0.048201</td>
+<td>0.032133 pp</td>
+<td>0.128532 pp</td>
+<td><strong>$1.5001</strong></td>
+<td><strong>4.001×</strong></td>
+</tr>
+<tr>
+<td><code>agy acp</code> (default agent, run 1)</td>
+<td>1.5.16</td>
+<td><code>false</code></td>
+<td>2</td>
+<td>12,007 / 2,868</td>
+<td>$0.079041</td>
+<td>0.013173 pp</td>
+<td>0.052696 pp</td>
+<td><strong>$6.0004</strong></td>
+<td>1.00×</td>
+</tr>
+<tr>
+<td><code>agy acp</code> (default agent, run 2)</td>
+<td>1.5.16</td>
+<td><code>false</code></td>
+<td>2</td>
+<td>12,009 / 2,741</td>
+<td>$0.077142</td>
+<td>0.012857 pp</td>
+<td>0.051421 pp</td>
+<td><strong>$6.0001</strong></td>
+<td>1.00×</td>
+</tr>
+<tr>
+<td><code>agy acp</code> (default agent, run 1)</td>
+<td>1.5.17</td>
+<td><code>false</code></td>
+<td>2</td>
+<td>12,001 / 3,317</td>
+<td>$0.085758</td>
+<td>0.014293 pp</td>
+<td>0.057173 pp</td>
+<td><strong>$5.9999</strong></td>
+<td>1.00×</td>
+</tr>
+<tr>
+<td><code>agy acp</code> (default agent, run 2)</td>
+<td>1.5.17</td>
+<td><code>false</code></td>
+<td>2</td>
+<td>12,003 / 3,014</td>
+<td>$0.081219</td>
+<td>0.013536 pp</td>
+<td>0.054145 pp</td>
+<td><strong>$6.0001</strong></td>
+<td>1.00×</td>
+</tr>
+</tbody>
+</table>
+<p>Notes:</p>
+<ul>
+<li>This is unrelated to <span><a href="https://github.com/google-antigravity/antigravity-cli/issues/1886" target="_blank" rel="noopener noreferrer nofollow">[Bug]: agy CLI: when the background safety pre-check hits HTTP 429, every tool call is re-reviewed by a larger model and silently drains the plan's 5-hour and weekly quota (about 2.6x normal burn rate)<span> #1886</span></a></span> (safety monitor 429 escalation) and <span><a href="https://github.com/google-antigravity/antigravity-cli/issues/1872" target="_blank" rel="noopener noreferrer nofollow">[Bug]: agy acp 1.5.17 resumes another live process's conversation at startup, and a new session can get that conversation's MCP server<span> #1872</span></a></span>/<span><a href="https://github.com/google-antigravity/antigravity-cli/issues/1884" target="_blank" rel="noopener noreferrer nofollow">[Bug]: 1.5.17 print-mode / concurrent CLI startup auto-resumes live conversations (server.go:5311), causing exponential fork-bomb and  runaway spend<span> #1884</span></a></span> (startup conversation resume): every run used zero tools, made zero safety-monitor calls, logged zero 429s and zero conversation resumes, and made exactly 2 <code>streamGenerateContent</code> calls (title generation + main turn).</li>
+<li>Is this 4× quota weighting for custom agents an unintended regression in 1.5.17, or an intentional (currently undocumented) change?</li>
+</ul>
+<h3>Logs &amp; Configurations</h3>
+<p>Relevant lines from <code>~/.gemini/antigravity-cli/log/acp-server-*.log</code> for the two <code>--agent notools-custom</code> runs:</p>
+<p><strong>1.5.16:</strong></p>
+<div><pre><code>Language server version: 1.5.16
+Creating new cascade trajectory (agentScript=true)
+# Exactly 2 streamGenerateContent calls in the log; 0 monitor calls; 0 resumes.
+</code></pre></div>
+<p><strong>1.5.17:</strong></p>
+<div><pre><code>Language server version: 1.5.17
+Creating new cascade trajectory (agentScript=true)
+# Exactly 2 streamGenerateContent calls in the log; 0 monitor calls; 0 resumes.
+</code></pre></div>
+<p>Agent file (<code>.agents/agents/notools-custom.md</code>):</p>
+<div><pre><span>---</span>
+<span>name</span>: <span>notools-custom</span>
+<span>description</span>: <span>Minimal custom agent with no tools</span>
+<span>mainAgent</span>: <span>true</span>
+<span>subagent</span>: <span>false</span>
+<span>tools</span>: <span>[]</span>
+<span>inheritCustomizations</span>: <span>false</span>
+<span>excludeDefaultComponents</span>: <span>true</span>
+<span>---</span>
+You are a terse assistant. Answer directly.</pre></div></div><div><p><span>Reacted by Brian Grablin, Frank Vitale, sywd1118, sssysy, Lasse Räty, mary, Ievgen Pyrogov, Matias Iseas and Stanisław Pitucha</span></p></div></div></div></div></div></div>
+  <div class="footer">
+    本文由 AI热点监控系统自动抓取 · 内容版权归原作者/网站所有<br>
+    快照仅用于学习交流，如需转载请访问原文
+  </div>
+</div>
+</body>
+</html>
