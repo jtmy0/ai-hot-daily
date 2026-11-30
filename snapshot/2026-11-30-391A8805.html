@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<title>If you want failover to work, use it often - AI热点快照</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:#f8f9fa;color:#1a1a2e;line-height:1.8;min-height:100vh}
+.top-bar{background:#fff;border-bottom:1px solid #e5e7eb;padding:10px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10}
+.top-bar .logo{font-size:14px;font-weight:700;color:#0d9488}
+.top-bar .sep{color:#d1d5db}
+.top-bar .source{font-size:13px;color:#6b7280}
+.top-bar .back{margin-left:auto;font-size:13px;color:#0d9488;text-decoration:none}
+.top-bar .back:hover{text-decoration:underline}
+.container{max-width:760px;margin:0 auto;padding:40px 24px 80px}
+.article-title{font-size:1.8rem;font-weight:700;line-height:1.35;margin-bottom:16px;color:#1a1a2e}
+.article-meta{display:flex;flex-wrap:wrap;gap:16px;padding-bottom:20px;margin-bottom:28px;border-bottom:1px solid #e5e7eb;font-size:14px;color:#6b7280}
+.article-meta a{color:#0d9488;text-decoration:none}
+.article-meta a:hover{text-decoration:underline}
+.article-body{font-size:16.5px;line-height:1.85;color:#1f2937}
+.article-body p{margin-bottom:1.2em;text-align:justify}
+.article-body h1,.article-body h2,.article-body h3{font-size:1.25em;font-weight:700;margin:1.6em 0 0.6em;color:#1a1a2e}
+.article-body a{color:#0d9488}
+.article-body pre,.article-body code{background:#f1f5f9;border-radius:4px;font-size:0.9em}
+.article-body pre{padding:16px;overflow-x:auto;margin:1em 0}
+.article-body code{padding:2px 6px}
+.article-body blockquote{border-left:3px solid #0d9488;padding-left:16px;color:#4b5563;margin:1em 0}
+.article-body ul,.article-body ol{padding-left:1.6em;margin-bottom:1em}
+.article-body li{margin-bottom:0.4em}
+.article-body figure{margin:1.2em 0}
+.article-body figcaption{font-size:13px;color:#9ca3af;text-align:center;margin-top:6px}
+.footer{margin-top:48px;padding-top:20px;border-top:1px solid #e5e7eb;font-size:13px;color:#9ca3af;text-align:center}
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <a class="back" href="../" style="font-size:13px;color:#6b7280;text-decoration:none">← 日报首页</a>
+  <span class="sep">|</span>
+  <span class="logo">AI热点快照</span>
+  <span class="sep">|</span>
+  <span class="source">Benjamin Cane</span>
+  <a class="back" href="https://bencane.com/posts/2026-11-25-failover-often/" target="_blank" rel="noopener noreferrer">查看原文 ↗</a>
+</div>
+<div class="container">
+  <h1 class="article-title">If you want failover to work, use it often</h1>
+  <div class="article-meta">
+    <span>作者: Benjamin Cane</span>
+    <span>来源: Benjamin Cane</span>
+    <span>快照日期: 2026-11-30</span>
+  </div>
+  <div class="article-body"><div><div>
+    <p>There is an old saying about backups: “Your backups are only as good as the last time you restored them.”
+The same applies to failover.</p>
+<p>If you don’t use it frequently enough, it might not work when you need it to.</p>
+<div><h2>Warm Standby Might Look Ready, But Is It?</h2><p><span>#</span></p></div>
+<p>Let’s imagine you've got a warm standby environment.</p>
+<p>The application is running, the infrastructure is provisioned, and health checks are passing.
+Everything looks ready for traffic, right?</p>
+<p>Maybe, maybe not.</p>
+<p>When you start an environment, the application establishes connections to dependencies like databases and caches.
+Everything works fine at startup, but what happens when that environment sits idle for months?</p>
+<p>If you use persistent database connections without appropriate idle timeouts or maximum connection lifetimes, those connections could become stale without your application realizing it.</p>
+<p>When a system is idle, dependencies can change, firewall rules can be modified, and credentials can expire without you knowing.
+Health checks might show the system is working fine, but unless they exercise the same dependencies, network paths, and credentials as real traffic, they might miss important problems.</p>
+<p>So when you finally move production traffic to that environment, you might discover problems that have been sitting there for a long time, undetected.
+It’s never a great feeling finding these problems during an outage.</p>
+<div><h2>Active-Active Isn’t a Silver Bullet</h2><p><span>#</span></p></div>
+<p>The easy answer might be to run active-active.
+Yes, having both environments process traffic avoids most of the scenarios I mentioned in passive environments.</p>
+<p>But distributing your traffic across 2 or more environments doesn’t instantly solve all challenges.</p>
+<p>During normal operations, your traffic is distributed across multiple environments, and everything seems great.
+But what happens when traffic grows?
+Maybe each environment handles its share just fine, but when you fail over, the remaining environment suddenly needs to handle significantly more traffic.
+Can it actually handle that volume?</p>
+<p>You might have planned for this capacity, but having a plan and having it execute in production are two different things.
+I usually see this with teams running three or more environments.
+Their normal failover takes them down to two, but sometimes they unexpectedly need to run on just one.
+And that remaining environment might not be capable of handling the full volume.</p>
+<div><h2>Make Failover Part of Normal Operations</h2><p><span>#</span></p></div>
+<p>These challenges become easier to identify and address when you incorporate failover into normal operations.
+One effective way to do this is to use failover when you make changes.</p>
+<p>Software is constantly changing; you’ve always got a new release coming down the pipeline.
+Why not leverage that as an opportunity to exercise your failover capabilities?</p>
+<p>If your architecture supports it, use your failover mechanism to move traffic away from an environment, deploy and validate your changes, and then move traffic back.</p>
+<p>You just exercised a planned failover.
+Did it work?
+You’ll know pretty quickly whether it did.</p>
+<p>The more frequently you release, the more familiar your operations team becomes with the process.
+The more frequently they use it, the more incentive they have to automate it.
+After all, nobody wants to execute the same complicated procedure every week manually.</p>
+<p>Over time, failover becomes a nothing-burger: automated, well-understood, and something your teams become very comfortable with.
+That is very different from a process used only during emergencies or every X months as an “exercise.”</p>
+<div><h2>Frequent Failover Exposes Architectural Opportunities</h2><p><span>#</span></p></div>
+<p>Regularly using your failover process doesn’t just familiarize people with the process; it also requires you to think about your architecture in a different light.</p>
+<p>If you're going to fail over frequently, then you need to ask yourself:</p>
+<ul>
+<li>What happens to data when I fail over? Is it consistent, or will replication delay create a problem?</li>
+<li>What happens with in-flight traffic? Will it fail, will clients retry, or will it impact users?</li>
+<li>How long does failover actually take? Is that time acceptable?</li>
+</ul>
+<p>When failover is part of your standard operating model, you have to solve these problems or consciously accept the trade-offs.
+This strengthens your platform not just for every change, but also during emergencies.</p>
+<div><h2>Final Thoughts</h2><p><span>#</span></p></div>
+<p>One caveat: using failover during planned changes validates your ability to move traffic, but it doesn’t necessarily validate what happens during an unexpected failure.</p>
+<p>If your system relies on automated failure detection and recovery, you still need to test those mechanisms separately.
+A planned traffic shift and an unexpected failure aren’t the same thing.
+And if you can incorporate automated failure detection and recovery into your regular testing, even better.</p>
+<p>Even if you can’t exercise every failure scenario during normal operations, regularly using your failover mechanisms gives you opportunities to discover problems while you’re still in control.
+If something doesn’t work, you can often move traffic back and figure out what went wrong.</p>
+<p>Finding out your failover has flaws during an emergency is the worst time.
+There is no fail back and figure it out.</p>
+
+  </div></div></div>
+  <div class="footer">
+    本文由 AI热点监控系统自动抓取 · 内容版权归原作者/网站所有<br>
+    快照仅用于学习交流，如需转载请访问原文
+  </div>
+</div>
+</body>
+</html>
