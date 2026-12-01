@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<title>Roc version 0.1.0, eight years in the making - AI热点快照</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:#f8f9fa;color:#1a1a2e;line-height:1.8;min-height:100vh}
+.top-bar{background:#fff;border-bottom:1px solid #e5e7eb;padding:10px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10}
+.top-bar .logo{font-size:14px;font-weight:700;color:#0d9488}
+.top-bar .sep{color:#d1d5db}
+.top-bar .source{font-size:13px;color:#6b7280}
+.top-bar .back{margin-left:auto;font-size:13px;color:#0d9488;text-decoration:none}
+.top-bar .back:hover{text-decoration:underline}
+.container{max-width:760px;margin:0 auto;padding:40px 24px 80px}
+.article-title{font-size:1.8rem;font-weight:700;line-height:1.35;margin-bottom:16px;color:#1a1a2e}
+.article-meta{display:flex;flex-wrap:wrap;gap:16px;padding-bottom:20px;margin-bottom:28px;border-bottom:1px solid #e5e7eb;font-size:14px;color:#6b7280}
+.article-meta a{color:#0d9488;text-decoration:none}
+.article-meta a:hover{text-decoration:underline}
+.article-body{font-size:16.5px;line-height:1.85;color:#1f2937}
+.article-body p{margin-bottom:1.2em;text-align:justify}
+.article-body h1,.article-body h2,.article-body h3{font-size:1.25em;font-weight:700;margin:1.6em 0 0.6em;color:#1a1a2e}
+.article-body a{color:#0d9488}
+.article-body pre,.article-body code{background:#f1f5f9;border-radius:4px;font-size:0.9em}
+.article-body pre{padding:16px;overflow-x:auto;margin:1em 0}
+.article-body code{padding:2px 6px}
+.article-body blockquote{border-left:3px solid #0d9488;padding-left:16px;color:#4b5563;margin:1em 0}
+.article-body ul,.article-body ol{padding-left:1.6em;margin-bottom:1em}
+.article-body li{margin-bottom:0.4em}
+.article-body figure{margin:1.2em 0}
+.article-body figcaption{font-size:13px;color:#9ca3af;text-align:center;margin-top:6px}
+.footer{margin-top:48px;padding-top:20px;border-top:1px solid #e5e7eb;font-size:13px;color:#9ca3af;text-align:center}
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <a class="back" href="../" style="font-size:13px;color:#6b7280;text-decoration:none">← 日报首页</a>
+  <span class="sep">|</span>
+  <span class="logo">AI热点快照</span>
+  <span class="sep">|</span>
+  <span class="source">Hacker News</span>
+  <a class="back" href="https://rtfeldman.com/roc-0.1.0" target="_blank" rel="noopener noreferrer">查看原文 ↗</a>
+</div>
+<div class="container">
+  <h1 class="article-title">Roc version 0.1.0, eight years in the making</h1>
+  <div class="article-meta">
+    
+    <span>来源: Hacker News</span>
+    <span>快照日期: 2026-12-01</span>
+  </div>
+  <div class="article-body"><div><div>
+
+<p>November 30, 2026</p>
+<p>After eight years of development, the <a href="https://roc-lang.org/" target="_blank" rel="noopener noreferrer nofollow">Roc programming language</a> has its first numbered release: <a href="https://www.roc-lang.org/install/" target="_blank" rel="noopener noreferrer nofollow">version 0.1.0</a>!</p>
+<p>There are too many contributors to thank for all their incredible work on the road to this milestone, but I at least want to mention (in alphabetical order) <a href="https://github.com/agu-z" target="_blank" rel="noopener noreferrer nofollow">Agus Zubiaga</a>, <a href="https://github.com/gamebox" target="_blank" rel="noopener noreferrer nofollow">Anthony Bullard</a>, <a href="https://github.com/Anton-4" target="_blank" rel="noopener noreferrer nofollow">Anton-4</a>, <a href="https://github.com/ageron" target="_blank" rel="noopener noreferrer nofollow">Aurélien Geron</a>, <a href="https://github.com/ayazhafiz/" target="_blank" rel="noopener noreferrer nofollow">Ayaz Hafiz</a>, <a href="https://github.com/bhansconnect" target="_blank" rel="noopener noreferrer nofollow">Brendan Hansknecht</a>, <a href="https://github.com/brian-carroll" target="_blank" rel="noopener noreferrer nofollow">Brian Carroll</a>, <a href="https://github.com/folkertdev" target="_blank" rel="noopener noreferrer nofollow">Folkert de Vries</a>, <a href="https://github.com/hasnep" target="_blank" rel="noopener noreferrer nofollow">Hannes</a>, <a href="https://github.com/GW-Jack" target="_blank" rel="noopener noreferrer nofollow">Jack Scully</a>, <a href="https://github.com/jaredramirez" target="_blank" rel="noopener noreferrer nofollow">Jared Ramirez</a>, <a href="https://github.com/jwoudenberg" target="_blank" rel="noopener noreferrer nofollow">Jasper Woudenberg</a>, <a href="https://github.com/JTeeuwissen" target="_blank" rel="noopener noreferrer nofollow">Jelle Teeuwissen</a>, <a href="https://github.com/joshuawarner32" target="_blank" rel="noopener noreferrer nofollow">Josh Warner</a>, <a href="https://github.com/JRI98" target="_blank" rel="noopener noreferrer nofollow">JRI98</a>, <a href="https://github.com/lukewilliamboswell/" target="_blank" rel="noopener noreferrer nofollow">Luke Boswell</a>, <a href="https://github.com/InvisOn" target="_blank" rel="noopener noreferrer nofollow">MagicMan</a>, <a href="https://github.com/niclas-ahden" target="_blank" rel="noopener noreferrer nofollow">Niclas Åhdén</a>, <a href="https://github.com/smores56" target="_blank" rel="noopener noreferrer nofollow">Sam Mohr</a>, <a href="https://github.com/stephdin" target="_blank" rel="noopener noreferrer nofollow">Stephan</a>, and <a href="https://github.com/showell" target="_blank" rel="noopener noreferrer nofollow">Steve Howell</a>.</p>
+<p>Thank you all so much!</p>
+<h2><span>What is Roc?</span></h2>
+<p>Roc is a programming language with the tagline <em>fast, friendly, functional</em>.</p>
+<p>It's designed to <span>build faster than Go</span> and output programs that <a href="https://rtfeldman.com/fp-vs-c" target="_blank" rel="noopener noreferrer nofollow">run nearly as fast as Rust</a>, with <a href="https://www.roc-lang.org/friendly" target="_blank" rel="noopener noreferrer nofollow">user-friendly tooling</a> and a <a href="https://www.roc-lang.org/community" target="_blank" rel="noopener noreferrer nofollow">friendly community</a>, plus <a href="https://rtfeldman.com/fp-vs-c#what-the-performance-gap-buys" target="_blank" rel="noopener noreferrer nofollow">security and reliability guarantees</a> you can't find in any mainstream language today. Roc hasn't achieved all of its goals yet (version 0.1 is not 1.0!) but as you'll see, 0.1.0 has a lot.</p>
+<p>Roc 0.1.0 compiles to standalone binaries (with hot reloading out-the-box) or to WebAssembly, it combines <a href="https://en.wikipedia.org/wiki/Hindley%E2%80%93Milner_type_system" target="_blank" rel="noopener noreferrer nofollow">Hindley-Milner type inference</a> with <span>purity inference</span> and <a href="https://www.roc-lang.org/docs/main/langref/static-dispatch/" target="_blank" rel="noopener noreferrer nofollow">static dispatch</a>, and uses a novel system of <a href="https://www.roc-lang.org/docs/main/langref/platforms/" target="_blank" rel="noopener noreferrer nofollow">platforms and applications</a> to let you build on lower-level languages without a <a href="https://en.wikipedia.org/wiki/Foreign_function_interface" target="_blank" rel="noopener noreferrer nofollow">FFI</a> compromising guarantees.</p>
+<p>I started designing the language in 2018 with a goal of making an <a href="https://elm-lang.org/" target="_blank" rel="noopener noreferrer nofollow">Elm</a>-inspired experience for "the long tail of use cases." Back then, Elm was focused only on user interfaces, although now with <a href="https://acadia.engineering/" target="_blank" rel="noopener noreferrer nofollow">Acadia</a> its scope has expanded—<a href="https://elm-lang.org/" target="_blank" rel="noopener noreferrer nofollow">check it out</a> if you haven't already! Roc has evolved its own character over time, so although the languages still have much in common, there are some obvious differences too.</p>
+<p>I made the first compiler commit in 2019, and <a href="https://www.youtube.com/watch?v=ZnYa99QoznE&amp;t=4793s" target="_blank" rel="noopener noreferrer nofollow">talked about the project publicly in 2020</a>. More contributors got involved then, leading to promising early results that I spoke about <a href="https://youtu.be/vzfy4EKwG_Y?si=viZ7ANe14Q93ub6r" target="_blank" rel="noopener noreferrer nofollow">at Strange Loop 2021</a>. We incorporated research from the <a href="https://koka-lang.github.io/koka/doc/index.html" target="_blank" rel="noopener noreferrer nofollow">Koka</a> and <a href="https://morphic-lang.org/" target="_blank" rel="noopener noreferrer nofollow">Morphic</a> languages, but hit a major architectural problem along the way, <a href="https://shows.acast.com/software-unscripted/episodes/664fde448c77cc0013b3338a" target="_blank" rel="noopener noreferrer nofollow">which I talked about in detail with Ayaz Hafiz in 2024</a>. This led to a 2025 scratch-rewrite of the compiler, which <a href="https://rtfeldman.com/rust-to-zig" target="_blank" rel="noopener noreferrer nofollow">we completed earlier in 2026</a>.</p>
+<p>Many details in the language's design changed over those years, yet the types in the <a href="https://www.roc-lang.org/docs/main/" target="_blank" rel="noopener noreferrer nofollow">standard library</a> still look about how they did in my 2018 sketches. (One of the reasons for holding off on making a numbered release was to set a clear expectation not to expect stability. Things are much more stable these days!)</p>
+<p>There's <span>more detail about language specifics below</span>, as well as a <span>showcase of projects</span> community members have built. But first, some numbers!</p>
+<h2><span>Fast Programs</span></h2>
+<p>One of Roc's goals is to approach the performance of speed-focused languages like Rust and C++, without quite matching it (since Roc does automatic memory management and is stricter about memory safety than Rust, and both of those design choices have runtime performance costs). So how close can Roc get?</p>
+<p>Here are some performance benchmarks across four community projects. Each includes a comparison to Rust or C, and all were built with the highest levels of optimization in their respective compilers.</p>
+<h3><span>roc-deflate</span></h3>
+<p>In <span>How close can pure FP get to C?</span>, I compared <a href="https://roc.zulipchat.com/#user/524503" target="_blank" rel="noopener noreferrer nofollow">Niclas Åhdén</a>'s <a href="https://github.com/niclas-ahden/roc-deflate" target="_blank" rel="noopener noreferrer nofollow">roc-deflate</a> with C's libdeflate across 144 compression benchmarks. You can read more about these measurements in that article, but the quick summary is that roc-deflate had a median slowdown (compared to libdeflate) of 2.6% on an M1 MacBook Pro and 8.9% on a Ryzen 3900X. Here's the main chart from that article:</p>
+<div>
+<figure>
+  <figcaption>
+    <h4><span>Compression on Silesia corpus</span></h4>
+  </figcaption>
+  
+  
+  <p>M1 MacBook Pro
+    Ryzen 3900X Ubuntu
+  </p>
+  
+    <span>MB/s</span>
+    <div>
+        
+        <div>
+          <div>
+            
+            <p><span>L1</span>
+          </p></div>
+          <div>
+            
+            <p><span>L2</span>
+          </p></div>
+          <div>
+            
+            <p><span>L3</span>
+          </p></div>
+          <div>
+            
+            <p><span>L4</span>
+          </p></div>
+          <div>
+            
+            <p><span>L5</span>
+          </p></div>
+          <div>
+            
+            <p><span>L6</span>
+          </p></div>
+          <div>
+            
+            <p><span>L7</span>
+          </p></div>
+          <div>
+            
+            <p><span>L8</span>
+          </p></div>
+          <div>
+            
+            <p><span>L9</span>
+          </p></div>
+          <div>
+            
+            <p><span>L10</span>
+          </p></div>
+          <div>
+            
+            <p><span>L11</span>
+          </p></div>
+          <div>
+            
+            <p><span>L12</span>
+          </p></div>
+        </div>
+        <ul>
+          <li><code>libdeflate</code></li>
+          <li><code>roc-deflate</code></li>
+        </ul>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+      </div>
+    <p>Compression Level</p>
+  
+  
+    <span>MB/s</span>
+    <div>
+        
+        <div>
+          <div>
+            
+            <p><span>L1</span>
+          </p></div>
+          <div>
+            
+            <p><span>L2</span>
+          </p></div>
+          <div>
+            
+            <p><span>L3</span>
+          </p></div>
+          <div>
+            
+            <p><span>L4</span>
+          </p></div>
+          <div>
+            
+            <p><span>L5</span>
+          </p></div>
+          <div>
+            
+            <p><span>L6</span>
+          </p></div>
+          <div>
+            
+            <p><span>L7</span>
+          </p></div>
+          <div>
+            
+            <p><span>L8</span>
+          </p></div>
+          <div>
+            
+            <p><span>L9</span>
+          </p></div>
+          <div>
+            
+            <p><span>L10</span>
+          </p></div>
+          <div>
+            
+            <p><span>L11</span>
+          </p></div>
+          <div>
+            
+            <p><span>L12</span>
+          </p></div>
+        </div>
+        <ul>
+          <li><code>libdeflate</code></li>
+          <li><code>roc-deflate</code></li>
+        </ul>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+      </div>
+    <p>Compression Level</p>
+  
+</figure>
+</div>
+<h3><span>roc-redis</span></h3>
+<p><a href="https://roc.zulipchat.com/#user/341568" target="_blank" rel="noopener noreferrer nofollow">Jared Ramirez</a> included benchmarks <a href="https://github.com/jaredramirez/roc-redis/tree/cdaa573e0aef5da703bcbb298426e1df35b7bfb6#benchmarks" target="_blank" rel="noopener noreferrer nofollow">in the README of his roc-redis package</a>. I plotted them here with Rust's <a href="https://github.com/redis-rs/redis-rs" target="_blank" rel="noopener noreferrer nofollow">redis-rs</a> as the dashed red baseline, and the other libraries' numbers converted to percentages of redis-rs. (Higher is better.)</p>
+<div>
+<figure>
+<figcaption><h4><span>Redis client throughput</span></h4></figcaption>
+<ul>
+<li><span></span><code>roc-redis</code></li>
+<li><span></span><code>go-redis</code></li>
+<li><span></span><code>redis-py</code></li>
+<li><span></span><code>redis-rs</code></li>
+</ul>
+<div>
+<p><span>Throughput vs. redis-rs</span></p><div>
+<p><span>0%</span></p>
+<p><span>10%</span></p>
+<p><span>20%</span></p>
+<p><span>30%</span></p>
+<p><span>40%</span></p>
+<p><span>50%</span></p>
+<p><span>60%</span></p>
+<p><span>70%</span></p>
+<p><span>80%</span></p>
+<p><span>90%</span></p>
+<p><span>100%</span></p>
+<div>
+<p>
+
+
+<span><code>ping_sequential</code></span></p>
+<p>
+
+
+<span><code>set_get_sequential</code></span></p>
+<p>
+
+
+<span><code>incr_sequential</code></span></p>
+<p>
+
+
+<span><code>ping_pipeline</code></span></p>
+<p>
+
+
+<span><code>mset_mget_sequential</code></span></p>
+<p>
+
+
+<span><code>hash_roundtrip_sequential</code></span></p>
+<p>
+
+
+<span><code>set_get_pipeline</code></span></p>
+</div>
+</div>
+</div>
+<div>
+<table>
+Throughput as a percentage of redis-rs
+<thead><tr><th>Experiment</th>
+<th>roc-redis</th>
+<th>redis-rs</th>
+<th>go-redis</th>
+<th>redis-py</th>
+</tr></thead><tbody>
+<tr><th>ping_sequential</th>
+<td>91.8%</td>
+<td>100.0%</td>
+<td>76.0%</td>
+<td>29.7%</td>
+</tr>
+<tr><th>set_get_sequential</th>
+<td>93.5%</td>
+<td>100.0%</td>
+<td>79.2%</td>
+<td>29.8%</td>
+</tr>
+<tr><th>incr_sequential</th>
+<td>92.6%</td>
+<td>100.0%</td>
+<td>78.7%</td>
+<td>32.1%</td>
+</tr>
+<tr><th>ping_pipeline</th>
+<td>96.3%</td>
+<td>100.0%</td>
+<td>91.8%</td>
+<td>10.0%</td>
+</tr>
+<tr><th>mset_mget_sequential</th>
+<td>92.7%</td>
+<td>100.0%</td>
+<td>81.4%</td>
+<td>29.8%</td>
+</tr>
+<tr><th>hash_roundtrip_sequential</th>
+<td>94.4%</td>
+<td>100.0%</td>
+<td>80.5%</td>
+<td>29.7%</td>
+</tr>
+<tr><th>set_get_pipeline</th>
+<td>91.2%</td>
+<td>100.0%</td>
+<td>95.8%</td>
+<td>11.3%</td>
+</tr>
+</tbody></table>
+</div>
+<div><p><span>roc-redis on ping_sequential</span></p><p>91.8% of redis-rs throughput</p></div><div><p><span>go-redis on ping_sequential</span></p><p>76.0% of redis-rs throughput</p></div><div><p><span>redis-py on ping_sequential</span></p><p>29.7% of redis-rs throughput</p></div><div><p><span>roc-redis on set_get_sequential</span></p><p>93.5% of redis-rs throughput</p></div><div><p><span>go-redis on set_get_sequential</span></p><p>79.2% of redis-rs throughput</p></div><div><p><span>redis-py on set_get_sequential</span></p><p>29.8% of redis-rs throughput</p></div><div><p><span>roc-redis on incr_sequential</span></p><p>92.6% of redis-rs throughput</p></div><div><p><span>go-redis on incr_sequential</span></p><p>78.7% of redis-rs throughput</p></div><div><p><span>redis-py on incr_sequential</span></p><p>32.1% of redis-rs throughput</p></div><div><p><span>roc-redis on ping_pipeline</span></p><p>96.3% of redis-rs throughput</p></div><div><p><span>go-redis on ping_pipeline</span></p><p>91.8% of redis-rs throughput</p></div><div><p><span>redis-py on ping_pipeline</span></p><p>10.0% of redis-rs throughput</p></div><div><p><span>roc-redis on mset_mget_sequential</span></p><p>92.7% of redis-rs throughput</p></div><div><p><span>go-redis on mset_mget_sequential</span></p><p>81.4% of redis-rs throughput</p></div><div><p><span>redis-py on mset_mget_sequential</span></p><p>29.8% of redis-rs throughput</p></div><div><p><span>roc-redis on hash_roundtrip_sequential</span></p><p>94.4% of redis-rs throughput</p></div><div><p><span>go-redis on hash_roundtrip_sequential</span></p><p>80.5% of redis-rs throughput</p></div><div><p><span>redis-py on hash_roundtrip_sequential</span></p><p>29.7% of redis-rs throughput</p></div><div><p><span>roc-redis on set_get_pipeline</span></p><p>91.2% of redis-rs throughput</p></div><div><p><span>go-redis on set_get_pipeline</span></p><p>95.8% of redis-rs throughput</p></div><div><p><span>redis-py on set_get_pipeline</span></p><p>11.3% of redis-rs throughput</p></div></figure>
+</div>
+<h3><span>roc-regex</span></h3>
+<p><a href="https://roc.zulipchat.com/#user/705503" target="_blank" rel="noopener noreferrer nofollow">Karl</a>'s <a href="https://github.com/grayrest/roc-regex" target="_blank" rel="noopener noreferrer nofollow">roc-regex</a> technically benchmarks faster than the popular <a href="https://crates.io/crates/regex" target="_blank" rel="noopener noreferrer nofollow"><code>regex</code> Rust crate</a>, but it's not an apples-to-apples comparison. Karl used a matching algorithm based on <a href="https://github.com/ieviev/resharp-dotnet" target="_blank" rel="noopener noreferrer nofollow">RE#</a>, which differs from how <code>regex</code> is implemented in ways that favor the RE# algorithm on these particular inputs. Still, both packages get identical answers across all inputs in <a href="https://github.com/grayrest/roc-regex/blob/53f50e13a6abd23ee0dd34cf335047e060f7862e/PERFORMANCE.md" target="_blank" rel="noopener noreferrer nofollow">this benchmark</a>. (Lower is better.)</p>
+<div><figure><figcaption><h4><span>Regular expression matching</span></h4></figcaption>
+<ul><li><span></span><code>roc-regex</code></li><li><span></span><span><code>regex</code> crate</span></li></ul>
+<div><p><span>Matching time vs. <code>regex</code> crate</span></p><div><p><span>0%</span></p><p><span>20%</span></p><p><span>40%</span></p><p><span>60%</span></p><p><span>80%</span></p><p><span>100%</span></p><p><span>120%</span></p><div><p><span><code>Holmes</code></span></p><p><span><code>Moriarty</code></span></p><p><span>8-name alternation</span></p><p><span><code>[A-Za-z]+</code></span></p><p><span><code>[0-9]{2,4}</code></span></p><p><span><code>\bthe\b</code></span></p><p><span><code>\w+\s+\w+</code></span></p><p><span><code>(\w+)@(\w+)</code></span></p><p><span><code>\p{L}+</code></span></p><p><span><code>.*Holmes</code></span></p></div></div></div><div><p><span>roc-regex matching Holmes</span></p><p>26.54 μs (96% of regex)</p><p>(minimum across five runs)</p></div><div><p><span>roc-regex matching Moriarty</span></p><p>9.69 μs (98% of regex)</p><p>(minimum across five runs)</p></div><div><p><span>roc-regex matching 8-name alternation</span></p><p>411.99 μs (97% of regex)</p><p>(minimum across five runs)</p></div><div><p><span>roc-regex matching [A-Za-z]+</span></p><p>1,041.30 μs (47% of regex)</p><p>(minimum across five runs)</p></div><div><p><span>roc-regex matching [0-9]{2,4}</span></p><p>58.83 μs (55% of regex)</p><p>(minimum across five runs)</p></div><div><p><span>roc-regex matching \bthe\b</span></p><p>175.63 μs (93% of regex)</p><p>(minimum across five runs)</p></div><div><p><span>roc-regex matching \w+\s+\w+</span></p><p>1,093.57 μs (71% of regex)</p><p>(minimum across five runs)</p></div><div><p><span>roc-regex matching (\w+)@(\w+)</span></p><p>62.63 μs (91% of regex)</p><p>(minimum across five runs)</p></div><div><p><span>roc-regex matching \p{L}+</span></p><p>1,260.14 μs (61% of regex)</p><p>(minimum across five runs)</p></div><div><p><span>roc-regex matching .*Holmes</span></p><p>238.12 μs (37% of regex)</p><p>(minimum across five runs)</p></div></figure></div>
+<h3><span>roux webserver</span></h3>
+<p><a href="https://roc.zulipchat.com/#user/1190255" target="_blank" rel="noopener noreferrer nofollow">Zak Kohler</a> built <a href="https://github.com/Eldhus/roux" target="_blank" rel="noopener noreferrer nofollow">roux</a> on top of his Zig webserver, <a href="https://github.com/Eldhus/fourneau" target="_blank" rel="noopener noreferrer nofollow">fourneau</a>. He benchmarked it against Rust's popular <a href="https://docs.rs/axum/latest/axum/" target="_blank" rel="noopener noreferrer nofollow"><code>axum</code> crate</a> as well as a vanilla Go webserver. This chart uses his <a href="https://fourneau.y2kbugger.com/data/classes/2026-11-28T100029Z-cloud/premium-4.json" target="_blank" rel="noopener noreferrer nofollow">November 28 benchmarks</a>, and his <a href="https://fourneau.y2kbugger.com/?class=premium-4&amp;protocol=tls" target="_blank" rel="noopener noreferrer nofollow">Drag Race Page</a> updates nightly with fresh measurements using the latest roux and fourneau. (Higher is better.)</p>
+<div>
+<figure>
+<figcaption><h4><span>HTTP server throughput</span></h4></figcaption>
+<ul><li><span></span><code>roux</code></li><li><span></span><code>fourneau-zig</code></li><li><span></span><code>go</code></li><li><span></span><code>axum</code></li></ul>
+<div>
+<p><span>Throughput vs. <code>axum</code></span></p><div><p><span>0%</span></p><p><span>25%</span></p><p><span>50%</span></p><p><span>75%</span></p><p><span>100%</span></p><p><span>125%</span></p><p><span>150%</span></p><p><span>175%</span></p><p><span>Echo 4 KiB</span><span>Connection churn</span><span></span><span></span><span></span><span>SSE (<a href="https://data-star.dev/" target="_blank" rel="noopener noreferrer nofollow">Datastar</a>)</span><span></span><span></span><span></span><span>Plaintext</span><span></span><span></span><span></span><span>Plaintext (h2c)</span><span></span><span></span><span></span><span>Templates</span><span></span><span></span><span></span></p></div>
+</div>
+<div><p><span>axum · Echo 4 KiB</span></p><p>77,950 req/s (100%)</p><p>(best of three runs)</p></div><div><p><span>fourneau-zig · Echo 4 KiB</span></p><p>74,510 req/s (96% of axum)</p><p>(best of three runs)</p></div><div><p><span>go · Echo 4 KiB</span></p><p>45,396 req/s (58% of axum)</p><p>(best of three runs)</p></div><div><p><span>roux · Echo 4 KiB</span></p><p>77,576 req/s (100% of axum)</p><p>(best of three runs)</p></div><div><p><span>axum · Connection churn</span></p><p>14,730 req/s (100%)</p><p>(best of three runs)</p></div><div><p><span>fourneau-zig · Connection churn</span></p><p>14,550 req/s (99% of axum)</p><p>(best of three runs)</p></div><div><p><span>go · Connection churn</span></p><p>7,458 req/s (51% of axum)</p><p>(best of three runs)</p></div><div><p><span>roux · Connection churn</span></p><p>14,621 req/s (99% of axum)</p><p>(best of three runs)</p></div><div><p><span>axum · SSE (Datastar)</span></p><p>99,010 req/s (100%)</p><p>(best of three runs)</p></div><div><p><span>fourneau-zig · SSE (Datastar)</span></p><p>136,931 req/s (138% of axum)</p><p>(best of three runs)</p></div><div><p><span>go · SSE (Datastar)</span></p><p>19,736 req/s (20% of axum)</p><p>(best of three runs)</p></div><div><p><span>roux · SSE (Datastar)</span></p><p>139,933 req/s (141% of axum)</p><p>(best of three runs)</p></div><div><p><span>axum · Plaintext</span></p><p>236,522 req/s (100%)</p><p>(best of three runs)</p></div><div><p><span>fourneau-zig · Plaintext</span></p><p>354,305 req/s (150% of axum)</p><p>(best of three runs)</p></div><div><p><span>go · Plaintext</span></p><p>69,886 req/s (30% of axum)</p><p>(best of three runs)</p></div><div><p><span>roux · Plaintext</span></p><p>361,682 req/s (153% of axum)</p><p>(best of three runs)</p></div><div><p><span>axum · Plaintext (h2c)</span></p><p>244,087 req/s (100%)</p><p>(best of three runs)</p></div><div><p><span>fourneau-zig · Plaintext (h2c)</span></p><p>383,439 req/s (157% of axum)</p><p>(best of three runs)</p></div><div><p><span>go · Plaintext (h2c)</span></p><p>74,426 req/s (30% of axum)</p><p>(best of three runs)</p></div><div><p><span>roux · Plaintext (h2c)</span></p><p>391,028 req/s (160% of axum)</p><p>(best of three runs)</p></div><div><p><span>axum · Templates</span></p><p>38,710 req/s (100%)</p><p>(best of three runs)</p></div><div><p><span>fourneau-zig · Templates</span></p><p>63,443 req/s (164% of axum)</p><p>(best of three runs)</p></div><div><p><span>go · Templates</span></p><p>1,875 req/s (5% of axum)</p><p>(best of three runs)</p></div><div><p><span>roux · Templates</span></p><p>49,569 req/s (128% of axum)</p><p>(best of three runs)</p></div></figure>
+</div>
+<h2><span>Fast Feedback Loops</span></h2>
+<p>Roc is designed not only to run fast, but also to provide fast feedback loops.</p>
+<p>Instead of sharing laboratory benchmarks on build times, I decided to <a href="https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/topic/community.20showcase.20in.200.2E1.2E0.20blog.20post/with/642730743" target="_blank" rel="noopener noreferrer nofollow">ask the community</a> what projects of theirs I could share in this post. Some posted their own build times, and others I measured on my own machine. (A few of the projects were commercial and proprietary, so I don't have access to the code.)</p>
+<blockquote>
+<p><strong>Terminology note:</strong> a "cold" build has no on-disk cache yet, a "warm" build has been built once before (and so benefits from the cache), "root changed" means a rebuild after only the root module changed (meaning every other module can be loaded from cache; this is almost the best-case scenario for caching), and "import changed" means a rebuild after a heavily-imported module changed, which would invalidate a bunch of cached modules and bring the overall build time closer to the cold build time.</p>
+</blockquote>
+<p><code>roc check</code> does type-checking and <a href="https://www.roc-lang.org/docs/main/langref/compile-time/" target="_blank" rel="noopener noreferrer nofollow">compile-time evaluation</a> and reports errors, <code>roc build --opt=dev</code> does everything <code>roc check</code> does, and then also outputs a binary (a development build without optimizations, because of <code>--opt=dev</code>), and <code>roc test</code> runs tests as well.</p>
+<p>Here are the results:</p>
+<div><figure><figcaption><h3><span><code>roc check</code> <span>on real-world code bases</span></span></h3></figcaption><ul><li><span></span>Cold</li><li><span></span>Warm</li><li><span></span>Root changed</li><li><span></span>Import changed</li></ul><div><p><span><code>roc check</code> wall time</span></p><div><p><span>0</span></p><p><span>200 ms</span></p><p><span>400 ms</span></p><p><span>600 ms</span></p><p><span>800 ms</span></p><p><span>1 s</span></p><p><span>0</span></p><p><span>10k</span></p><p><span>20k</span></p><p><span>30k</span></p><p><span>40k</span></p><p><span>50k</span></p><p><span>60k</span></p><p><span>70k</span></p></div></div><p>Lines of code including dependencies</p><div><p><span>lukewilliamboswell/roc-graph-layout · cold</span></p><p>874 ms · 66,168 lines</p><p>(median across five runs)</p></div><div><p><span>roxum/ddd · cold</span></p><p>560 ms · 11,896 lines</p><p>(median across three runs)</p></div><div><p><span>roxum/middleware · cold</span></p><p>530 ms · 10,501 lines</p><p>(median across three runs)</p></div><div><p><span>grayrest/roc-regex · cold</span></p><p>509 ms · 17,408 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-font · cold</span></p><p>489 ms · 29,118 lines</p><p>(median across five runs)</p></div><div><p><span>roxum/hello · cold</span></p><p>470 ms · 10,159 lines</p><p>(median across three runs)</p></div><div><p><span>lukewilliamboswell/weaver · cold</span></p><p>399 ms · 15,470 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-ray · cold</span></p><p>398 ms · 18,856 lines</p><p>(median across five runs)</p></div><div><p><span>showell/roc-apps · cold</span></p><p>344 ms · 4,371 lines</p><p>(median across five runs)</p></div><div><p><span>showell/roc-markdown · cold</span></p><p>329 ms · 6,241 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/plume · cold</span></p><p>319 ms · 12,951 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-automation · cold</span></p><p>294 ms · 9,239 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-time · cold</span></p><p>249 ms · 13,822 lines</p><p>(median across five runs)</p></div><div><p><span>grayrest/roc-regex · import changed</span></p><p>218 ms · 17,408 lines</p><p>(median across five runs)</p></div><div><p><span>grayrest/roc-regex · root changed</span></p><p>201 ms · 17,408 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-font · import changed</span></p><p>185 ms · 29,118 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-time · import changed</span></p><p>88.1 ms · 13,822 lines</p><p>(median across five runs)</p></div><div><p><span>showell/roc-markdown · import changed</span></p><p>83.7 ms · 6,241 lines</p><p>(median across five runs)</p></div><div><p><span>showell/roc-apps · import changed</span></p><p>81.6 ms · 4,371 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-graph-layout · import changed</span></p><p>79.3 ms · 66,168 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-graph-layout · root changed</span></p><p>62.3 ms · 66,168 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/plume · import changed</span></p><p>61 ms · 12,951 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/weaver · import changed</span></p><p>59.7 ms · 15,470 lines</p><p>(median across five runs)</p></div><div><p><span>showell/roc-apps · root changed</span></p><p>52.5 ms · 4,371 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-font · root changed</span></p><p>48.5 ms · 29,118 lines</p><p>(median across five runs)</p></div><div><p><span>rocco/widgets · cold</span></p><p>46 ms · 3,740 lines</p><p>(median across three runs)</p></div><div><p><span>rocco/pong · cold</span></p><p>41 ms · 3,583 lines</p><p>(median across three runs)</p></div><div><p><span>lukewilliamboswell/weaver · root changed</span></p><p>30.6 ms · 15,470 lines</p><p>(median across five runs)</p></div><div><p><span>rocco/primitives · cold</span></p><p>30 ms · 2,134 lines</p><p>(median across three runs)</p></div><div><p><span>lukewilliamboswell/roc-ray · root changed</span></p><p>28.6 ms · 18,856 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-automation · root changed</span></p><p>26.9 ms · 9,239 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-time · root changed</span></p><p>23.8 ms · 13,822 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-graph-layout · warm</span></p><p>20.8 ms · 66,168 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/plume · root changed</span></p><p>18.9 ms · 12,951 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-font · warm</span></p><p>12.2 ms · 29,118 lines</p><p>(median across five runs)</p></div><div><p><span>ageron/roclet · cold</span></p><p>10.8 ms · 29 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/plume · warm</span></p><p>10.2 ms · 12,951 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/weaver · warm</span></p><p>9.9 ms · 15,470 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-ray · warm</span></p><p>9.9 ms · 18,856 lines</p><p>(median across five runs)</p></div><div><p><span>ageron/roclet · root changed</span></p><p>9.7 ms · 29 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-time · warm</span></p><p>9.7 ms · 13,822 lines</p><p>(median across five runs)</p></div><div><p><span>grayrest/roc-regex · warm</span></p><p>9.5 ms · 17,408 lines</p><p>(median across five runs)</p></div><div><p><span>showell/roc-markdown · root changed</span></p><p>8.6 ms · 6,241 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-automation · warm</span></p><p>8.3 ms · 9,239 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-platform-template-zig · cold</span></p><p>7.6 ms · 106 lines</p><p>(median across five runs)</p></div><div><p><span>showell/roc-markdown · warm</span></p><p>6.5 ms · 6,241 lines</p><p>(median across five runs)</p></div><div><p><span>showell/roc-apps · warm</span></p><p>6.3 ms · 4,371 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-platform-template-zig · root changed</span></p><p>5.7 ms · 106 lines</p><p>(median across five runs)</p></div><div><p><span>ageron/roclet · warm</span></p><p>4.4 ms · 29 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-platform-template-zig · warm</span></p><p>4.4 ms · 106 lines</p><p>(median across five runs)</p></div></figure>
+<figure><figcaption><h3><span><code>roc build --opt=dev</code> <span>on real-world code bases</span></span></h3></figcaption><ul><li><span></span>Cold</li><li><span></span>Warm</li><li><span></span>Root changed</li><li><span></span>Import changed</li></ul><div><p><span><code>roc build --opt=dev</code> wall time</span></p><div><p><span>0</span></p><p><span>200 ms</span></p><p><span>400 ms</span></p><p><span>600 ms</span></p><p><span>800 ms</span></p><p><span>1 s</span></p><p><span>0</span></p><p><span>10k</span></p><p><span>20k</span></p><p><span>30k</span></p><p><span>40k</span></p><p><span>50k</span></p><p><span>60k</span></p><p><span>70k</span></p></div></div><p>Lines of code including dependencies</p><div><p><span>lukewilliamboswell/roc-graph-layout · cold</span></p><p>985 ms · 66,168 lines</p><p>(median across five runs)</p></div><div><p><span>roxum/ddd · cold</span></p><p>640 ms · 11,896 lines</p><p>(median across three runs)</p></div><div><p><span>roxum/middleware · cold</span></p><p>590 ms · 10,501 lines</p><p>(median across three runs)</p></div><div><p><span>lukewilliamboswell/roc-font · cold</span></p><p>559 ms · 29,118 lines</p><p>(median across five runs)</p></div><div><p><span>roxum/hello · cold</span></p><p>530 ms · 10,159 lines</p><p>(median across three runs)</p></div><div><p><span>grayrest/roc-regex · cold</span></p><p>527 ms · 17,408 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/weaver · cold</span></p><p>441 ms · 15,470 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-automation · cold</span></p><p>334 ms · 9,239 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/plume · cold</span></p><p>332 ms · 12,951 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-time · cold</span></p><p>271 ms · 13,822 lines</p><p>(median across five runs)</p></div><div><p><span>grayrest/roc-regex · import changed</span></p><p>226 ms · 17,408 lines</p><p>(median across five runs)</p></div><div><p><span>grayrest/roc-regex · root changed</span></p><p>207 ms · 17,408 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-font · import changed</span></p><p>204 ms · 29,118 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-graph-layout · import changed</span></p><p>115 ms · 66,168 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-graph-layout · root changed</span></p><p>98.6 ms · 66,168 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-time · import changed</span></p><p>94.8 ms · 13,822 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-automation · root changed</span></p><p>86.2 ms · 9,239 lines</p><p>(median across five runs)</p></div><div><p><span>rocco/widgets · cold</span></p><p>86 ms · 3,740 lines</p><p>(median across three runs)</p></div><div><p><span>lukewilliamboswell/weaver · import changed</span></p><p>84.6 ms · 15,470 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-font · root changed</span></p><p>81.4 ms · 29,118 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-graph-layout · warm</span></p><p>80.1 ms · 66,168 lines</p><p>(median across five runs)</p></div><div><p><span>rocco/pong · cold</span></p><p>73 ms · 3,583 lines</p><p>(median across three runs)</p></div><div><p><span>lukewilliamboswell/weaver · root changed</span></p><p>63.4 ms · 15,470 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/plume · import changed</span></p><p>58.1 ms · 12,951 lines</p><p>(median across five runs)</p></div><div><p><span>rocco/primitives · cold</span></p><p>56 ms · 2,134 lines</p><p>(median across three runs)</p></div><div><p><span>lukewilliamboswell/roc-font · warm</span></p><p>55.7 ms · 29,118 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/plume · root changed</span></p><p>38.3 ms · 12,951 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-time · root changed</span></p><p>26.9 ms · 13,822 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/weaver · warm</span></p><p>21.5 ms · 15,470 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-time · warm</span></p><p>18 ms · 13,822 lines</p><p>(median across five runs)</p></div><div><p><span>grayrest/roc-regex · warm</span></p><p>17.8 ms · 17,408 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/plume · warm</span></p><p>16.9 ms · 12,951 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-automation · warm</span></p><p>16.3 ms · 9,239 lines</p><p>(median across five runs)</p></div><div><p><span>ageron/roclet · cold</span></p><p>14.2 ms · 29 lines</p><p>(median across five runs)</p></div><div><p><span>ageron/roclet · root changed</span></p><p>13.4 ms · 29 lines</p><p>(median across five runs)</p></div><div><p><span>ageron/roclet · warm</span></p><p>8.5 ms · 29 lines</p><p>(median across five runs)</p></div></figure>
+<figure><figcaption><h3><span><code>roc test</code> <span>on real-world code bases</span></span></h3></figcaption><ul><li><span></span>Cold</li><li><span></span>Warm</li><li><span></span>Root changed</li><li><span></span>Import changed</li></ul><div><p><span><code>roc test</code> wall time</span></p><div><p><span>0</span></p><p><span>500 ms</span></p><p><span>1 s</span></p><p><span>1.5 s</span></p><p><span>2 s</span></p><p><span>2.5 s</span></p><p><span>0</span></p><p><span>10k</span></p><p><span>20k</span></p><p><span>30k</span></p><p><span>40k</span></p><p><span>50k</span></p><p><span>60k</span></p></div></div><p>Lines of code including dependencies</p><div><p><span>lukewilliamboswell/roc-blueprint · cold</span></p><p>2.242 s · 14,460 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-graph-layout · cold</span></p><p>1.8 s · 57,088 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-blueprint · import changed</span></p><p>1.744 s · 14,460 lines</p><p>(median across five runs)</p></div><div><p><span>grayrest/roc-markdown · cold</span></p><p>1.621 s · 8,649 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-font · cold</span></p><p>1.621 s · 19,995 lines</p><p>(median across five runs)</p></div><div><p><span>grayrest/roc-markdown · import changed</span></p><p>1.608 s · 8,649 lines</p><p>(median across five runs)</p></div><div><p><span>grayrest/roc-markdown · root changed</span></p><p>1.567 s · 8,649 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-graph-layout · import changed</span></p><p>700 ms · 57,088 lines</p><p>(median across five runs)</p></div><div><p><span>roxum/ddd · cold</span></p><p>700 ms · 11,896 lines</p><p>(median across three runs)</p></div><div><p><span>roxum/middleware · cold</span></p><p>650 ms · 10,501 lines</p><p>(median across three runs)</p></div><div><p><span>roxum/hello · cold</span></p><p>620 ms · 10,159 lines</p><p>(median across three runs)</p></div><div><p><span>lukewilliamboswell/roc-time · cold</span></p><p>580 ms · 19,374 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/weaver · cold</span></p><p>457 ms · 7,190 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-ray · cold</span></p><p>432 ms · 18,856 lines</p><p>(median across five runs)</p></div><div><p><span>showell/roc-markdown · cold</span></p><p>366 ms · 6,241 lines</p><p>(median across five runs)</p></div><div><p><span>grayrest/roc-regex · cold</span></p><p>261 ms · 9,076 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-font · import changed</span></p><p>198 ms · 19,995 lines</p><p>(median across five runs)</p></div><div><p><span>grayrest/roc-regex · import changed</span></p><p>147 ms · 9,076 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/plume · cold</span></p><p>132 ms · 3,838 lines</p><p>(median across five runs)</p></div><div><p><span>showell/roc-apps · cold</span></p><p>115 ms · 2,869 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-time · import changed</span></p><p>110 ms · 19,374 lines</p><p>(median across five runs)</p></div><div><p><span>showell/roc-markdown · import changed</span></p><p>83.7 ms · 6,241 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/weaver · import changed</span></p><p>65.6 ms · 7,190 lines</p><p>(median across five runs)</p></div><div><p><span>rocco/widgets · cold</span></p><p>65 ms · 3,740 lines</p><p>(median across three runs)</p></div><div><p><span>lukewilliamboswell/plume · import changed</span></p><p>56 ms · 3,838 lines</p><p>(median across five runs)</p></div><div><p><span>rocco/pong · cold</span></p><p>56 ms · 3,583 lines</p><p>(median across three runs)</p></div><div><p><span>showell/roc-apps · import changed</span></p><p>51.7 ms · 2,869 lines</p><p>(median across five runs)</p></div><div><p><span>rocco/primitives · cold</span></p><p>42 ms · 2,134 lines</p><p>(median across three runs)</p></div><div><p><span>lukewilliamboswell/roc-ray · root changed</span></p><p>41.2 ms · 18,856 lines</p><p>(median across five runs)</p></div><div><p><span>lyceum-quest/study · cold</span></p><p>27.6 ms · 348 lines</p><p>(median across five runs)</p></div><div><p><span>showell/roc-apps · root changed</span></p><p>26 ms · 2,869 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-graph-layout · root changed</span></p><p>22.6 ms · 57,088 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-graph-layout · warm</span></p><p>19.3 ms · 57,088 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-platform-template-zig · cold</span></p><p>14.9 ms · 139 lines</p><p>(median across five runs)</p></div><div><p><span>ageron/roclet-display · import changed</span></p><p>14.4 ms · 101 lines</p><p>(median across five runs)</p></div><div><p><span>ageron/roclet-display · cold</span></p><p>14.3 ms · 101 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-time · root changed</span></p><p>13.7 ms · 19,374 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-time · warm</span></p><p>13 ms · 19,374 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-font · root changed</span></p><p>12.9 ms · 19,995 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-platform-template-zig · root changed</span></p><p>12.2 ms · 139 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-font · warm</span></p><p>11.1 ms · 19,995 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-ray · warm</span></p><p>10.9 ms · 18,856 lines</p><p>(median across five runs)</p></div><div><p><span>ageron/roclet · root changed</span></p><p>10 ms · 29 lines</p><p>(median across five runs)</p></div><div><p><span>ageron/roclet · cold</span></p><p>9.3 ms · 29 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-blueprint · root changed</span></p><p>9.1 ms · 14,460 lines</p><p>(median across five runs)</p></div><div><p><span>showell/roc-markdown · root changed</span></p><p>8 ms · 6,241 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-blueprint · warm</span></p><p>7.8 ms · 14,460 lines</p><p>(median across five runs)</p></div><div><p><span>showell/roc-markdown · warm</span></p><p>7 ms · 6,241 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/weaver · root changed</span></p><p>7 ms · 7,190 lines</p><p>(median across five runs)</p></div><div><p><span>grayrest/roc-regex · root changed</span></p><p>6.9 ms · 9,076 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/plume · root changed</span></p><p>6.8 ms · 3,838 lines</p><p>(median across five runs)</p></div><div><p><span>showell/roc-apps · warm</span></p><p>6.5 ms · 2,869 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/weaver · warm</span></p><p>6.2 ms · 7,190 lines</p><p>(median across five runs)</p></div><div><p><span>grayrest/roc-regex · warm</span></p><p>6.2 ms · 9,076 lines</p><p>(median across five runs)</p></div><div><p><span>grayrest/roc-markdown · warm</span></p><p>6 ms · 8,649 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/plume · warm</span></p><p>5.7 ms · 3,838 lines</p><p>(median across five runs)</p></div><div><p><span>ageron/roclet-display · root changed</span></p><p>4.8 ms · 101 lines</p><p>(median across five runs)</p></div><div><p><span>lyceum-quest/study · root changed</span></p><p>4.8 ms · 348 lines</p><p>(median across five runs)</p></div><div><p><span>lukewilliamboswell/roc-platform-template-zig · warm</span></p><p>4.4 ms · 139 lines</p><p>(median across five runs)</p></div><div><p><span>ageron/roclet-display · warm</span></p><p>4.1 ms · 101 lines</p><p>(median across five runs)</p></div><div><p><span>ageron/roclet · warm</span></p><p>3.9 ms · 29 lines</p><p>(median across five runs)</p></div><div><p><span>lyceum-quest/study · warm</span></p><p>3.9 ms · 348 lines</p><p>(median across five runs)</p></div></figure></div>
+<p>I left one outlier out of these charts because it made the y-axes hard to read: <a href="https://github.com/Pixelsprout/rocco-engine/tree/88ac6c234b2577778dc93d87027da43afdc58255/examples/village" target="_blank" rel="noopener noreferrer nofollow">Rocco's village example</a>. Its cold-run median build times on an M5 MacBook Pro were 1s for <code>roc check</code>, 3.5s for <code>roc build --opt=dev</code>, and 7.5s for <code>roc test</code>. The example wasn't significantly bigger than the other code bases, but it contained a huge literal which revealed a pathological edge case in the compiler. A fix for that edge case should be in the next release after 0.1.0.</p>
+
+<p>Roc is designed to have user-friendly syntax, APIs, and compiler error messages.</p>
+<h3><span>Syntax Example</span></h3>
+<p>Here's what Roc code looks like, adapted from a <a href="https://github.com/grayrest/kite/blob/05bd02ec625708a1323a2c4a32ae8076a16c7bd1/examples/grid-finance/main.roc#L435-L446" target="_blank" rel="noopener noreferrer nofollow">sparkline rendering example</a> in <a href="https://github.com/grayrest/kite" target="_blank" rel="noopener noreferrer nofollow">Kite</a>, a Roc GUI platform whose author runs it on an e-ink tablet. (You can read more about Kite <span>in its community showcase entry</span> below.)</p>
+<pre><code><span>spark_cell</span> <span>=</span> <span>|</span><span>ctx</span><span>|</span> <span>{</span>
+	<span>prices</span> <span>=</span> <span>ctx</span><span>.</span><span>row</span><span>.</span><span>timeline</span>
+	
+	<span>up</span> <span>=</span> <span>match</span> <span>(</span><span>prices</span><span>.</span><span>first</span><span>(</span><span>)</span><span>,</span> <span>prices</span><span>.</span><span>last</span><span>(</span><span>)</span><span>)</span> <span>{</span>
+		<span>(</span><span>Ok</span><span>(</span><span>first</span><span>)</span><span>,</span> <span>Ok</span><span>(</span><span>last</span><span>)</span><span>)</span> <span>=&gt;</span> <span>first</span> <span>&lt;</span> <span>last</span>
+		<span>(</span>_<span>,</span> _<span>)</span> <span>=&gt;</span> <span>True</span>
+	<span>}</span>
+	
+	<span>color</span> <span>=</span> <span>if</span> <span>up</span> <span>{</span> <span>Colors</span><span>.</span><span>good</span> <span>}</span> <span>else</span> <span>{</span> <span>Colors</span><span>.</span><span>bad</span> <span>}</span>
+	
+	<span>Sparkline</span><span>.</span><span>bars</span><span>(</span><span>prices</span><span>,</span> <span>100.0</span><span>,</span> <span>28.0</span><span>,</span> <span>color</span><span>)</span>
+		<span>|&gt;</span> <span>View</span><span>.</span><span>style</span><span>(</span><span>St</span><span>.</span><span>width</span><span>(</span><span>Grow</span><span>)</span><span>.</span><span>height</span><span>(</span><span>Fixed</span><span>(</span><span>28</span><span>)</span><span>)</span><span>)</span>
+<span>}</span>
+</code></pre>
+<h3><span>Error Messages</span></h3>
+<p>Here's the error message you get if you change <code>True</code> to <code>1</code> in this example:</p>
+<figure>
+<figcaption><span>✗ type mismatch</span><span><span>main.roc</span>:11:13</span></figcaption>
+<pre><code>This number is being used where a non-number type is needed.
+
+(_, _) =&gt; 1
+          <span>^</span>
+
+Other code expects this to have the type:
+
+    Bool</code></pre>
+</figure>
+<p>Roc is directly descended from <a href="https://elm-lang.org/" target="_blank" rel="noopener noreferrer nofollow">Elm</a>, whose compiler is legendary for <a href="https://elm-lang.org/news/another-step-towards-elm-v1" target="_blank" rel="noopener noreferrer nofollow">its friendly error messages</a>, and Roc's goal is to follow in its footsteps.</p>
+<h3><span>Purity Inference</span></h3>
+<p>A concise example of Roc's user-friendliness is this snippet:</p>
+<pre><code><span>if</span> <span>File</span><span>.</span><span>exists!</span><span>(</span><span>path</span><span>)</span>
+</code></pre>
+<p>Just by looking at this code, I can tell you that <code>File.exists!</code> is not a pure function; it performs side effects. That's because Roc's type system gives different types to <a href="https://www.roc-lang.org/docs/main/langref/functions/#pure-functions" target="_blank" rel="noopener noreferrer nofollow">pure functions</a> and <a href="https://www.roc-lang.org/docs/main/langref/functions/#effectful-functions" target="_blank" rel="noopener noreferrer nofollow">effectful functions</a>, and the compiler enforces the naming convention that effectful functions' names must end in <code>!</code>.</p>
+<p>I can also tell that this conditional is inside an effectful function. That's because effectful functions may only be called from other effectful functions (pure functions can be called anywhere), which the compiler infers and enforces. This simple system reliably tells you which parts of your code base are pure (usually most, in real-world Roc code bases), and exactly where the effects are, while keeping function calls as straightforward as they are in mainstream languages.</p>
+<h3><span>Compile-Time Evaluation</span></h3>
+<p>Pure functions are also evaluated at compile time when possible (that is, when they depend on no runtime inputs), and this happens before exhaustiveness checking. That means this <a href="https://github.com/grayrest/roc-regex" target="_blank" rel="noopener noreferrer nofollow">roc-regex</a> snippet will execute <code>Regex.compile</code> when you are compiling your Roc program:</p>
+<pre><code><span>Ok</span><span>(</span><span>my_regex</span><span>)</span> <span>=</span> <span>Regex</span><span>.</span><span>compile</span><span>(</span><span>"</span><span>.*Holmes.*&amp;.*Watson.*</span><span>"</span><span>)</span>
+</code></pre>
+<p>If your regex string contains a syntax error, <code>Regex.compile</code> will return an <code>Err</code> during compile-time evaluation, making the <code>Ok</code> pattern-match fail before your program even runs. Even <code>roc check</code> will report an error for this! These functions are safe to evaluate at compile time because the compiler knows they're pure.</p>
+<h3><span>Friendly People</span></h3>
+<p>The Roc community is also full of friendly people who hang out in <a href="https://roc.zulipchat.com/" target="_blank" rel="noopener noreferrer nofollow">Roc Zulip</a>. Come <a href="https://roc.zulipchat.com/#narrow/stream/387892-1-Introductions/topic/introductions" target="_blank" rel="noopener noreferrer nofollow">say hi in the #introductions channel</a>!</p>
+
+<p>When I asked for community projects to share in the 0.1.0 announcement post, <a href="https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/topic/community.20showcase.20in.200.2E1.2E0.20blog.20post/with/642730743" target="_blank" rel="noopener noreferrer nofollow">I got way too many responses to put here</a>, so I left some out and limited these to one project per author. Below each featured project, you can find links to other projects that community member has made.</p>
+<p>Roc is designed to be useful in a variety of use cases, and these projects demonstrate a wide range of them: <span>a full-stack Web framework</span>, <span>native macOS and Windows app frameworks based on reactive signals</span>, <span>a 3D game engine</span>, <span>a reactive notebook</span>, <span>a neural-network library</span>, <span>a native GUI platform running apps on an e-ink tablet</span>, <span>a chat client</span>, <span>a Game Boy Advance emulator</span>, <span>commercial screenwriting software</span>, <span>an immediate-mode UI library</span>, <span>a Web framework for hypermedia apps</span>, <span>a bindings generator for Godot and related game engines</span>, <span>a CLI for reproducible development environments and machines</span>, <span>a Redis client</span>, <span>an HTTP API and backend server platform</span>, and <span>a serialization format</span>.</p>
+
+
+<p>An open-source framework for building full-stack web applications in Roc, with an Elm-style architecture and a WebAssembly frontend. Niclas has been <a href="https://youtu.be/FN2VwXFcM1s?si=F3gTKECxu94Zybzg&amp;t=162" target="_blank" rel="noopener noreferrer nofollow">using Joy in paid production work for 2 years</a>.</p>
+<p><a href="https://www.youtube.com/watch?v=0XlhqdcMnaw" target="_blank" rel="noopener noreferrer nofollow">
+
+
+</a>
+</p>
+<p>Niclas has also published <span>numerous other open-source Roc packages</span>, most of which he uses in production.</p>
+
+
+
+<p>Platforms for building native macOS and Windows applications in Roc, using pure functions for rendering and reactive signals for state updates without side effects.</p>
+<p><a href="https://www.youtube.com/watch?v=vGdAUxwQwMo" target="_blank" rel="noopener noreferrer nofollow">
+
+
+</a>
+</p>
+<p>Luke uses Roc for internal tooling at work, and has open-sourced <span>many different packages and platforms</span>.</p>
+
+
+
+<p>An experimental 3D game engine for native desktop or WebAssembly games, with game logic written in Roc and engine internals written in <a href="https://odin-lang.org/" target="_blank" rel="noopener noreferrer nofollow">Odin</a>. It has <a href="https://pixelsprout.dev/projects/rocco/tour/01-window/" target="_blank" rel="noopener noreferrer nofollow">a stylish interactive tour</a> that you can try in your browser.</p>
+<p>
+</p><figure>
+
+
+<span>Download the Rocco demo video.</span>
+
+</figure>
+<p></p>
+
+
+
+<p>Reactive Roc notebooks that run in a browser (including offline!) with support for exporting notebooks and running the server locally.</p>
+<p>
+</p><figure>
+
+
+<span>Download the Roclet introduction.</span>
+
+<figcaption>Aurélien's introduction to Roclet. <a href="https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/near/636792191" target="_blank" rel="noopener noreferrer nofollow">Shared on Zulip</a>.</figcaption>
+</figure>
+<p></p>
+<p>Aurélien has also written lots of <a href="https://www.roc-lang.org/docs/main/" target="_blank" rel="noopener noreferrer nofollow">Roc's official documentation</a> and <a href="https://www.roc-lang.org/tutorial/" target="_blank" rel="noopener noreferrer nofollow">tutorial</a>, and also created the <a href="https://exercism.org/tracks/roc" target="_blank" rel="noopener noreferrer nofollow">Roc Exercism Track</a>. He's also <span>published a variety of other Roc packages</span>.</p>
+
+
+
+<p>A small neural network package for exploring machine learning, inspired by <a href="https://github.com/karpathy/micrograd" target="_blank" rel="noopener noreferrer nofollow">micrograd</a> and <a href="https://github.com/tinygrad/tinygrad" target="_blank" rel="noopener noreferrer nofollow">tinygrad</a>. You can <a href="https://asteroidb612.github.io/rocrograd/" target="_blank" rel="noopener noreferrer nofollow">try it in your browser</a> via <span>Roclet</span>.</p>
+
+
+
+
+<p>A native GUI platform using <a href="https://guide.elm-lang.org/architecture/" target="_blank" rel="noopener noreferrer nofollow">The Elm Architecture</a>, <a href="https://tailwindcss.com/" target="_blank" rel="noopener noreferrer nofollow">Tailwind</a>-inspired styles, animation, and rich text. Karl runs it on an e-ink tablet:</p>
+
+<p>Karl has open-sourced <span>other Roc packages</span> as well.</p>
+
+
+
+<p>A privately-deployed chat application featuring topics, direct messages, and Markdown for styling. roc-chat uses Roc for its application logic and a custom <a href="https://www.roc-lang.org/docs/main/langref/platforms/" target="_blank" rel="noopener noreferrer nofollow">platform</a> under the hood written in <a href="https://ziglang.org/" target="_blank" rel="noopener noreferrer nofollow">Zig</a>.</p>
+
+<p>Steve has also built <span>games, learning materials, and packages</span> in Roc.</p>
+
+
+
+<p>A work-in-progress Game Boy Advance emulator written in Roc. It uses Luke Boswell's <a href="https://github.com/lukewilliamboswell/roc-ray" target="_blank" rel="noopener noreferrer nofollow">roc-ray</a> for graphics, and has not implemented sound yet.</p>
+
+
+
+
+
+<p>Commercial screenwriting software that uses Roc for screenplay layout, pagination, and other application logic, with a custom Rust <a href="https://www.roc-lang.org/docs/main/langref/platforms/" target="_blank" rel="noopener noreferrer nofollow">platform</a> under the hood for managing I/O and collaborative document state.</p>
+
+
+
+
+<p>An immediate-mode GUI library for Roc native applications and games, with a <a href="https://github.com/nicbarker/clay" target="_blank" rel="noopener noreferrer nofollow">Clay</a>-inspired layout system, a Model-View-Update architecture, and <a href="https://github.com/lukewilliamboswell/roc-ray" target="_blank" rel="noopener noreferrer nofollow">roc-ray</a> rendering. You can see its <a href="https://github.com/obust/terrocotta/blob/main/examples/tutorial/README.md" target="_blank" rel="noopener noreferrer nofollow">interactive tutorial</a> in action here:</p>
+<p>
+</p><figure>
+
+
+<span>Download the Terrocotta demo.</span>
+
+</figure>
+<p></p>
+
+
+
+<p>A web platform with typed HTML templates, <a href="https://www.sqlite.org/" target="_blank" rel="noopener noreferrer nofollow">SQLite</a> queries that are verified at compile time, <a href="https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events" target="_blank" rel="noopener noreferrer nofollow">server-sent events</a>, and live reload. <a href="https://github.com/Eldhus/roux-tutor" target="_blank" rel="noopener noreferrer nofollow">Its tutorial</a> is a Roux app, and there are <a href="https://fourneau.y2kbugger.com/?class=premium-4&amp;protocol=tls" target="_blank" rel="noopener noreferrer nofollow">nightly benchmarks</a> vs. Go, axum, and others.</p>
+
+
+
+
+<p>Generates Roc bindings for <a href="https://godotengine.org/" target="_blank" rel="noopener noreferrer nofollow">Godot</a>, <a href="https://www.redotengine.org/" target="_blank" rel="noopener noreferrer nofollow">Redot</a>, and other game engines using <a href="https://docs.godotengine.org/en/4.4/tutorials/scripting/gdextension/index.html" target="_blank" rel="noopener noreferrer nofollow">GDExtension</a>, so you can write game logic in Roc for any of these engines.</p>
+
+<p>Scott has also built <span>other platforms and developer tools</span> in Roc.</p>
+
+
+
+<p>As <a href="https://github.com/thebrandonlucas/kai" target="_blank" rel="noopener noreferrer nofollow">the README</a> explains: "Kai wraps Nix in a friendly frontend"—with an optional <a href="https://github.com/thebrandonlucas/kai#guix" target="_blank" rel="noopener noreferrer nofollow">guix plugin</a> as well.</p>
+
+<p>Brandon has also built <span>Ancient Greek learning tools</span> in Roc.</p>
+
+
+
+<p>A binary-safe Redis client that can be used from different Roc platforms. Jared isn't aware of anyone using it in the wild yet.</p>
+<div>
+<figure>
+<figcaption><h4><span>Redis client throughput (higher is better)</span></h4></figcaption>
+<ul>
+<li><span></span><code>roc-redis</code></li>
+<li><span></span><code>go-redis</code></li>
+<li><span></span><code>redis-py</code></li>
+<li><span></span><code>redis-rs</code></li>
+</ul>
+<div>
+<p><span>Throughput vs. redis-rs</span></p><div>
+<p><span>0%</span></p>
+<p><span>10%</span></p>
+<p><span>20%</span></p>
+<p><span>30%</span></p>
+<p><span>40%</span></p>
+<p><span>50%</span></p>
+<p><span>60%</span></p>
+<p><span>70%</span></p>
+<p><span>80%</span></p>
+<p><span>90%</span></p>
+<p><span>100%</span></p>
+<div>
+<p>
+
+
+<span><code>ping_sequential</code></span></p>
+<p>
+
+
+<span><code>set_get_sequential</code></span></p>
+<p>
+
+
+<span><code>incr_sequential</code></span></p>
+<p>
+
+
+<span><code>ping_pipeline</code></span></p>
+<p>
+
+
+<span><code>mset_mget_sequential</code></span></p>
+<p>
+
+
+<span><code>hash_roundtrip_sequential</code></span></p>
+<p>
+
+
+<span><code>set_get_pipeline</code></span></p>
+</div>
+</div>
+</div>
+<div>
+<table>
+Throughput as a percentage of redis-rs
+<thead><tr><th>Experiment</th>
+<th>roc-redis</th>
+<th>redis-rs</th>
+<th>go-redis</th>
+<th>redis-py</th>
+</tr></thead><tbody>
+<tr><th>ping_sequential</th>
+<td>91.8%</td>
+<td>100.0%</td>
+<td>76.0%</td>
+<td>29.7%</td>
+</tr>
+<tr><th>set_get_sequential</th>
+<td>93.5%</td>
+<td>100.0%</td>
+<td>79.2%</td>
+<td>29.8%</td>
+</tr>
+<tr><th>incr_sequential</th>
+<td>92.6%</td>
+<td>100.0%</td>
+<td>78.7%</td>
+<td>32.1%</td>
+</tr>
+<tr><th>ping_pipeline</th>
+<td>96.3%</td>
+<td>100.0%</td>
+<td>91.8%</td>
+<td>10.0%</td>
+</tr>
+<tr><th>mset_mget_sequential</th>
+<td>92.7%</td>
+<td>100.0%</td>
+<td>81.4%</td>
+<td>29.8%</td>
+</tr>
+<tr><th>hash_roundtrip_sequential</th>
+<td>94.4%</td>
+<td>100.0%</td>
+<td>80.5%</td>
+<td>29.7%</td>
+</tr>
+<tr><th>set_get_pipeline</th>
+<td>91.2%</td>
+<td>100.0%</td>
+<td>95.8%</td>
+<td>11.3%</td>
+</tr>
+</tbody></table>
+</div>
+<div><p><span>roc-redis on ping_sequential</span></p><p>91.8% of redis-rs throughput</p></div><div><p><span>go-redis on ping_sequential</span></p><p>76.0% of redis-rs throughput</p></div><div><p><span>redis-py on ping_sequential</span></p><p>29.7% of redis-rs throughput</p></div><div><p><span>roc-redis on set_get_sequential</span></p><p>93.5% of redis-rs throughput</p></div><div><p><span>go-redis on set_get_sequential</span></p><p>79.2% of redis-rs throughput</p></div><div><p><span>redis-py on set_get_sequential</span></p><p>29.8% of redis-rs throughput</p></div><div><p><span>roc-redis on incr_sequential</span></p><p>92.6% of redis-rs throughput</p></div><div><p><span>go-redis on incr_sequential</span></p><p>78.7% of redis-rs throughput</p></div><div><p><span>redis-py on incr_sequential</span></p><p>32.1% of redis-rs throughput</p></div><div><p><span>roc-redis on ping_pipeline</span></p><p>96.3% of redis-rs throughput</p></div><div><p><span>go-redis on ping_pipeline</span></p><p>91.8% of redis-rs throughput</p></div><div><p><span>redis-py on ping_pipeline</span></p><p>10.0% of redis-rs throughput</p></div><div><p><span>roc-redis on mset_mget_sequential</span></p><p>92.7% of redis-rs throughput</p></div><div><p><span>go-redis on mset_mget_sequential</span></p><p>81.4% of redis-rs throughput</p></div><div><p><span>redis-py on mset_mget_sequential</span></p><p>29.8% of redis-rs throughput</p></div><div><p><span>roc-redis on hash_roundtrip_sequential</span></p><p>94.4% of redis-rs throughput</p></div><div><p><span>go-redis on hash_roundtrip_sequential</span></p><p>80.5% of redis-rs throughput</p></div><div><p><span>redis-py on hash_roundtrip_sequential</span></p><p>29.7% of redis-rs throughput</p></div><div><p><span>roc-redis on set_get_pipeline</span></p><p>91.2% of redis-rs throughput</p></div><div><p><span>go-redis on set_get_pipeline</span></p><p>95.8% of redis-rs throughput</p></div><div><p><span>redis-py on set_get_pipeline</span></p><p>11.3% of redis-rs throughput</p></div></figure>
+</div>
+
+
+
+<p>A webserver platform with typed handlers, tags, and staged middleware. Here's how <a href="https://github.com/KouYuume/roxum/blob/bc4b5059d68b0e72798be0a7d7838543425fca82/docs/performance.md" target="_blank" rel="noopener noreferrer nofollow">Roxum benchmarks</a> against Rust's <code>axum</code> crate:</p>
+<div><figure><figcaption><h4><span>HTTP throughput with Roxum</span></h4></figcaption>
+<ul><li><span></span><code>roxum</code></li><li><span></span><code>axum</code></li></ul>
+<div><p><span>Throughput vs. axum</span></p><div><p><span>0%</span></p><p><span>20%</span></p><p><span>40%</span></p><p><span>60%</span></p><p><span>80%</span></p><p><span>100%</span></p><p><span>120%</span></p><div><p><span>Plaintext</span></p><p><span>Pre-encoded JSON</span></p><p><span>Routing (100 routes)</span></p><p><span>Keep-alive-heavy</span></p><p><span>1,000 connections</span></p></div></div></div><div><p><span>Roxum on plaintext</span></p><p>216,198 req/s (82% of axum)</p><p>(median across four runs)</p></div><div><p><span>Roxum on pre-encoded json</span></p><p>218,086 req/s (83% of axum)</p><p>(median across four runs)</p></div><div><p><span>Roxum on routing (100 routes)</span></p><p>187,479 req/s (73% of axum)</p><p>(median across four runs)</p></div><div><p><span>Roxum on keep-alive-heavy</span></p><p>172,320 req/s (96% of axum)</p><p>(median across four runs)</p></div><div><p><span>Roxum on 1,000 connections</span></p><p>200,752 req/s (76% of axum)</p><p>(median across four runs)</p></div></figure></div>
+
+
+
+<p>Pronounced "raven," short for Roc Value Notation. As <a href="https://git.sr.ht/~jwoudenberg/roc/tree/main/item/rvn/README.md" target="_blank" rel="noopener noreferrer nofollow">the README</a> says:</p>
+<blockquote>
+<p>Raven is to Roc as JSON is to JavaScript. Any Roc value that does not contain functions is valid Raven.</p>
+</blockquote>
+<pre><code><span>{</span>
+	<span>language:</span> <span>"</span><span>Roc</span><span>"</span><span>,</span>
+	<span>tags:</span> <span>[</span><span>Fast</span><span>,</span> <span>Friendly</span><span>,</span> <span>Functional</span><span>]</span><span>,</span>
+	<span>color:</span> <span>0x7c38f5</span><span>,</span> <span># Hex numbers and comments, too!</span>
+<span>}</span>
+</code></pre>
+<p>Jasper also created <a href="https://git.sr.ht/~jwoudenberg/roc/tree/main/item/gregorian/README.md" target="_blank" rel="noopener noreferrer nofollow">Gregorian</a>, "a small and safe date/time package."</p>
+
+<h3><span>Other Packages</span></h3>
+<p>You can find many more Roc projects at <a href="https://github.com/lukewilliamboswell/roc-awesome" target="_blank" rel="noopener noreferrer nofollow">roc-awesome</a>, or right here in this list:</p>
+
+More packages from community members
+<h4><span>Niclas Åhdén</span></h4>
+<ul>
+<li><a href="https://github.com/niclas-ahden/joy-html" target="_blank" rel="noopener noreferrer nofollow"><strong>joy-html</strong></a> provides HTML building blocks for Joy applications.</li>
+<li><a href="https://github.com/niclas-ahden/roc-pg" target="_blank" rel="noopener noreferrer nofollow"><strong>roc-pg</strong></a> is a PostgreSQL client with compile-time checking of SQL queries.</li>
+<li><a href="https://github.com/niclas-ahden/roc-deflate" target="_blank" rel="noopener noreferrer nofollow"><strong>roc-deflate</strong></a> implements DEFLATE compression in pure Roc.</li>
+<li><a href="https://github.com/niclas-ahden/roc-xlsx" target="_blank" rel="noopener noreferrer nofollow"><strong>roc-xlsx</strong></a> generates Excel spreadsheets.</li>
+<li><a href="https://github.com/niclas-ahden/roc-zip" target="_blank" rel="noopener noreferrer nofollow"><strong>roc-zip</strong></a> creates and extracts ZIP archives.</li>
+<li><a href="https://github.com/niclas-ahden/roc-playwright" target="_blank" rel="noopener noreferrer nofollow"><strong>roc-playwright</strong></a> lets Roc programs automate browsers using Playwright.</li>
+<li><a href="https://github.com/niclas-ahden/roc-spec" target="_blank" rel="noopener noreferrer nofollow"><strong>roc-spec</strong></a> runs tests in parallel with isolated test environments.</li>
+<li><a href="https://github.com/niclas-ahden/roc-vcr" target="_blank" rel="noopener noreferrer nofollow"><strong>roc-vcr</strong></a> records and replays HTTP interactions for tests.</li>
+<li><a href="https://github.com/niclas-ahden/roc-openapi" target="_blank" rel="noopener noreferrer nofollow"><strong>roc-openapi</strong></a> validates HTTP request bodies against OpenAPI specifications.</li>
+<li><a href="https://github.com/niclas-ahden/roc-sendgrid" target="_blank" rel="noopener noreferrer nofollow"><strong>roc-sendgrid</strong></a> sends email through SendGrid.</li>
+<li><a href="https://github.com/niclas-ahden/roc-url" target="_blank" rel="noopener noreferrer nofollow"><strong>roc-url</strong></a> parses and constructs URLs.</li>
+<li><a href="https://github.com/niclas-ahden/roc-database-url" target="_blank" rel="noopener noreferrer nofollow"><strong>roc-database-url</strong></a> parses database connection URLs.</li>
+<li><a href="https://github.com/niclas-ahden/roc-base64" target="_blank" rel="noopener noreferrer nofollow"><strong>roc-base64</strong></a> encodes and decodes Base64.</li>
+<li><a href="https://github.com/niclas-ahden/roc-crc32" target="_blank" rel="noopener noreferrer nofollow"><strong>roc-crc32</strong></a> calculates CRC32 checksums.</li>
+<li><a href="https://github.com/niclas-ahden/roc-hmac" target="_blank" rel="noopener noreferrer nofollow"><strong>roc-hmac</strong></a> implements HMAC authentication codes in pure Roc.</li>
+<li><a href="https://github.com/niclas-ahden/roc-md5" target="_blank" rel="noopener noreferrer nofollow"><strong>roc-md5</strong></a> implements MD5 hashing in pure Roc.</li>
+<li><a href="https://github.com/niclas-ahden/roc-scram" target="_blank" rel="noopener noreferrer nofollow"><strong>roc-scram</strong></a> implements SCRAM authentication in pure Roc.</li>
+<li><a href="https://github.com/niclas-ahden/roc-prng" target="_blank" rel="noopener noreferrer nofollow"><strong>roc-prng</strong></a> provides pseudorandom number generation.</li>
+<li><a href="https://github.com/niclas-ahden/roc-xml" target="_blank" rel="noopener noreferrer nofollow"><strong>roc-xml</strong></a> generates XML.</li>
+<li><a href="https://github.com/niclas-ahden/roc-human-readable-file-size" target="_blank" rel="noopener noreferrer nofollow"><strong>roc-human-readable-file-size</strong></a> formats file sizes for people to read.</li>
+<li><a href="https://github.com/niclas-ahden/roc-maybe" target="_blank" rel="noopener noreferrer nofollow"><strong>roc-maybe</strong></a> provides a type for optional values.</li>
+<li><a href="https://github.com/niclas-ahden/roc-non-zero" target="_blank" rel="noopener noreferrer nofollow"><strong>roc-non-zero</strong></a> provides a number type that excludes zero.</li>
+</ul>
+<h4><span>Luke Boswell</span></h4>
+<ul>
+<li><a href="https://lukewilliamboswell.github.io/roc-ray/" target="_blank" rel="noopener noreferrer nofollow"><strong>roc-ray</strong></a> is a platform for games and graphics built on raylib, with support for tasks, networking, files, and databases.</li>
+<li><a href="https://github.com/lukewilliamboswell/roc-gui" target="_blank" rel="noopener noreferrer nofollow"><strong>roc-gui</strong></a> is an experimental platform for native GUI applications using GPUI.</li>
+<li><a href="https://github.com/lukewilliamboswell/roc-signals" target="_blank" rel="noopener noreferrer nofollow"><strong>roc-signals</strong></a> is a signals-based framework for web user interfaces.</li>
+<li><a href="https://github.com/lukewilliamboswell/plume" target="_blank" rel="noopener noreferrer nofollow"><strong>plume</strong></a> provides a typed Roc API for interactive Plotly.js charts.</li>
+<li><a href="https://github.com/lukewilliamboswell/roc-docx" target="_blank" rel="noopener noreferrer nofollow"><strong>roc-docx</strong></a> reads and writes Word documents compatible with Word, LibreOffice, and Google Docs.</li>
+<li><a href="https://github.com/lukewilliamboswell/roc-font" target="_blank" rel="noopener noreferrer nofollow"><strong>roc-font</strong></a> reads OpenType and TrueType fonts and shapes text into positioned glyphs.</li>
+<li><a href="https://github.com/lukewilliamboswell/roc-graph-layout" target="_blank" rel="noopener noreferrer nofollow"><strong>roc-graph-layout</strong></a> provides graph layout algorithms and parses and renders Mermaid diagrams.</li>
+<li><a href="https://github.com/lukewilliamboswell/roc-parser" target="_blank" rel="noopener noreferrer nofollow"><strong>roc-parser</strong></a> combines parser combinators with ready-made parsers for formats including JSON, YAML, XML, Markdown, AsciiDoc, HTTP, and Roc source.</li>
+<li><a href="https://github.com/lukewilliamboswell/roc-pdf" target="_blank" rel="noopener noreferrer nofollow"><strong>roc-pdf</strong></a> generates PDF 2.0 and PDF/A-4 documents in Roc.</li>
+<li><a href="https://github.com/lukewilliamboswell/roc-time" target="_blank" rel="noopener noreferrer nofollow"><strong>roc-time</strong></a> handles dates, times, and durations.</li>
+<li><a href="https://github.com/lukewilliamboswell/weaver" target="_blank" rel="noopener noreferrer nofollow"><strong>weaver</strong></a> parses command-line arguments with an API inspired by Rust's clap.</li>
+<li><a href="https://lukewilliamboswell.github.io/basic-ssg/" target="_blank" rel="noopener noreferrer nofollow"><strong>basic-ssg</strong></a> generates static sites from Markdown and AsciiDoc.</li>
+<li><a href="https://github.com/lukewilliamboswell/roc-fuzz" target="_blank" rel="noopener noreferrer nofollow"><strong>roc-fuzz</strong></a> provides fuzzing and property-based testing using libFuzzer, along with tools for observing performance.</li>
+<li><a href="https://github.com/lukewilliamboswell/roc-platform-template-zig" target="_blank" rel="noopener noreferrer nofollow"><strong>Zig platform template</strong></a> is a starting point for hosting Roc applications in Zig.</li>
+<li><a href="https://github.com/lukewilliamboswell/roc-platform-template-rust" target="_blank" rel="noopener noreferrer nofollow"><strong>Rust platform template</strong></a> is a starting point for hosting Roc applications in Rust.</li>
+<li><a href="https://github.com/lukewilliamboswell/roc-platform-template-go" target="_blank" rel="noopener noreferrer nofollow"><strong>Go platform template</strong></a> is a starting point for hosting Roc applications in Go.</li>
+<li><a href="https://github.com/lukewilliamboswell/embed-roc-in-dotnet" target="_blank" rel="noopener noreferrer nofollow"><strong>embed-roc-in-dotnet</strong></a> demonstrates embedding Roc in a .NET application.</li>
+<li><a href="https://github.com/lukewilliamboswell/roc-blueprint" target="_blank" rel="noopener noreferrer nofollow"><strong>roc-blueprint</strong></a> describes development environments, builds, tasks, and workflows in Roc, with Nix integration.</li>
+<li><a href="https://lukewilliamboswell.github.io/roc-automation/" target="_blank" rel="noopener noreferrer nofollow"><strong>roc-automation</strong></a> supplies shared automation and a manual for maintaining Roc packages and platforms.</li>
+<li><a href="https://github.com/lukewilliamboswell/roc-awesome" target="_blank" rel="noopener noreferrer nofollow"><strong>roc-awesome</strong></a> collects maintained Roc packages, platforms, tools, and applications from across the community.</li>
+</ul>
+<h4><span>Karl</span></h4>
+<ul>
+<li><a href="https://github.com/grayrest/trantor" target="_blank" rel="noopener noreferrer nofollow"><strong>Trantor</strong></a> assembles Roc platforms from reusable Rust components.</li>
+<li><a href="https://github.com/grayrest/roc-regex" target="_blank" rel="noopener noreferrer nofollow"><strong>roc-regex</strong></a> is a regular expression engine written in Roc.</li>
+<li><a href="https://github.com/grayrest/roc-markdown" target="_blank" rel="noopener noreferrer nofollow"><strong>roc-markdown</strong></a> is Karl's CommonMark and GitHub Flavored Markdown parser, a separate project from Steve's library of the same name.</li>
+</ul>
+<h4><span>Steve Howell</span></h4>
+<ul>
+<li><a href="https://roc.lynrummy.com/safari-walk/" target="_blank" rel="noopener noreferrer nofollow"><strong>Safari Walk</strong></a> is a 3D journey through a savanna at sunset, built with Roc and Rocco and running in browsers with WebGPU support.</li>
+<li><a href="https://roc.lynrummy.com/tutorial/introduction.html" target="_blank" rel="noopener noreferrer nofollow"><strong>A little Roc book</strong></a> teaches Roc by walking through the code behind the original 2D Safari Ride.</li>
+<li><a href="https://github.com/showell/roc-markdown" target="_blank" rel="noopener noreferrer nofollow"><strong>roc-markdown</strong></a> is Steve's Markdown library, used in his book-building tools and chat application.</li>
+<li><a href="https://roc.lynrummy.com/basic/basic.html" target="_blank" rel="noopener noreferrer nofollow"><strong>BASIC interpreter</strong></a> is a browser playground for running BASIC programs with an interpreter written in Roc.</li>
+<li><a href="https://roc.lynrummy.com/fasttrack/" target="_blank" rel="noopener noreferrer nofollow"><strong>Fast Track</strong></a> is a browser implementation of the marble-racing board game, with card-driven moves and computer opponents.</li>
+<li><a href="https://roc.lynrummy.com/welcome-to-roc/" target="_blank" rel="noopener noreferrer nofollow"><strong>Welcome to Roc</strong></a> is an animated welcome made for the Roc release.</li>
+</ul>
+<h4><span>blu</span></h4>
+<ul>
+<li><a href="https://study.lyceum.quest/" target="_blank" rel="noopener noreferrer nofollow"><strong>Lyceum Study</strong></a> is a spaced-repetition tool for learning Ancient Greek, being ported to Roc.</li>
+<li><a href="https://github.com/lyceum-quest/apo" target="_blank" rel="noopener noreferrer nofollow"><strong>Apo</strong></a> uses language models to generate glosses and prose translations as part of the Lyceum Ancient Greek toolkit.</li>
+</ul>
+<h4><span>Aurélien Geron</span></h4>
+<ul>
+<li><a href="https://github.com/ageron/roclet-display" target="_blank" rel="noopener noreferrer nofollow"><strong>roclet-display</strong></a> adds rich notebook output such as tables, images, charts, and interactive controls.</li>
+<li><a href="https://exercism.org/tracks/roc" target="_blank" rel="noopener noreferrer nofollow"><strong>Exercism's Roc track</strong></a> provides coding exercises, tests, and example solutions for learning and practicing Roc.</li>
+</ul>
+<h4><span>Jasper Woudenberg</span></h4>
+<ul>
+<li><a href="https://git.sr.ht/~jwoudenberg/roc/tree/main/item/gregorian/README.md" target="_blank" rel="noopener noreferrer nofollow"><strong>Gregorian</strong></a> provides tools for working with dates and times.</li>
+</ul>
+<h4><span>Scott Campbell</span></h4>
+<ul>
+<li><a href="https://github.com/scottc/goose-roc" target="_blank" rel="noopener noreferrer nofollow"><strong>goose-roc</strong></a> experiments with hosting Roc applications in Goose, including a console example and a work-in-progress mini-Doom port.</li>
+<li><a href="https://github.com/scottc/roc-build" target="_blank" rel="noopener noreferrer nofollow"><strong>roc-build</strong></a> runs build tasks in parallel according to their dependency graph, using a Zig host.</li>
+<li><a href="https://github.com/scottc/roc-platform-patcher" target="_blank" rel="noopener noreferrer nofollow"><strong>roc-platform-patcher</strong></a> injects middleware into already-distributed platforms, enabling instrumentation, effect interception, and testing even when a platform's source is unavailable.</li>
+</ul>
+
+<h2><span>More about the language</span></h2>
+<p>Beyond the basics <span>discussed earlier</span>, here are some more details about Roc as a language. This won't be as comprehensive as <a href="https://www.roc-lang.org/docs/main/langref/" target="_blank" rel="noopener noreferrer nofollow">the language reference</a> or as helpful an introduction to the language as <a href="https://www.roc-lang.org/tutorial/" target="_blank" rel="noopener noreferrer nofollow">the tutorial</a> or <a href="https://exercism.org/tracks/roc" target="_blank" rel="noopener noreferrer nofollow">Exercism learning track</a>, but it will give you an overview of what you can find in it.</p>
+<h3><span>Common Features</span></h3>
+<p>These are some features Roc has that can be found in several other languages.</p>
+<ul>
+<li>Cross-compiling to static binaries out-the-box just like Go, including to Linux with no libc dependency (e.g. for Alpine Linux).</li>
+<li><a href="https://www.roc-lang.org/docs/main/langref/tag-unions/" target="_blank" rel="noopener noreferrer nofollow">Sum types</a> with <a href="https://www.roc-lang.org/docs/main/langref/pattern-matching/" target="_blank" rel="noopener noreferrer nofollow">pattern matching</a> and <a href="https://www.roc-lang.org/docs/main/langref/pattern-matching/#exhaustiveness" target="_blank" rel="noopener noreferrer nofollow">exhaustiveness checks</a>.
+<ul>
+<li>You don't have to declare them up front; they can be <a href="https://www.roc-lang.org/docs/main/langref/tag-unions/#structural-tag-unions" target="_blank" rel="noopener noreferrer nofollow">anonymous and structural</a>. Same with <a href="https://www.roc-lang.org/docs/main/langref/records/#structural-records" target="_blank" rel="noopener noreferrer nofollow">records</a>.</li>
+</ul></li>
+<li>Simple, <a href="https://en.wikipedia.org/wiki/Type_safety#Definitions" target="_blank" rel="noopener noreferrer nofollow">sound</a> type system.
+<ul>
+<li>No <code>null</code> or <code>any</code> (or equivalent of either).</li>
+<li>Type annotations are optional. Roc's type inference is principal and decidable, meaning it always correctly infers the most flexible correct type.</li>
+</ul></li>
+<li>All expressions that can be evaluated at compile time are evaluated then.
+<ul>
+<li>This is true even if heap allocations are involved.</li>
+</ul></li>
+<li>Testing, building, package management, and formatting, are all out-the-box.</li>
+<li>Tests are automatically cached to avoid re-running tests whose outcomes couldn't possibly have changed given that the relevant source code didn't.</li>
+</ul>
+<h3><span>Uncommon Features</span></h3>
+<p>These are features that are much less common.</p>
+<ul>
+<li>All values are semantically immutable, but Roc's optimizer does <a href="https://www.roc-lang.org/docs/main/langref/expressions/#opportunistic-mutation" target="_blank" rel="noopener noreferrer nofollow">opportunistic mutation</a> behind the scenes to speed up common situations where mutating would not be observable.</li>
+<li>Zero-allocation lambdas (heap allocation, that is)</li>
+<li>Binary algebraic effects (<a href="https://www.roc-lang.org/docs/main/langref/functions/#pure-functions" target="_blank" rel="noopener noreferrer nofollow">pure functions</a> vs. <a href="https://www.roc-lang.org/docs/main/langref/functions/#effectful-functions" target="_blank" rel="noopener noreferrer nofollow">effectful functions</a>)
+<ul>
+<li>Related: <a href="https://www.roc-lang.org/docs/main/langref/packages/#url-packages" target="_blank" rel="noopener noreferrer nofollow">Supply-chain attack resilience for packages</a></li>
+</ul></li>
+<li><a href="https://www.roc-lang.org/docs/main/langref/platforms/" target="_blank" rel="noopener noreferrer nofollow">Platforms and applications</a></li>
+<li>Shared build and test cache out-the-box </li>
+<li>Inferred <a href="https://www.roc-lang.org/docs/main/langref/parsers/" target="_blank" rel="noopener noreferrer nofollow">parsers and encoders</a></li>
+</ul>
+<h2><span>Getting Started</span></h2>
+<p>If Roc sounds interesting to you, the <a href="https://www.roc-lang.org/tutorial/" target="_blank" rel="noopener noreferrer nofollow">official tutorial</a> is an easy place to start, and the <a href="https://www.roc-lang.org/docs/main/langref/" target="_blank" rel="noopener noreferrer nofollow">language reference</a> can answer questions you encounter in more detail.</p>
+<p>In addition to writing much of the official documentation, Aurélien Geron created <a href="https://exercism.org/tracks/roc" target="_blank" rel="noopener noreferrer nofollow">Exercism's Roc track</a> and has built out 139 different exercises in conjunction with other maintainers.</p>
+
+<p>Finally, <a href="https://roc.zulipchat.com/" target="_blank" rel="noopener noreferrer nofollow">Roc Zulip</a> has always been a welcoming place for beginners, and there are plenty of friendly people there who are happy to help you get into the language. Come <a href="https://roc.zulipchat.com/#narrow/stream/387892-1-Introductions/topic/introductions" target="_blank" rel="noopener noreferrer nofollow">say hi in the #introductions channel</a>!</p>
+<h2><span>Shout-Outs</span></h2>
+<p>Before wrapping up, I want to give some final shout-outs to all the people and projects who got Roc to this milestone, including:</p>
+<ul>
+<li>The amazing Roc community! This post would have practically no content without the people who created the wonderful projects above.</li>
+<li>All the contributors, past and present, who helped bring the language to this milestone. Thank you, thank you, thank you!</li>
+<li>The <a href="https://elm-lang.org/" target="_blank" rel="noopener noreferrer nofollow">Elm Programming Language</a>, which directly inspired Roc (fun fact: the logo is origami <a href="https://www.roc-lang.org/faq#name-origin" target="_blank" rel="noopener noreferrer nofollow">as an homage to Elm's tangram logo</a>).</li>
+<li>The <a href="https://koka-lang.github.io/koka/doc/index.html" target="_blank" rel="noopener noreferrer nofollow">Koka</a> and <a href="https://morphic-lang.org/" target="_blank" rel="noopener noreferrer nofollow">Morphic</a> research languages, without which Roc would not be competitive with fast imperative languages on performance.</li>
+<li>The <a href="https://rust-lang.org/" target="_blank" rel="noopener noreferrer nofollow">Rust Programming Language</a>, which is the language Roc's original compiler was written in. It served us well for years, and I'm still happy to use it daily <a href="https://delta.dev/" target="_blank" rel="noopener noreferrer nofollow">at work</a>.</li>
+<li>The <a href="https://ziglang.org/" target="_blank" rel="noopener noreferrer nofollow">Zig Programming Language</a>, which is the language <a href="https://rtfeldman.com/rust-to-zig" target="_blank" rel="noopener noreferrer nofollow">Roc's compiler is now written in</a>. It has continued to be great for us since the rewrite, and I'm still a happy recurring donor to the nonprofit <a href="https://ziglang.org/zsf" target="_blank" rel="noopener noreferrer nofollow">Zig Software Foundation</a>.</li>
+<li><a href="https://zed.dev/" target="_blank" rel="noopener noreferrer nofollow">Zed</a>, the editor I used for the entirety of the current code base, at least until I switched to...</li>
+<li><a href="https://delta.dev/" target="_blank" rel="noopener noreferrer nofollow">Delta</a>, which has become my main tool for building software. It's what I use daily to collaborate with <a href="https://zed.dev/team" target="_blank" rel="noopener noreferrer nofollow">my coworkers</a>, as well as some Roc contributors.</li>
+<li>And finally, all the people and companies who have <a href="https://roc-lang.org/donate" target="_blank" rel="noopener noreferrer nofollow">donated</a> to the <a href="https://roc-lang.org/foundation" target="_blank" rel="noopener noreferrer nofollow">nonprofit Roc Programming Language Foundation</a>. Your donations, whether through <a href="https://www.every.org/roc-programming-language-foundation?donateTo=roc-programming-language-foundation" target="_blank" rel="noopener noreferrer nofollow">every.org</a>, <a href="https://liberapay.com/roc_lang" target="_blank" rel="noopener noreferrer nofollow">Liberapay</a>, <a href="https://github.com/sponsors/roc-lang" target="_blank" rel="noopener noreferrer nofollow">GitHub Sponsors</a>, or <a href="https://benevity.com/" target="_blank" rel="noopener noreferrer nofollow">Benevity</a>, have let us pay contributors to improve the language, and we'd love to do more of that! Corporate sponsors are also welcome; <a href="https://roc.zulipchat.com/#narrow/pm-with/281383-user281383" target="_blank" rel="noopener noreferrer nofollow">DM me on Zulip</a> if you'd like to chat about corporate sponsorship.</li>
+</ul>
+<h2><span>What's Next?</span></h2>
+<p>The next release after 0.1.0 will most likely be 0.1.1, with bugfixes and performance improvements based on issues people have already reported on 0.1.0. (It will not take eight years to ship. Most likely sometime in December 2026.) In the meantime, there are automatically-published <a href="https://github.com/roc-lang/nightlies/releases" target="_blank" rel="noopener noreferrer nofollow">nightly releases</a> if you want to try the latest compiler built from the previous day's <code>main</code>.</p>
+<p>After that, here are some things we're exploring for 2027 and beyond:</p>
+<ul>
+<li>Concurrency primitives in the standard library</li>
+<li>Improved test output, as well as support for simulating effects (and testing real effects) and property-based testing out-the-box</li>
+<li>A built-in debugger (in addition to the DWARF debug info we already emit for third-party debuggers to use)</li>
+<li>Features inspired by theorem provers for additional ways to verify Roc programs</li>
+<li>Improving build times for cold builds and optimized builds. (Minimizing development rebuild times was the priority for 0.1.0, since that's the most common feedback loop.)</li>
+</ul>
+<p>It's taken a long time to get this foundation in place, but 0.1.0 is just the beginning for Roc!</p>
+        </div></div></div>
+  <div class="footer">
+    本文由 AI热点监控系统自动抓取 · 内容版权归原作者/网站所有<br>
+    快照仅用于学习交流，如需转载请访问原文
+  </div>
+</div>
+</body>
+</html>

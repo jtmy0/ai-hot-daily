@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<title>Initial Assessment of Anthropic’s Findings on Lattice Cryptography — CIRG - AI热点快照</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:#f8f9fa;color:#1a1a2e;line-height:1.8;min-height:100vh}
+.top-bar{background:#fff;border-bottom:1px solid #e5e7eb;padding:10px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10}
+.top-bar .logo{font-size:14px;font-weight:700;color:#0d9488}
+.top-bar .sep{color:#d1d5db}
+.top-bar .source{font-size:13px;color:#6b7280}
+.top-bar .back{margin-left:auto;font-size:13px;color:#0d9488;text-decoration:none}
+.top-bar .back:hover{text-decoration:underline}
+.container{max-width:760px;margin:0 auto;padding:40px 24px 80px}
+.article-title{font-size:1.8rem;font-weight:700;line-height:1.35;margin-bottom:16px;color:#1a1a2e}
+.article-meta{display:flex;flex-wrap:wrap;gap:16px;padding-bottom:20px;margin-bottom:28px;border-bottom:1px solid #e5e7eb;font-size:14px;color:#6b7280}
+.article-meta a{color:#0d9488;text-decoration:none}
+.article-meta a:hover{text-decoration:underline}
+.article-body{font-size:16.5px;line-height:1.85;color:#1f2937}
+.article-body p{margin-bottom:1.2em;text-align:justify}
+.article-body h1,.article-body h2,.article-body h3{font-size:1.25em;font-weight:700;margin:1.6em 0 0.6em;color:#1a1a2e}
+.article-body a{color:#0d9488}
+.article-body pre,.article-body code{background:#f1f5f9;border-radius:4px;font-size:0.9em}
+.article-body pre{padding:16px;overflow-x:auto;margin:1em 0}
+.article-body code{padding:2px 6px}
+.article-body blockquote{border-left:3px solid #0d9488;padding-left:16px;color:#4b5563;margin:1em 0}
+.article-body ul,.article-body ol{padding-left:1.6em;margin-bottom:1em}
+.article-body li{margin-bottom:0.4em}
+.article-body figure{margin:1.2em 0}
+.article-body figcaption{font-size:13px;color:#9ca3af;text-align:center;margin-top:6px}
+.footer{margin-top:48px;padding-top:20px;border-top:1px solid #e5e7eb;font-size:13px;color:#9ca3af;text-align:center}
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <a class="back" href="../" style="font-size:13px;color:#6b7280;text-decoration:none">← 日报首页</a>
+  <span class="sep">|</span>
+  <span class="logo">AI热点快照</span>
+  <span class="sep">|</span>
+  <span class="source">Hacker News</span>
+  <a class="back" href="https://cirg.org/statements/1/?dedupe" target="_blank" rel="noopener noreferrer">查看原文 ↗</a>
+</div>
+<div class="container">
+  <h1 class="article-title">Initial Assessment of Anthropic’s Findings on Lattice Cryptography — CIRG</h1>
+  <div class="article-meta">
+    <span>作者: By the Cryptography Incident Review Group (cirg.org)</span>
+    <span>来源: Hacker News</span>
+    <span>快照日期: 2026-12-01</span>
+  </div>
+  <div class="article-body"><div><div>
+  
+    
+      
+      
+      <p>November 30, 2026</p>
+    
+
+    <p>On November 16th, Anthropic shared with several of us a <a href="https://github.com/anthropics/formal-math/tree/main/lattices" target="_blank" rel="noopener noreferrer nofollow">collection of mathematical results about lattice cryptography</a>, a leading category of “post-quantum” cryptography (PQC) — the term for cryptosystems meant to be secure against attacks by future quantum computers. We welcome cryptographic research of this kind by frontier AI labs, with responsible disclosure of the results.</p>
+
+    <p>Anthropic’s findings relate to two flavors of lattices: structured ones and unstructured ones. A family of structured lattices called <em>module lattices</em> forms the basis of several NIST PQC standards. Unstructured lattices are the foundation for other cryptosystems that are less efficient, but may offer fewer avenues for attack.</p>
+
+    <p>Anthropic’s most prominent claim is a <em>quantum, quasi-polynomial-time</em> algorithm for attacking certain module-lattice problems, including some versions of Ring- and Module-LWE.<sup><span>1</span></sup> This is discussed below.</p>
+
+    <p>By contrast, Anthropic said it found no improvement in <em>classical</em> (non-quantum) attacks on any mainstream lattice cryptosystems of either flavor, or in quantum attacks on the <em>unstructured</em> ones. Moreover, other findings in its report strengthen the theoretical foundation for cryptography based on unstructured lattices. We view this as meaningful evidence in support of the post-quantum security of mainstream unstructured-lattice systems.</p>
+
+    
+      <h2>NIST structured-lattice PQC standards.</h2>
+
+      <p><em>At present, when applied to NIST’s structured-lattice standards (currently ML-KEM and ML-DSA), Anthropic’s attack algorithm requires vastly more computation than the best previously known attacks.</em> Those earlier attacks are already far beyond practical reach, and the scale of the new attack is <em>galactic</em>.<sup><span>2</span></sup> Moreover, the attack requires large-scale <em>quantum</em> computation, which is far more costly to carry out than classical computation of comparable scale.</p>
+
+      <p>The significance of the new attack is <em>asymptotic</em>: it says that if these standards were scaled up in a certain way, their quantum security would increase much more slowly than previously believed.<sup><span>3</span></sup> This asymptotic improvement comes from exploiting the kind of algebraic structure used in these standards. It is reasonable to expect that the attack will be improved in the near future. A key question is whether such improvements will actually reduce the cost of breaking the NIST standards or other practical structured-lattice systems.</p>
+    
+
+    
+      <h2>Recommendations.</h2>
+
+      <p>We recommend continuing the transition to post-quantum cryptography. At present, the reported attack falls far short of compromising the current NIST standards, and delaying the transition would prolong reliance on existing systems that can be broken with far fewer quantum resources than this new attack requires. Researchers should continue to assess whether these or other techniques could threaten the standards’ intended security.</p>
+
+      <p>We recommend that those adopting the current NIST standards choose the highest security level each application can support. We also encourage hybrids that combine schemes based on different mathematical foundations, and we recommend designing agile systems so that individual schemes can be replaced quickly if the need arises.</p>
+
+      <p>To provide a wider choice of alternatives, we strongly recommend that NIST and other bodies prioritize standardizing additional public-key cryptosystems based on diverse designs, even at some cost in efficiency.</p>
+
+      <p>Finally, we urge frontier AI labs to work with the cryptographic community to assess the systems we rely on today and those we may rely on tomorrow, and to share their findings — including what they tried, which systems resisted attack, and how much effort they devoted to each. This collaboration should be part of a broader investment in cryptanalysis and in the design of more resilient cryptographic systems.</p>
+    
+
+    
+      <ol>
+        <li>Specifically (and ignoring polynomial factors in the input length), the asymptotic running time is <span>n<sup>poly(k) log(n)</sup></span> for module lattices of rank k over power-of-two cyclotomic rings of degree n; this is <span>n<sup>O(log n)</sup></span> for fixed rank k. Anthropic’s result is separate from recent classical, slightly subexponential-time attacks on structured lattices using OpenAI’s refutation of the Exponential Time Hypothesis. <span>↑</span></li>
+        <li>We used AI models to help optimize the current attack and estimate its cost. To give a sense of scale, even (say) <span>2<sup>1000</sup></span> quantum operations would be far below its cost for the smallest parameter sets (ML-KEM-512 and ML-DSA-44), even under assumptions favorable to the attacker. <span>↑</span></li>
+        <li>More precisely, the asymptotic speedup applies as the degree n of each structured component grows. By contrast, ML-KEM and ML-DSA reach higher security levels by increasing the number of components (the rank k) while keeping <span>n=256</span> fixed. <span>↑</span></li>
+      </ol>
+    
+  
+</div></div></div>
+  <div class="footer">
+    本文由 AI热点监控系统自动抓取 · 内容版权归原作者/网站所有<br>
+    快照仅用于学习交流，如需转载请访问原文
+  </div>
+</div>
+</body>
+</html>
