@@ -91,7 +91,7 @@ body { background: var(--bg-outer); font-family: var(--font-body); min-height: 1
       <a class="back-link" href="./">← 归档首页</a>
       <h1>AI 热点日报</h1>
       <div class="subtitle">
-        <span class="date">2026年12月3日，星期四 · 道法术器解读</span>
+        <span class="date">2026年12月3日，星期四· 含新增 · 道法术器解读</span>
         <div class="controls">
           <button id="expandAll">展开全部</button>
           <button id="collapseAll">收起全部</button>
@@ -103,221 +103,212 @@ body { background: var(--bg-outer); font-family: var(--font-body); min-height: 1
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-3);"></div>
           <div class="info">
-            <h3>NSA强推后量子密码迁移</h3>
-            <div class="meta">Hacker News · 🔥 100 · 11小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> 后量子密码迁移进入倒计时</h3>
+            <div class="meta">Hacker News · 🔥 58 · 8小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：密码安全正从「算法强度竞争」转向「时间窗口竞争」，量子计算威胁尚未落地，但<strong>迁移周期长于威胁到来速度</strong>已成为共识，安全治理的核心逻辑是提前十年布局而非临阵换枪。
-<strong>法</strong>：对长周期基础设施风险，采用<strong>「先盘点、后分级、再迁移」</strong>的存量治理路径，把不可逆的高成本改造拆解为可并行的分阶段任务，适用于所有技术债治理场景。
-<strong>术</strong>：
-- 建立加密资产清单，标注数据保密期超过10年的系统为优先迁移对象
-- 采用混合密钥方案过渡，新旧算法并行运行降低切换风险
-- 将密码敏捷性写入采购与架构评审标准
-<strong>器</strong>：NIST PQC 标准算法（ML-KEM、ML-DSA）、OpenSSL 3.x、企业密码资产管理平台。</p>
-<a class="source-link" href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：密码体系的更替从来不是技术问题而是时间问题，量子计算威胁的确定性正在把&quot;未来风险&quot;压缩成&quot;当下工程&quot;，<strong>迁移窗口期比想象中更短</strong>。
+<strong>法</strong>：对存在长周期敏感数据的系统，采用<strong>先采集后解密</strong>的威胁模型倒推，把密码敏捷性作为架构设计的一等公民，而非事后补丁。
+<strong>术</strong>：盘点现有系统中生命周期超过十年的加密资产；建立密码算法可替换的抽象层，避免硬编码；对历史归档数据优先评估重加密成本。
+<strong>器</strong>：NIST 后量子标准算法（ML-KEM、ML-DSA）、OpenSSL 与 BoringSSL 的 PQC 分支、各云厂商的密钥管理服务。</p>
+<a class="source-link" href="https://openai.com/index/joint-statement-post-quantum-cryptography/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
-      <div class="entry" data-cat="sec" style="animation-delay: 0.18s;">
+      <div class="entry" data-cat="ai" style="animation-delay: 0.18s;">
         <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-3);"></div>
+          <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>OpenSSH落地后量子加密</h3>
-            <div class="meta">Hacker News · 🔥 56 · 7小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> AI攻击链已形成完整闭环</h3>
+            <div class="meta">Hacker News · 🔥 55 · 4小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：开源基础设施的安全升级遵循<strong>「标准先行、实现跟进、默认开启」</strong>的渐进路径，后量子密码从国家建议走向默认配置，标志威胁评估已转化为工程实践，<strong>默认值即政策</strong>。
-<strong>法</strong>：重大安全能力落地依赖<strong>「参考实现+默认配置+向后兼容」</strong>三件套，通过降低采用门槛而非强制命令推动生态扩散，可复用于任何协议升级。
-<strong>术</strong>：
-- 在测试环境启用混合密钥交换，验证与现有客户端兼容性
-- 监控握手延迟与CPU开销，评估规模化部署成本
-- 制定回滚预案，保留经典算法作为降级选项
-<strong>器</strong>：OpenSSH 最新版、ML-KEM 混合密钥交换、ssh-audit 检测工具。</p>
-<a class="source-link" href="https://www.openssh.org/pq.html" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI 安全正从&quot;模型漏洞&quot;的单点讨论转向<strong>攻击链路的系统化拆解</strong>，攻防双方都在用工程化思维对待 AI 系统，单点防护必然失效。
+<strong>法</strong>：把 AI 系统按数据摄入、训练、部署、推理、输出五段拆解，逐段识别攻击面并设置检测点，形成<strong>纵深防御</strong>而非依赖单一护栏。
+<strong>术</strong>：绘制自有 AI 系统的数据流与信任边界；在提示注入、模型窃取、供应链投毒三类高频路径上部署检测；建立红队演练的常态化机制。
+<strong>器</strong>：MITRE ATLAS 攻击知识库、OWASP LLM Top 10、各类 LLM 护栏与输入过滤框架。</p>
+<a class="source-link" href="https://ai-killchain.airwars.org/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.26s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>智能体加速量子算法发现</h3>
-            <div class="meta">Hacker News · 🔥 53 · 11小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> 巨头联手推动密码体系升级</h3>
+            <div class="meta">36kr · 🔥 77 · 3小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：科研范式正从「人类提出假设」转向<strong>「智能体搜索+形式化验证」</strong>的闭环，AI 负责广度探索、形式化方法负责正确性担保，二者结合使算法发现从灵感驱动变为可规模化生产。
-<strong>法</strong>：在需要严格正确性的探索领域，采用<strong>「生成-验证分离」</strong>架构：生成端追求多样性，验证端保证可靠性，适用于芯片设计、协议优化等场景。
-<strong>术</strong>：
-- 将问题形式化为可机器检验的规约，作为验证端基准
-- 用智能体批量生成候选方案，自动过滤不可验证项
-- 对通过验证的结果做人工复核，防止规约本身存在漏洞
-<strong>器</strong>：形式化验证工具（Coq、Lean）、LLM 智能体框架、量子电路模拟器。</p>
-<a class="source-link" href="https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：当竞争激烈的巨头在基础设施标准上罕见联手，说明<strong>威胁已超出单家企业的应对能力</strong>，行业正从各自为战转向共同底座的重建。
+<strong>法</strong>：在底层标准变革期，跟随联盟共识比自研路线更划算，<strong>尽早对齐主流标准</strong>可降低未来互操作与合规成本。
+<strong>术</strong>：跟踪联盟声明的技术路线与时间表；评估自有产品中加密模块的替换优先级；在采购合同中加入密码敏捷性条款。
+<strong>器</strong>：OpenAI、Anthropic 等八家巨头的联合声明、NIST PQC 标准、主流云厂商的迁移指南。</p>
+<a class="source-link" href="https://www.36kr.com/p/4096251977827075" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
-      <div class="entry" data-cat="ai" style="animation-delay: 0.33999999999999997s;">
+      <div class="entry" data-cat="sec" style="animation-delay: 0.33999999999999997s;">
         <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-1);"></div>
+          <div class="bullet" style="background: var(--tab-3);"></div>
           <div class="info">
-            <h3>智能体竞争转向数据供给层</h3>
-            <div class="meta">GitHub Trending · 🔥 76 · 11小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> NSA推动后量子密码迁移</h3>
+            <div class="meta">Hacker News · 🔥 100 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：智能体的能力上限不再由模型参数决定，而由可获取、可清洗、可结构化的外部知识质量决定，数据供给层正在成为比模型层更稀缺的竞争位。<strong>法</strong>：把非结构化网页转为模型可直接消费的结构化输入，是任何智能体落地场景都需先解决的前置工程，先建数据管道再谈应用。<strong>术</strong>：1. 对目标站点做抓取与反爬可行性验证，评估合规边界；2. 将抓取结果统一转为 Markdown 或结构化 JSON，降低下游解析成本；3. 建立增量更新与去重机制，避免知识库腐化。<strong>器</strong>：Firecrawl、向量数据库、RAG 编排框架。</p>
-<a class="source-link" href="https://github.com/firecrawl/firecrawl" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：密码安全的核心矛盾是攻击算力增长与防护周期错配，量子计算把这一矛盾推到临界点，<strong>加密迁移是长达十年的基础设施工程</strong>，而非一次性升级。
+<strong>法</strong>：安全体系应遵循<strong>先盘点、后替换、再验证</strong>的迁移路径，把长期风险拆解为可分批交付的工程任务，适用于所有面临技术代际切换的系统。
+<strong>术</strong>：建立加密资产清单，标注长期敏感数据与长生命周期设备；优先对需长期保密的数据启用混合密钥交换；设定迁移里程碑并纳入合规审计。
+<strong>器</strong>：NIST 后量子标准算法（ML-KEM、ML-DSA）、OpenSSL 与 BoringSSL 的 PQC 分支、各类密码资产发现工具。</p>
+<a class="source-link" href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.42000000000000004s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>推理部署优化成降本主线</h3>
-            <div class="meta">GitHub Trending · 🔥 55 · 11小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> WireGuard后量子化实践</h3>
+            <div class="meta">Hacker News · 🔥 68 · 15小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：模型能力趋同后，成本与延迟成为实际落地的决定性变量，推理侧的编译优化与硬件适配是长期确定性方向，而非短期热点。<strong>法</strong>：在算力受限场景中，通过图优化、量化与算子融合把同一模型压到更低成本硬件上运行，是跨行业通用的降本路径。<strong>术</strong>：1. 先做模型量化与算子融合的基准测试，量化精度损失与吞吐收益；2. 针对目标硬件做算子级适配，避免通用后端带来的性能损耗；3. 建立端到端延迟与成本的持续监控，防止优化回退。<strong>器</strong>：OpenVINO、ONNX Runtime、量化工具链。</p>
-<a class="source-link" href="https://github.com/openvinotoolkit/openvino" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：开源协议的后量子改造正在从标准讨论进入工程落地，<strong>协议层的密码敏捷性</strong>决定系统能否平滑换代，而非被单一算法锁死。
+<strong>法</strong>：在协议设计中预留<strong>算法可替换接口</strong>，用混合模式过渡，先兼容再切换，适用于任何需要长期演进的安全与通信系统。
+<strong>术</strong>：在握手阶段并行运行经典与后量子密钥交换；保留旧版本兼容开关以便灰度回滚；用真实流量压测握手延迟与包体膨胀。
+<strong>器</strong>：WireGuard、混合 KEM 实现库（如 liboqs）、性能基准测试工具。</p>
+<a class="source-link" href="https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.5s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>后量子迁移进入工程阶段</h3>
-            <div class="meta">Hacker News · 🔥 65 · 6小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> 谷歌AI眼镜与Gemini新模型</h3>
+            <div class="meta">36kr · 🔥 55 · 9小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：量子计算对现有公钥体系的威胁是时间问题而非是否问题，密码学迁移的周期以年计，提前布局的机构将在合规与安全上获得结构性优势。<strong>法</strong>：对长期敏感数据采用先收集后解密的威胁模型评估，把加密协议升级纳入常规工程迭代而非应急项目，是任何基础设施团队可复用的安全策略。<strong>术</strong>：1. 盘点现有协议中依赖椭圆曲线与 RSA 的环节，标记长期数据存储点；2. 在 WireGuard 等隧道层试点后量子密钥交换，测试握手开销；3. 制定混合密钥方案过渡期，保留经典算法兼容。<strong>器</strong>：WireGuard、后量子 KEM 实现、OpenSSL 实验分支。</p>
-<a class="source-link" href="https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI 竞争正从模型参数转向<strong>多模态入口争夺</strong>，眼镜等可穿戴设备是把模型能力嵌入日常场景的载体，<strong>入口即数据、数据即壁垒</strong>。
+<strong>法</strong>：以硬件为触点、模型为内核、场景为切口，先在垂直高频场景（翻译、识物、问答）建立使用习惯，再扩展生态，适用于所有 AI 硬件化尝试。
+<strong>术</strong>：优先验证同传与视觉问答的端到端延迟；评估离线与云端协同的算力分配；明确隐私边界与拍摄提示机制以降低合规阻力。
+<strong>器</strong>：Gemini 系列模型、AI 眼镜硬件平台、端侧推理框架与实时语音同传能力。</p>
+<a class="source-link" href="https://www.36kr.com/p/4095866956710656" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.58s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>AI落地卡在组织设计</h3>
-            <div class="meta">Hacker News · 🔥 54 · 9小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> Agent 需要自己的 eBPF</h3>
+            <div class="meta">Hacker News · 🔥 54 · 8小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI 采用率的瓶颈已从模型能力转向组织能力，技术扩散的长期规律是<strong>先重构流程与权责，再谈工具收益</strong>，这一顺序不会因模型迭代而改变。
-<strong>法</strong>：把 AI 项目当作组织变革项目而非 IT 采购项目，先识别决策链与信息流中的摩擦点，再用工具去消除，而非先买工具再找场景。
-<strong>术</strong>：盘点跨部门流程中重复的信息搬运环节；为每个 AI 场景指定流程负责人而非仅技术负责人；用试点团队的周期数据对比替代满意度问卷。
-<strong>器</strong>：内部知识库、工作流自动化平台、协作与审批系统。</p>
-<a class="source-link" href="https://cottageindustry.ai/p/ai-adoption-is-an-org-design-problem" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：Agent 的可观测与安全治理正从应用层日志下沉到内核级追踪，这是所有自治系统走向生产环境的必经阶段。<strong>法</strong>：为高自治系统建立独立于业务代码的旁路观测层，用内核钩子采集行为而非依赖 Agent 自报，可迁移到任何需要审计的自动化系统。<strong>术</strong>：先用 eBPF 采集 Agent 的系统调用与网络出站行为建立基线；再对越权文件访问和异常外联设告警；最后把追踪数据接入现有 APM 而非另建平台。<strong>器</strong>：eBPF、Cilium、Tetragon、Pixie。</p>
+<a class="source-link" href="https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.66s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>编程语言开始为智能体设计</h3>
-            <div class="meta">Hacker News · 🔥 53 · 8小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> Agent 知识基建成新赛道</h3>
+            <div class="meta">GitHub Trending · 🔥 84 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：软件的生产者正从人扩展到智能体，语言与工具链的设计目标随之从<strong>人类可读性转向机器可验证性</strong>，这是开发范式迁移的长期方向。
-<strong>法</strong>：凡是被大规模自动化接管的生产环节，其接口与约束都会重新设计以适配自动化主体，判断新工具价值应看它是否降低了自动执行方的出错成本。
-<strong>术</strong>：在新语言上跑通一个端到端小项目，重点观察错误信息与类型约束是否利于自动修正；评估与现有 CI 和代码审查流程的接入成本；对生成代码建立可回滚的验证层。
-<strong>器</strong>：Truss 语言、代码生成智能体、CI 流水线与静态检查工具。</p>
-<a class="source-link" href="https://github.com/finiteloop/truss" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：Agent 竞争焦点正从模型能力转向<strong>上下文供给质量</strong>，谁能稳定把网页与文档转成干净结构化数据，谁就掌握 Agent 效果的上游阀门。<strong>法</strong>：把非结构化外部信息做成可复用基础设施，用统一抓取加清洗接口服务多个下游应用，避免每个 Agent 重复造轮子。<strong>术</strong>：优先接入带 JS 渲染与反爬处理的抓取服务；对输出统一做 Markdown 化与分块，控制 token 成本；为高频站点建缓存层降低延迟与费用。<strong>器</strong>：Firecrawl、Playwright、Unstructured、向量数据库。</p>
+<a class="source-link" href="https://github.com/firecrawl/firecrawl" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.74s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>本地优先工具蚕食订阅软件</h3>
-            <div class="meta">GitHub Trending · 🔥 75 · 11小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> 本地优先剪辑工具崛起</h3>
+            <div class="meta">GitHub Trending · 🔥 75 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：开源与本地优先方案持续压缩 SaaS 的订阅溢价，<strong>数据留在本地、能力按需调用</strong>正在成为内容生产工具的默认形态，云服务的护城河从功能转向协作与合规。
-<strong>法</strong>：以开源核心加托管增值的分层策略对抗订阅模式，用零边际成本的分发换取生态位，再向团队协作与合规能力收费。
-<strong>术</strong>：在本地部署并跑通一条完整剪辑流水线，测算算力与时间成本；核对 MCP 接口能否接入现有智能体工作流；评估素材版权与数据出境合规边界。
-<strong>器</strong>：AutoClip、MCP 服务器、本地推理环境与开源剪辑模型。</p>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：SaaS 订阅制工具正被<strong>本地优先加开源</strong>模式从底部侵蚀，算力下沉到终端使一次性成本替代持续订阅成为可行路径。<strong>法</strong>：把云端重计算迁移到本地设备，用开源核心加 MCP 接口换取生态位，以零订阅切入被高价工具垄断的细分市场。<strong>术</strong>：先评估本地 GPU 能否支撑目标模型的推理时延；用 MCP server 形式暴露能力以便接入现有 Agent 工作流；以开源核心加托管服务做双轨变现。<strong>器</strong>：AutoClip、Whisper、FFmpeg、MCP 协议。</p>
 <a class="source-link" href="https://github.com/zhouxiaoka/autoclip" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.82s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>软件全面Agent化接口层</h3>
-            <div class="meta">GitHub Trending · 🔥 68 · 11小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> 软件全面Agent原生化</h3>
+            <div class="meta">GitHub Trending · 🔥 71 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：软件交互正从人机图形界面向智能体可调用的命令行接口迁移，<strong>Agent-Native 成为软件的新交付标准</strong>，长期看没有可编程接口的产品将被智能体生态排除在外。
-<strong>法</strong>：把现有能力封装为<strong>机器可读、可组合的最小调用单元</strong>，让智能体而非人类成为第一使用者，这一策略可复用于任何待接入自动化生态的产品。
-<strong>术</strong>：梳理核心功能并映射为稳定 CLI 命令；为每条命令补充结构化参数说明与错误码；在 CLI-Hub 类目录登记以获取智能体流量。
-<strong>器</strong>：CLI-Anything、CLI-Hub、各类 Agent 框架与 MCP 类协议。</p>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：软件交互正从图形界面向Agent可调用的命令行接口迁移，<strong>Agent原生化</strong>是继GUI之后的下一次交互范式转移，长期趋势是每个软件都必须提供机器可读的调用面。<strong>法</strong>：把现有能力封装为<strong>标准化、可组合的CLI接口</strong>，让AI Agent无需理解UI即可编排调用，这套思路可复用于任何存量系统的AI化改造。<strong>术</strong>：梳理高频操作路径并抽象为原子命令；为命令补充结构化参数与返回格式；建立Agent调用日志以迭代接口粒度。<strong>器</strong>：CLI-Anything、CLI-Hub、各类Agent编排框架。</p>
 <a class="source-link" href="https://github.com/HKUDS/CLI-Anything" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.9s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>小模型训练门槛降至小时级</h3>
-            <div class="meta">GitHub Trending · 🔥 67 · 11小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> 小模型训练门槛归零</h3>
+            <div class="meta">GitHub Trending · 🔥 68 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：大模型能力下沉与训练成本持续走低，<strong>从零训练小参数模型正从科研行为变为工程常识</strong>，掌握训练全流程比调用 API 更具长期议价能力。
-<strong>法</strong>：用<strong>极小规模复现完整训练链路</strong>，以最低成本打通数据、预训练、微调、评测闭环，再按需放大规模，适用于任何重资产技术的学习与验证。
-<strong>术</strong>：按 minimind 流程跑通 64M 模型两小时训练；记录数据配比与超参对 loss 的影响；将脚本容器化以便复现与横向对比。
-<strong>器</strong>：minimind、单卡 GPU、PyTorch 训练栈、开源小模型权重。</p>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：大模型能力下沉与训练成本骤降同步发生，<strong>64M级小模型两小时可训</strong>意味着模型训练从机构专属变为个人可复现的基础技能，长期看边缘端专用小模型将大量涌现。<strong>法</strong>：用<strong>极小规模可复现实验</strong>替代黑箱调用，通过亲手训练理解数据、架构与损失的因果关系，这套方法适用于任何想建立AI底层认知的团队。<strong>术</strong>：先跑通官方最小复现脚本确认环境；固定随机种子做对照实验；记录每轮loss与样本质量变化。<strong>器</strong>：minimind、单卡GPU、开源训练脚本与数据集。</p>
 <a class="source-link" href="https://github.com/jingyaogong/minimind" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="dev" style="animation-delay: 0.98s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-2);"></div>
           <div class="info">
-            <h3>知识库工具走向开源替代</h3>
-            <div class="meta">GitHub Trending · 🔥 65 · 11小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> 知识库工具走向开源</h3>
+            <div class="meta">GitHub Trending · 🔥 66 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：协作与知识管理市场正被<strong>开源加本地部署</strong>模式侵蚀，数据主权与可迁移性成为企业选型的硬约束，闭源 SaaS 的锁定溢价持续收窄。
-<strong>法</strong>：以<strong>开源核心加托管增值</strong>切入成熟品类，用自部署消除采购顾虑，再靠团队协作与运维服务变现，适用于所有被少数厂商垄断的工具赛道。
-<strong>术</strong>：在 AFFiNE 上搭建团队知识库并验证文档与白板一体化流程；评估自部署的运维与备份成本；对比 Notion、Miro 的迁移与导出路径。
-<strong>器</strong>：AFFiNE、Notion、Miro、自建服务器与容器部署环境。</p>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：协作知识工具正从SaaS锁定走向<strong>开源可自托管</strong>，数据主权与可扩展性成为选型核心，长期趋势是文档、白板、数据库边界融合为一体化工作空间。<strong>法</strong>：以<strong>开源底座加自建部署</strong>替代订阅制工具，把数据资产留在自有基础设施上，再按需二次开发，适用于所有对数据合规敏感的组织。<strong>术</strong>：评估自托管部署成本与运维负担；验证导入导出格式的开放性；优先接入已有身份认证体系。<strong>器</strong>：AFFiNE、Notion、Miro、自托管容器环境。</p>
 <a class="source-link" href="https://github.com/sponsors/toeverything" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 1.06s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>DeepSeek开源冲击算力壁垒</h3>
-            <div class="meta">36kr · 🔥 69 · 23小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> 推理优化工具成刚需</h3>
+            <div class="meta">GitHub Trending · 🔥 55 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI 竞争的核心壁垒正从硬件算力垄断转向软件效率与生态开放，开源生产级代码意味着推理成本曲线被主动压低，长期看算力稀缺性溢价会被算法优化持续侵蚀。<strong>法</strong>：以开源换生态位，用工程效率对冲硬件依赖，适用于任何被上游卡脖子的技术领域——先降低全行业使用门槛，再在服务与集成层建立话语权。<strong>术</strong>：1. 立即评估该开源代码在自有推理链路的替换可行性，测算单位 token 成本降幅；2. 在非核心业务先做灰度验证，记录稳定性与精度损失；3. 同步梳理对英伟达 GPU 的依赖清单，标记可迁移模块。<strong>器</strong>：DeepSeek 开源代码库、vLLM/SGLang 推理框架、国产算力平台。</p>
-<a class="source-link" href="https://www.36kr.com/p/4094509067900544" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI 竞争重心正从训练侧转向推理侧，模型能力趋同后，单位推理成本决定商业化生死，开源部署工具因此成为基础设施级入口。
+<strong>法</strong>：在算力受限的现实约束下，通过软硬件协同优化把通用模型压进异构硬件，是任何 AI 落地场景都适用的降本路径。
+<strong>术</strong>：先用工具做模型量化与算子融合，再针对目标硬件做算子级调优；把推理延迟与吞吐纳入上线前的固定评测项；优先在边缘设备验证可行性再回迁云端。
+<strong>器</strong>：OpenVINO、ONNX Runtime、TensorRT、各类 NPU/CPU 异构平台。</p>
+<a class="source-link" href="https://github.com/openvinotoolkit/openvino" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
-      <div class="entry" data-cat="sec" style="animation-delay: 1.1400000000000001s;">
-        <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-3);"></div>
-          <div class="info">
-            <h3>NSA安全公告的应对逻辑</h3>
-            <div class="meta">Hacker News · 🔥 68 · 8小时前</div>
-          </div>
-          <div class="expand-icon">▼</div>
-        </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：国家级安全机构发布技术公告，本质是把地缘博弈转化为企业合规成本，长期趋势是<strong>安全合规从可选项变为基础设施门槛</strong>，任何依赖境外组件的技术栈都会被持续审视。<strong>法</strong>：把外部合规压力前置为架构设计约束，用<strong>可替换性</strong>替代事后补救——凡涉及关键链路的组件，默认准备国产或自研备选方案。<strong>术</strong>：1. 对照公告涉及的攻击面做一次资产盘点，标记暴露在公网的边界系统；2. 建立组件来源清单与替换预案，优先处理无替代方案的环节；3. 把补丁响应时限写入运维 SLA。<strong>器</strong>：CISA KEV 清单、SBOM 工具（Syft/CycloneDX）、漏洞扫描平台。</p>
-<a class="source-link" href="https://words.filippo.io/nsa-advisory/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
-      </div>
-      <div class="entry" data-cat="ai" style="animation-delay: 1.2200000000000002s;">
+      <div class="entry" data-cat="ai" style="animation-delay: 1.1400000000000001s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>闭源模型透明度的博弈</h3>
-            <div class="meta">Hacker News · 🔥 67 · 7小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> 后量子迁移进入倒计时</h3>
+            <div class="meta">zhihu · 🔥 58 · 7小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：头部实验室内部模型与公开模型的差距，是<strong>信息不对称构筑的商业护城河</strong>，呼吁公开本质是要求把竞争拉回可验证的透明赛道，长期看监管与公众压力会迫使能力披露走向分级透明。<strong>法</strong>：在能力领先与安全披露之间建立<strong>分层发布机制</strong>——对外公布评测结论与风险边界，保留权重与训练细节，用可验证性换取信任而不牺牲优势。<strong>术</strong>：1. 建立第三方可复现的评测基准，公开方法与结果而非模型本身；2. 对高风险能力做分级披露，明确红线能力不发布；3. 主动参与行业标准制定，抢占披露规则定义权。<strong>器</strong>：公开评测基准（HELM/ARC）、模型卡（Model Card）、红队测试框架。</p>
-<a class="source-link" href="https://www.dwarkesh.com/p/no-internal-external-gap" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：量子计算对现有公钥体系的威胁是确定性的时间问题，<strong>密码迁移的周期远长于技术突破周期</strong>，巨头联合呼吁本质是抢在风险兑现前完成存量系统改造。
+<strong>法</strong>：面对长周期、高不确定性的系统性风险，正确策略是<strong>先做资产盘点与密码敏捷化改造</strong>，而非等待标准完全定型再动手。
+<strong>术</strong>：梳理所有依赖 RSA/ECC 的证书与固件链路；在 TLS 与签名环节引入混合密钥方案做兼容测试；把密码算法可替换性写入采购与架构规范。
+<strong>器</strong>：NIST 后量子标准算法集、OpenSSL 与各类 TLS 库的 PQC 分支、硬件安全模块。</p>
+<a class="source-link" href="https://www.zhihu.com/question/2111808670300364928" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+      <div class="entry" data-cat="other" style="animation-delay: 1.2200000000000002s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-6);"></div>
+          <div class="info">
+            <h3><span class="badge-icon"> 🆕</span> 皮卡是出海利润新切口</h3>
+            <div class="meta">toutiao · 🔥 80 · 刚刚</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：国内乘用车市场增速见顶后，<strong>商用车与海外高毛利细分市场成为增量主战场</strong>，皮卡兼具工具属性与高单价，是产能外溢的自然出口。
+<strong>法</strong>：当本土市场进入存量竞争，用成熟供应链切入海外细分品类，以品类差异化绕开正面价格战，是可复用的增长路径。
+<strong>术</strong>：优先选择皮卡渗透率高、关税与本地化政策友好的区域建渠道；复用现有三电与平台摊薄研发成本；以商用场景客户为切入口建立服务网络。
+<strong>器</strong>：现有新能源平台、海外经销与本地组装体系、区域政策与关税数据库。</p>
+<a class="source-link" href="https://www.toutiao.com/trending/7714984047146962473/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
     </div>
     <div class="footer">
-      <span>Generated by AI Hot Monitor v2 · DeepSeek · 11:01:07</span>
+      <span>Generated by AI Hot Monitor v2 · DeepSeek · 20:01:04</span>
       <span class="badge">💡 点击条目展开深度解读</span>
     </div>
   </div>
