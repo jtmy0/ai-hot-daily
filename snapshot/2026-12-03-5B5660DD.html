@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<title>DeepSeek开源生产级代码，挑战英伟达基石-36氪 - AI热点快照</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:#f8f9fa;color:#1a1a2e;line-height:1.8;min-height:100vh}
+.top-bar{background:#fff;border-bottom:1px solid #e5e7eb;padding:10px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10}
+.top-bar .logo{font-size:14px;font-weight:700;color:#0d9488}
+.top-bar .sep{color:#d1d5db}
+.top-bar .source{font-size:13px;color:#6b7280}
+.top-bar .back{margin-left:auto;font-size:13px;color:#0d9488;text-decoration:none}
+.top-bar .back:hover{text-decoration:underline}
+.container{max-width:760px;margin:0 auto;padding:40px 24px 80px}
+.article-title{font-size:1.8rem;font-weight:700;line-height:1.35;margin-bottom:16px;color:#1a1a2e}
+.article-meta{display:flex;flex-wrap:wrap;gap:16px;padding-bottom:20px;margin-bottom:28px;border-bottom:1px solid #e5e7eb;font-size:14px;color:#6b7280}
+.article-meta a{color:#0d9488;text-decoration:none}
+.article-meta a:hover{text-decoration:underline}
+.article-body{font-size:16.5px;line-height:1.85;color:#1f2937}
+.article-body p{margin-bottom:1.2em;text-align:justify}
+.article-body h1,.article-body h2,.article-body h3{font-size:1.25em;font-weight:700;margin:1.6em 0 0.6em;color:#1a1a2e}
+.article-body a{color:#0d9488}
+.article-body pre,.article-body code{background:#f1f5f9;border-radius:4px;font-size:0.9em}
+.article-body pre{padding:16px;overflow-x:auto;margin:1em 0}
+.article-body code{padding:2px 6px}
+.article-body blockquote{border-left:3px solid #0d9488;padding-left:16px;color:#4b5563;margin:1em 0}
+.article-body ul,.article-body ol{padding-left:1.6em;margin-bottom:1em}
+.article-body li{margin-bottom:0.4em}
+.article-body figure{margin:1.2em 0}
+.article-body figcaption{font-size:13px;color:#9ca3af;text-align:center;margin-top:6px}
+.footer{margin-top:48px;padding-top:20px;border-top:1px solid #e5e7eb;font-size:13px;color:#9ca3af;text-align:center}
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <a class="back" href="../" style="font-size:13px;color:#6b7280;text-decoration:none">← 日报首页</a>
+  <span class="sep">|</span>
+  <span class="logo">AI热点快照</span>
+  <span class="sep">|</span>
+  <span class="source">36kr</span>
+  <a class="back" href="https://www.36kr.com/p/4094509067900544" target="_blank" rel="noopener noreferrer">查看原文 ↗</a>
+</div>
+<div class="container">
+  <h1 class="article-title">DeepSeek开源生产级代码，挑战英伟达基石-36氪</h1>
+  <div class="article-meta">
+    <span>作者: 字母AI</span>
+    <span>来源: 36kr</span>
+    <span>快照日期: 2026-12-03</span>
+  </div>
+  <div class="article-body"><div><div>
+ 
+ 
+  <p>DeepSeek又开源了一个新项目，向英伟达赖以生存的基石发起了挑战。</p>
+  <p>这个项目叫做DeepInfer，它是DeepSeek自研的推理框架，DeepSeek官方称其为生产级代码。</p>
+  <p>DeepSeek V4.1 Flash，正是通过DeepInfer才能在国产芯片上承接大规模用户流量。并且，根据DeepInfer的开源协议，任何团队都可以拿它去部署、修改和商用。</p>
+  <p>DeepSeek公布的线上数据显示，跑在国产芯片上的DeepInfer，首字时延已经和竞品处在同一量级，每卡每小时的收入达到了118元。</p>
+  <p>根据社区的推算，基本可以认定，DeepSeek所指的海外竞品，是英伟达的GB系列GPU。</p>
+  <p>而就在开源DeepInfer的前一天，美国顶尖黑客乔治·霍兹（George Hotz）发长文称，梁文锋是时代的英雄。</p>
+  <h2>01</h2>
+  <h2><strong>DeepSeek到底开源了什么？</strong></h2>
+  <p>GPU的算力取决于芯片的制程，但除此之外，芯片之上还有一层软件，负责算子怎么写，卡与卡之间怎么通信，显存怎么分配，请求怎么排队调度。这些也是决定GPU性能的重要因素。</p>
+  <p>同样的硬件，只要这层软件做得不好，那性能就会非常糟糕。</p>
+  <p>DeepInfer做的就是这一层。如前文所述，它是DeepSeek自己线上大规模服务的推理引擎，最初主要基于vLLM搭建，再借鉴SGLang和TensorRT-LLM。</p>
+  <p>你可以把它理解成一个“vLLM的DeepSeek超级魔改自研版”，而且采用的是Apache 2.0宽松协议，甚至可以直接拿走商用。</p>
+  <p>按照DeepSeek的公告，本次开源版本系统性地优化了核心算子、通信与内存管理、推理流程与任务调度。代码仓库的更新记录写到：融合注意力算子、FP8计算输出、批次不变推理与确定性采样、用大页内存分配 KV 缓存、优化专家负载均衡中的数据搬运。</p>
+  <p>看不懂没关系，给大家中译中一下：DeepInfer要把国产算力芯片的性能，尽可能地压榨出来，同时还让结果稳定、可复现。</p>
+  <p>“生产级”三个字，是有线上数据作证的。</p>
+  <p></p>
+  <p>DeepSeek公布了北京时间12月1日16:00至18:00的实际运行情况。</p>
+  <p>在平均98.44K tokens的超长输入下，首字时延P50为277毫秒，P90为459毫秒；单流输出速度137.9 tokens/s；输入缓存命中率97.2%，KV缓存在不活跃后可保存72小时以上。按闲时价格计算，每卡每小时收入约117.9元。</p>
+  <p><strong>DeepSeek也承认，和全球最顶级的GPU还存在差距。</strong></p>
+  <p>同一张表里列出了“某竞品”的数据。预填充阶段每卡满载吞吐77.74K tps，约为国产算力26.03K tps的三倍；每卡每小时收入318.1元，也明显更高。</p>
+  <p>DeepSeek给出的结论是：新一代国产算力按最高标准提供AI推理服务的能力，已在真实业务中得到验证。</p>
+  <p>需要说明的是，此次开源，是以离线推理的核心能力作为主体，DeepSeek搭建完整在线服务所需的部分组件并不在其中。</p>
+  <p>可即便如此，核心的那部分，也就是让模型在国产算力上又快又稳地跑起来的方法，已经走出实验室阶段，完完整整地商业落地了。</p>
+  <h2>02</h2>
+  <h2><strong>挑战英伟达的基石</strong></h2>
+  <p>过去谈国产替代，往往都围绕着硬件。比如宣布适配完成，跑通某个模型，试点承接一小部分业务。</p>
+  <p>但英伟达之所以能让全球所有AI产业绕着它转，并不是因为它的硬件，相反，英伟达真正的基石，是发布至今的CUDA。</p>
+  <p>CUDA是GPU并行计算平台，包含算子库、通信库、工具链，可以让开发者用写代码的方式来控制GPU。</p>
+  <p>主流的大模型大多都是写在CUDA上的。换一种GPU芯片，就意味着要重写算子、重调性能，而且CUDA的工具完整，也便于AI开发者在上面编程。</p>
+  <p>梁文锋2024年接受《暗涌》采访时称，英伟达的显卡“理论上没有任何技术秘密”，“但重新组织团队以及追赶下一代技术都需要时间，所以实际的护城河还是很宽”。随后他表示，很多国产芯片发展不起来，也是因为“缺乏配套的技术社区，只有第二手消息”。</p>
+  <p></p>
+  <p><strong>DeepSeek这次撼动的，便是英伟达的基石。</strong></p>
+  <p>DeepInfer把DeepSeek的FlashMLA、DeepGEMM(国产算力芯片版本叫做DeepGEMM-Ascend)、DeepEP这些原本是CUDA上才有的高性能算子，在国产芯片上重新实现，并优化到能抗住DeepSeek这种规模的线上流量，再用同一棵代码树、一个环境变量切换后端，等于是把“推理框架”和“CUDA”这两个本来绑死的东西给解耦了。</p>
+  <p>英伟达的CUDA循环是一个自我锁死的闭环。</p>
+  <p>英伟达通过投资，让主流软件框架只能跑在CUDA上，再根据顶尖开发者的反馈优化CUDA。国产芯片就算造出来也没软件能跑。于是国产芯片厂商没有用户，也就得不到反馈，无法优化、无法形成生态。到最后大家就更离不开CUDA，开发者也只会写CUDA。</p>
+  <p>DeepInfer开源之后，很有可能启动一个反向循环：国产芯片有软件可用，开源让更多人免费使用，国产芯片厂商拿到反馈，实现优化，最终形成完整且健康的国产算力生态。</p>
+  <p>早在9月30日的时候，DeepSeek开源了面向国产算力的基础设施组件，包括高级语言编译工具TileLang，以及矩阵运算库DeepGEMM、跨设备通信库DeepEP、稀疏注意力算子FlashMLA等，与此前面向英伟达平台的开源组件对应。</p>
+  <p>按DeepSeek官方的说法，TileLang比CUDA编程更简单，又能提高芯片的性能上限。并且，TileLang已经承载了V4系列模型训练中的大部分算子。</p>
+  <p>DeepSeek训练用到的每一个TileLang算子，在国产算力上都有对应的高性能实现。第二步就是这次的 DeepInfer：先给零件，再交整机。同一套推理框架，既能跑在英伟达 GPU 上，也能跑在国产算力上，并在后者上扛住了真实的用户流量。</p>
+  <h2>03</h2>
+  <h2><strong>何为时代的英雄？</strong></h2>
+  <p>如前文所述，在DeepSeek开源DeepInfer的前一天，顶尖黑客乔治·霍兹发了一篇文章，标题为《AI比我聪明了（AI is Now Smarter than Me）》。</p>
+  <p>乔治称，最新的模型在写代码上已经胜过自己，同时担心有人借AI获得决定性优势。</p>
+  <p>文末，他说自己正在自家机器上运行开源模型，清楚它如何运转，随后写道：“非常感谢那些坚持开放的实验室，我想，像梁文锋这样的人，会成为这个历史时代的英雄。”</p>
+  <p></p>
+  <p>2007年，17岁的乔治就破解iPhone运营商锁，后来又破解了PlayStation 3，如今专注于深度学习框架tinygrad。</p>
+  <p>之所以乔治会称赞梁文锋，是因为乔治也赞同DeepSeek开源普惠的理念，开源让普通人也能获得AI带来的极大便利。</p>
+  <p>梁文锋曾对《暗涌》说：“我们希望更多人，哪怕一个小App都可以低成本去用上大模型，而不是技术只掌握在一部分人和公司手中，形成垄断。”</p>
+  <p>从2025年1月开放R1权重至今，梁文锋一直在这样做。</p>
+  <p>今年6月底，DeepSeek官网挂出30多个岗位，称要“将所有部门的规模扩大至少一倍”。</p>
+  <p>其中一个岗位叫“高性能算子/通信/编译器工程师”，团队使命写道：“我们构建AGI与物理芯片之间的最后一层软件。”入职者要同时深入英伟达GPU和国产硬件，从指令集、内存模型、编译栈，一直到大规模互联。</p>
+  <p>团队的唯一标准是“硬件的物理极限”。DeepSeek招聘帖上面写着“我们不和任何baseline或者其他实现比较性能差异，只关心当前设计和实现距离理论上限还有多远，对每一个cycle和每一瓦功耗有着近乎偏执的追求。”</p>
+  <p>9月，DeepSeek又一次性放出约150个资深工程师名额，瞄准的同样是工程与基础设施。当时许多人都以为，DeepSeek如此大规模招聘，只是为了不让服务器再宕机。现在看来，我们在第二层，梁文锋在第五层。</p>
+  <p>算子、通信与调度，是国产芯片最缺的第一手经验。把人招进来，在国产芯片上一个cycle一个cycle地抠，抠到能承接大规模真实流量，再把代码整套交出去。</p>
+  <p>DeepSeek的挑战能否成功，有待时间检验，但正如梁文锋之前接受《暗涌》采访时所言：“在颠覆性的技术面前，闭源形成的护城河是短暂的。”</p>
+  <p>本文来自微信公众号<a href="https://mp.weixin.qq.com/s/nJmuv_ov4594Ow8HaLZZDA" target="_blank" rel="noopener noreferrer nofollow">“字母AI”</a>，作者：苗正，编辑：王靖，36氪经授权发布。</p>
+ 
+</div></div></div>
+  <div class="footer">
+    本文由 AI热点监控系统自动抓取 · 内容版权归原作者/网站所有<br>
+    快照仅用于学习交流，如需转载请访问原文
+  </div>
+</div>
+</body>
+</html>
