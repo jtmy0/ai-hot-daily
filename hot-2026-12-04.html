@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<title>AI 热点日报 — 2026年12月4日</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-outer: #2d2d2d; --bg-page: #f8f6f1; --text-primary: #1a1a1a;
+  --text-secondary: #555; --text-muted: #999;
+  --tab-1: #98d4bb; --tab-2: #c7b8ea; --tab-3: #f4b8c5; --tab-4: #a8d8ea; --tab-5: #ffe6a7; --tab-6: #d4c5b9;
+  --font-display: 'Bodoni Moda', serif; --font-body: 'DM Sans', sans-serif; --border: #e0dcd4;
+  --expand-bg: #f0ede8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; overflow-x: hidden; }
+body { background: var(--bg-outer); font-family: var(--font-body); min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; padding: clamp(1rem, 3vw, 3rem); }
+.notebook { position: relative; background: var(--bg-page); width: min(92vw, 920px); border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1), 0 20px 60px rgba(0,0,0,0.3); padding: clamp(2rem, 5vw, 4rem); padding-right: clamp(2.5rem, 6vw, 5rem); animation: pageIn 0.6s ease-out; }
+.notebook::before { content: ''; position: absolute; left: clamp(14px, 2vw, 24px); top: 0; bottom: 0; width: 2px; background: repeating-linear-gradient(to bottom, transparent 0px, transparent 30px, var(--border) 30px, var(--border) 32px); }
+.hole { position: absolute; left: clamp(8px, 1.5vw, 16px); width: clamp(10px, 1.5vw, 16px); height: clamp(10px, 1.5vw, 16px); border-radius: 50%; background: var(--bg-outer); border: 1.5px solid #bbb; }
+.hole:nth-child(1) { top: 12%; } .hole:nth-child(2) { top: 50%; } .hole:nth-child(3) { top: 88%; }
+
+.tabs { position: absolute; right: 0; top: 10%; display: flex; flex-direction: column; gap: 4px; z-index: 10; }
+.tab { padding: clamp(0.3rem, 0.8vw, 0.6rem) clamp(0.5rem, 1vw, 0.8rem); border-radius: 6px 0 0 6px; font-size: clamp(0.5rem, 1vh, 0.7rem); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(0,0,0,0.6); writing-mode: vertical-rl; text-orientation: mixed; min-height: clamp(40px, 6vh, 60px); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.2s; border: none; background: none; font-family: inherit; }
+.tab:hover { transform: translateX(-4px); }
+.tab.active { transform: translateX(-6px); box-shadow: -2px 0 8px rgba(0,0,0,0.1); }
+.tab[data-cat="all"] { background: var(--text-primary); color: #fff; }
+.tab[data-cat="ai"] { background: var(--tab-1); }
+.tab[data-cat="dev"] { background: var(--tab-2); }
+.tab[data-cat="sec"] { background: var(--tab-3); }
+.tab[data-cat="biz"] { background: var(--tab-4); }
+.tab[data-cat="auto"] { background: var(--tab-5); }
+.tab[data-cat="other"] { background: var(--tab-6); }
+
+.header { margin-bottom: clamp(0.8rem, 2vw, 1.5rem); padding-bottom: clamp(0.6rem, 1.2vw, 1rem); border-bottom: 2px solid var(--text-primary); }
+.header h1 { font-family: var(--font-display); font-size: clamp(1.5rem, 4vw, 2.8rem); font-weight: 700; letter-spacing: -0.02em; color: var(--text-primary); }
+.header .subtitle { display: flex; justify-content: space-between; align-items: center; margin-top: 0.4rem; flex-wrap: wrap; gap: 0.5rem; }
+.header .date { font-family: var(--font-display); font-style: italic; font-size: clamp(0.7rem, 1.1vw, 0.95rem); color: var(--text-secondary); }
+.header .controls { display: flex; gap: 0.5rem; }
+.header .controls button { font-family: var(--font-body); font-size: clamp(0.55rem, 0.85vw, 0.72rem); padding: 0.25rem 0.6rem; border: 1px solid var(--border); border-radius: 4px; background: #fff; color: var(--text-secondary); cursor: pointer; transition: all 0.2s; }
+.header .controls button:hover { background: var(--text-primary); color: #fff; border-color: var(--text-primary); }
+.back-link { display: inline-flex; align-items: center; gap: 0.3em; font-size: clamp(0.6rem, 0.9vw, 0.75rem); color: var(--text-muted); text-decoration: none; margin-bottom: clamp(0.4rem, 0.8vw, 0.6rem); transition: color 0.2s; }
+.back-link:hover { color: var(--text-primary); }
+
+.entries { padding-left: clamp(0.5rem, 2vw, 1.5rem); }
+.entry { border-bottom: 1px solid var(--border); animation: fadeIn 0.4s ease-out backwards; transition: opacity 0.3s; }
+.entry.hidden { display: none; }
+.entry .entry-head { display: flex; gap: clamp(0.6rem, 1.5vw, 1.2rem); padding: clamp(0.6rem, 1.2vw, 1rem) 0; cursor: pointer; user-select: none; transition: padding-left 0.2s; }
+.entry .entry-head:hover { padding-left: 4px; }
+.entry .bullet { flex-shrink: 0; width: clamp(6px, 0.8vw, 8px); height: clamp(6px, 0.8vw, 8px); border-radius: 50%; margin-top: 0.55em; transition: transform 0.2s; }
+.entry.expanded .bullet { transform: scale(1.5); }
+.entry .info { flex: 1; min-width: 0; }
+.entry .info h3 { font-family: var(--font-body); font-size: clamp(0.8rem, 1.3vw, 1.05rem); font-weight: 500; line-height: 1.45; color: var(--text-primary); margin-bottom: 0.25rem; }
+.entry .info .meta { font-size: clamp(0.6rem, 0.9vw, 0.75rem); color: var(--text-muted); font-style: italic; }
+.entry .info .badge-icon { font-size: 0.85em; margin-right: 0.1em; }
+.entry .expand-icon { flex-shrink: 0; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 12px; transition: transform 0.3s ease; margin-top: 0.3em; }
+.entry.expanded .expand-icon { transform: rotate(180deg); }
+
+.entry .detail-wrap { max-height: 0; overflow: hidden; transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+.entry.expanded .detail-wrap { max-height: 500px; }
+.entry .detail-inner { padding: clamp(0.5rem, 1vw, 0.8rem) 0 clamp(0.5rem, 1vw, 0.8rem) clamp(1.8rem, 3.5vw, 2.8rem); background: var(--expand-bg); border-radius: 6px; margin-bottom: clamp(0.4rem, 0.8vw, 0.6rem); border-left: 3px solid var(--border); }
+.entry .detail-inner p { font-size: clamp(0.72rem, 1.1vw, 0.9rem); line-height: 1.7; color: var(--text-secondary); }
+.entry .detail-inner p strong { color: var(--text-primary); font-weight: 600; }
+.entry .detail-inner .source-link { display: inline-flex; align-items: center; gap: 0.3em; margin-top: clamp(0.4rem, 0.7vw, 0.6rem); font-size: clamp(0.6rem, 0.9vw, 0.75rem); color: var(--text-muted); text-decoration: none; padding: 0.2rem 0.5rem; border: 1px solid var(--border); border-radius: 4px; transition: all 0.2s; }
+.entry .detail-inner .source-link:hover { color: var(--text-primary); border-color: var(--text-primary); background: rgba(0,0,0,0.03); }
+
+.footer { margin-top: clamp(0.8rem, 1.5vw, 1.5rem); padding-top: clamp(0.5rem, 1vw, 1rem); border-top: 1px solid var(--border); font-size: clamp(0.55rem, 0.85vw, 0.7rem); color: var(--text-muted); font-family: var(--font-display); font-style: italic; text-align: center; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+.footer .badge { display: inline-flex; align-items: center; gap: 0.3em; padding: 0.15rem 0.5rem; border: 1px solid var(--border); border-radius: 999px; font-style: normal; font-size: clamp(0.5rem, 0.75vw, 0.6rem); }
+
+@keyframes pageIn { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.1s !important; } }
+</style>
+</head>
+<body>
+  <div class="notebook">
+    <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-cat="all" title="全部">ALL</button>
+      <button class="tab" data-cat="ai" title="AI/大模型">AI</button>
+      <button class="tab" data-cat="dev" title="开发工具">DEV</button>
+      <button class="tab" data-cat="sec" title="安全">SEC</button>
+      <button class="tab" data-cat="biz" title="商业">BIZ</button>
+      <button class="tab" data-cat="auto" title="自动化">AUTO</button>
+      <button class="tab" data-cat="other" title="其他">OTHER</button>
+    </div>
+    <div class="header">
+      <a class="back-link" href="./">← 归档首页</a>
+      <h1>AI 热点日报</h1>
+      <div class="subtitle">
+        <span class="date">2026年12月4日，星期五 · 道法术器解读</span>
+        <div class="controls">
+          <button id="expandAll">展开全部</button>
+          <button id="collapseAll">收起全部</button>
+        </div>
+      </div>
+    </div>
+    <div class="entries" id="entries">
+      <div class="entry" data-cat="sec" style="animation-delay: 0.1s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-3);"></div>
+          <div class="info">
+            <h3>开源多模态MoE成主流</h3>
+            <div class="meta">Hacker News · 🔥 76 · 11小时前</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：大模型竞争正从单一参数规模转向架构效率与开放生态，开源权重加原生多模态的组合会持续压缩闭源模型的差异化空间。<strong>法</strong>：以开放权重换取开发者生态和部署渗透率，再用托管服务与企业定制变现，是技术平台后来者切入主流市场的通用路径。<strong>术</strong>：优先在自有业务中做小规模推理成本对比测试；评估本地部署的显存与吞吐门槛；把多模态能力接入现有文档、图像处理流程验证收益。<strong>器</strong>：MiniMax-M4、开源MoE推理框架、Hugging Face 模型库。</p>
+<a class="source-link" href="https://github.com/MiniMax-AI/MiniMax-M4" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+      <div class="entry" data-cat="sec" style="animation-delay: 0.18s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-3);"></div>
+          <div class="info">
+            <h3>后量子加密进入落地期</h3>
+            <div class="meta">Hacker News · 🔥 70 · 9小时前</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：量子计算威胁虽未即时兑现，但加密迁移周期长达数年，<strong>后量子密码学正从标准制定转入工程落地</strong>，安全基础设施的换代窗口已经打开。<strong>法</strong>：对长期敏感数据提前做密码敏捷性改造，把算法可替换性作为架构设计的前置约束，而非事后补丁。<strong>术</strong>：盘点现有链路中依赖传统密钥交换的环节；在测试环境启用混合密钥交换验证兼容性；制定分阶段迁移时间表并保留回退方案。<strong>器</strong>：Tailscale v1.106、ML-KEM 等 NIST 后量子标准算法、WireGuard。</p>
+<a class="source-link" href="https://tailscale.com/blog/pqc-key-exchange" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+      <div class="entry" data-cat="ai" style="animation-delay: 0.26s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-1);"></div>
+          <div class="info">
+            <h3>Agent数据管道成新基建</h3>
+            <div class="meta">GitHub Trending · 🔥 84 · 11小时前</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：智能体能力瓶颈正从模型推理转向<strong>高质量上下文供给</strong>，把网页与文档转化为结构化知识的基础设施，会成为Agent生态中价值稳定的中间层。<strong>法</strong>：围绕数据获取、清洗、结构化三段构建可复用管道，把非结构化信息转成模型可直接消费的输入，降低每个应用的重复建设成本。<strong>术</strong>：先用抓取工具对目标站点做小批量结构化抽取；校验解析结果的字段完整率；把管道封装为内部API供多个Agent复用。<strong>器</strong>：Firecrawl、向量数据库、LangChain 类编排框架。</p>
+<a class="source-link" href="https://github.com/firecrawl/firecrawl" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+      <div class="entry" data-cat="sec" style="animation-delay: 0.33999999999999997s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-3);"></div>
+          <div class="info">
+            <h3>抗量子迁移进入倒计时</h3>
+            <div class="meta">Hacker News · 🔥 97 · 15小时前</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：密码学的安全性始终是时间问题而非是否问题，量子计算威胁将迫使全行业从「被动观望」转向「强制迁移」，<strong>抗量子加密会成为下一代网络基础设施的默认配置</strong>而非可选项。
+<strong>法</strong>：安全基础设施升级遵循「先铺路后换车」逻辑，先完成协议层与证书链的兼容改造，再推动终端与客户侧切换，<strong>用时间窗口换取生态平滑过渡</strong>。
+<strong>术</strong>：盘点现有 TLS 证书与密钥交换算法清单，标记依赖 RSA/ECC 的环节；在测试环境启用混合密钥交换做兼容性验证；制定 2027 前的分阶段迁移时间表。
+<strong>器</strong>：Cloudflare、TLS 1.3 混合密钥交换、后量子密码算法库（如 OpenSSL PQC 分支）。</p>
+<a class="source-link" href="https://blog.cloudflare.com/project-quantum-leap/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+      <div class="entry" data-cat="sec" style="animation-delay: 0.42000000000000004s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-3);"></div>
+          <div class="info">
+            <h3>欧洲开源模型补位生态</h3>
+            <div class="meta">Hacker News · 🔥 100 · 9小时前</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：大模型竞争正从单一性能比拼转向<strong>主权与合规驱动的区域生态分化</strong>，欧洲推出开源模型本质是用开放权重换取数据主权与监管话语权，长期看模型供给将呈多极化。
+<strong>法</strong>：在强监管市场，<strong>开源+本地部署</strong>是绕开数据跨境合规成本的有效路径，适用于所有受隐私法规约束的行业。
+<strong>术</strong>：评估 9B 级别模型在本地硬件上的推理成本与延迟；对比其与主流闭源模型在垂直任务上的差距；优先在数据敏感场景做小范围替换测试。
+<strong>器</strong>：Prelude 9B、Hugging Face、本地推理框架（vLLM、llama.cpp）。</p>
+<a class="source-link" href="https://openeurollm.eu/blog/prelude-announcement" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+      <div class="entry" data-cat="ai" style="animation-delay: 0.5s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-1);"></div>
+          <div class="info">
+            <h3>消费级硬件跑大模型</h3>
+            <div class="meta">Hacker News · 🔥 63 · 7小时前</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：模型效率优化正在打破「参数量即门槛」的固有认知，<strong>推理成本下降速度快于算力增长</strong>，大模型部署正从数据中心向边缘与消费级硬件下沉，这是长期不可逆的趋势。
+<strong>法</strong>：通过量化、稀疏化与内存卸载把大模型塞进有限显存，<strong>用工程优化替代硬件堆叠</strong>，该策略可复用于所有资源受限的部署场景。
+<strong>术</strong>：采用低比特量化压缩权重；利用 CPU 内存卸载分担显存压力；实测吞吐与精度损失，确认业务可接受后再上线。
+<strong>器</strong>：DeepSeek-v4.1-Flash、RTX 4090、量化工具链（GGUF、GPTQ）、llama.cpp。</p>
+<a class="source-link" href="https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+      <div class="entry" data-cat="ai" style="animation-delay: 0.58s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-1);"></div>
+          <div class="info">
+            <h3>红队技能包化，攻防知识资产沉淀</h3>
+            <div class="meta">GitHub Trending · 🔥 100 · 11小时前</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：安全攻防能力正从个人经验转向可复用、可编排的技能资产，漏洞挖掘的边际成本随技能库规模扩大而持续下降。<strong>法</strong>：把隐性专家经验拆成原子化技能单元，用统一调用协议组装成工作流，适用于任何依赖经验积累的领域。<strong>术</strong>：先梳理高频任务清单，将每个任务封装为独立技能并标注输入输出；再用斜杠命令组合成完整攻击链；最后在授权靶场验证技能命中率并迭代。<strong>器</strong>：Claude Code、85 个技能包、16 个斜杠命令、外部红队测试环境。</p>
+<a class="source-link" href="https://github.com/sponsors/elementalsouls" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+      <div class="entry" data-cat="ai" style="animation-delay: 0.66s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-1);"></div>
+          <div class="info">
+            <h3>智能体技能框架成开发新范式</h3>
+            <div class="meta">GitHub Trending · 🔥 82 · 11小时前</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：软件开发正从人写代码转向人设计智能体行为，<strong>方法论本身正在产品化</strong>，框架竞争将取代单点工具竞争。<strong>法</strong>：把开发流程抽象为可复用的智能体技能框架，让团队在统一方法论下协作，换任何业务场景都能迁移。<strong>术</strong>：先定义技能边界与调用契约；再建立技能注册与版本管理机制；最后用真实项目跑通端到端流程，沉淀可复用模板。<strong>器</strong>：obra 智能体技能框架、GitHub Trending 生态、Claude Code 类智能体运行时。</p>
+<a class="source-link" href="https://github.com/sponsors/obra" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+      <div class="entry" data-cat="ai" style="animation-delay: 0.74s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-1);"></div>
+          <div class="info">
+            <h3>本地优先剪辑工具冲击订阅制</h3>
+            <div class="meta">GitHub Trending · 🔥 74 · 11小时前</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI 能力下沉到本地设备，<strong>数据主权与零订阅成本</strong>成为对抗云端 SaaS 的核心武器，长视频剪辑的算力门槛正被本地模型抹平。<strong>法</strong>：用本地优先架构替代云端订阅，以开源和 MCP 接口换取生态位，适用于所有被高价 SaaS 垄断的内容生产环节。<strong>术</strong>：先在本地部署模型完成切片与字幕生成；再通过 MCP 服务器接入现有工作流；最后对比云端方案的时延与成本，锁定高频场景迁移。<strong>器</strong>：AutoClip、OpusClip、本地 AI 模型、MCP 服务器。</p>
+<a class="source-link" href="https://github.com/zhouxiaoka/autoclip" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+      <div class="entry" data-cat="ai" style="animation-delay: 0.82s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-1);"></div>
+          <div class="info">
+            <h3>软件全面Agent化改造</h3>
+            <div class="meta">GitHub Trending · 🔥 71 · 11小时前</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：软件交互正从图形界面向智能体接口迁移，<strong>Agent-Native 是继云原生之后的下一个架构范式</strong>，长期看所有软件都需要被智能体直接调用而非人工点击。
+<strong>法</strong>：为存量软件批量封装标准化命令行或 API 入口，把人类操作路径转译为机器可执行指令，是低成本接入智能体生态的通用路径。
+<strong>术</strong>：优先梳理高频操作并封装为幂等 CLI 命令；为命令补充结构化输出与错误码；用统一 Hub 注册发现，避免重复造轮子。
+<strong>器</strong>：CLI-Anything、CLI-Hub、MCP 协议、各类 Agent 框架。</p>
+<a class="source-link" href="https://github.com/HKUDS/CLI-Anything" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+      <div class="entry" data-cat="ai" style="animation-delay: 0.9s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-1);"></div>
+          <div class="info">
+            <h3>小模型训练门槛归零</h3>
+            <div class="meta">GitHub Trending · 🔥 68 · 11小时前</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：大模型能力下放与训练成本坍缩是长期趋势，<strong>64M 级模型可在消费级硬件两小时复现</strong>，意味着模型训练从稀缺资源变为可批量试验的工程活动。
+<strong>法</strong>：用极小规模模型跑通数据清洗、预训练、微调、评测全链路，再按需放大规模，是降低试错成本的通用研发策略。
+<strong>术</strong>：先复现官方最小配置验证环境；固定随机种子与数据版本保证可复现；记录 loss 曲线与显存占用建立基线，再逐步替换数据集。
+<strong>器</strong>：minimind、PyTorch、单卡 GPU、开源中文语料集。</p>
+<a class="source-link" href="https://github.com/jingyaogong/minimind" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+      <div class="entry" data-cat="ai" style="animation-delay: 0.98s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-1);"></div>
+          <div class="info">
+            <h3>智能体接管CI/CD排障</h3>
+            <div class="meta">GitHub Trending · 🔥 63 · 11小时前</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：运维可靠性正从规则告警转向<strong>智能体自主诊断与修复</strong>，故障响应从人找日志变为日志主动找人，长期看 SRE 工作重心将上移到策略与护栏设计。
+<strong>法</strong>：把重复性排障流程沉淀为可观测信号加自动推理的闭环，让智能体在受限权限内执行回滚、重试等动作，人只保留审批权。
+<strong>术</strong>：先接入构建日志与流水线事件作为输入；设定只读模式试运行并对比人工结论；逐步开放低风险写操作并配置回滚开关。
+<strong>器</strong>：opensre、GitHub Actions、Jenkins、Prometheus 与日志平台。</p>
+<a class="source-link" href="https://github.com/Tracer-Cloud/opensre" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+      <div class="entry" data-cat="other" style="animation-delay: 1.06s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-6);"></div>
+          <div class="info">
+            <h3>大模型竞争转向路线透明度</h3>
+            <div class="meta">36kr · 🔥 87 · 17小时前</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：大模型竞争已从单点技术指标转向体系化能力与路线清晰度的比拼，头部厂商主动公开技术思考，说明行业进入<strong>以信任和生态位争夺开发者</strong>的阶段，长期看模型能力差距收窄、路线叙事权重上升。
+<strong>法</strong>：技术领先方通过<strong>公开方法论建立标准话语权</strong>，把内部路线图转化为外部预期管理工具，适用于任何平台型技术产品的竞争卡位。
+<strong>术</strong>：梳理自身技术路线中可公开的差异化环节；将公开内容对准开发者选型决策点而非营销话术；建立路线发布节奏以持续占据议题。
+<strong>器</strong>：字节Seed、36氪等科技媒体渠道、模型评测榜单。</p>
+<a class="source-link" href="https://www.36kr.com/p/4096279477109254" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+      <div class="entry" data-cat="sec" style="animation-delay: 1.1400000000000001s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-3);"></div>
+          <div class="info">
+            <h3>垂直AI工具走向全面开放</h3>
+            <div class="meta">Hacker News · 🔥 92 · 10小时前</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI应用层正从邀请制小范围验证转向<strong>全面开放获取规模用户</strong>，产品价值验证完成后，开放注册是压低获客成本、积累真实使用数据的必然动作，长期趋势是工具类AI的边际分发成本趋近于零。
+<strong>法</strong>：先以封闭测试打磨核心体验，再在体验稳定后一次性开放，用<strong>用户规模换数据与口碑飞轮</strong>，适用于所有订阅制AI产品。
+<strong>术</strong>：开放前完成容量与成本压力测试；设置分层定价承接不同用量；用首批开放用户行为数据反推功能优先级。
+<strong>器</strong>：Rex、Hacker News 发布渠道、产品分析埋点工具。</p>
+<a class="source-link" href="https://www.superlogical.com/updates/rex-available-to-everyone" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+      <div class="entry" data-cat="ai" style="animation-delay: 1.2200000000000002s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-1);"></div>
+          <div class="info">
+            <h3>Agent技能化封装成新分发形态</h3>
+            <div class="meta">GitHub Trending · 🔥 74 · 11小时前</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI Agent 正从通用对话走向<strong>技能化、可插拔的能力封装</strong>，单一技能解决单一场景成为主流分发形态，长期看 Agent 生态会像应用商店一样按技能颗粒度重组。
+<strong>法</strong>：把复杂能力拆成<strong>边界清晰、输入输出确定的技能单元</strong>，以开源或低门槛方式分发，靠使用频次而非功能广度建立位置。
+<strong>术</strong>：选定一个高频信息检索场景做深；明确技能的输入约束与结果格式；用开源仓库承接反馈并迭代技能边界。
+<strong>器</strong>：last30days-skill、Reddit 等社交数据源、GitHub Trending、Agent 技能框架。</p>
+<a class="source-link" href="https://github.com/mvanhorn/last30days-skill" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+    </div>
+    <div class="footer">
+      <span>Generated by AI Hot Monitor v2 · DeepSeek · 11:02:03</span>
+      <span class="badge">💡 点击条目展开深度解读</span>
+    </div>
+  </div>
+<script>
+document.querySelectorAll('.entry .entry-head').forEach(h => h.addEventListener('click', () => h.closest('.entry').classList.toggle('expanded')));
+document.getElementById('expandAll').addEventListener('click', () => document.querySelectorAll('.entry:not(.hidden)').forEach(e => e.classList.add('expanded')));
+document.getElementById('collapseAll').addEventListener('click', () => document.querySelectorAll('.entry').forEach(e => e.classList.remove('expanded')));
+document.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  tab.classList.add('active');
+  const cat = tab.dataset.cat;
+  document.querySelectorAll('.entry').forEach(e => {
+    if (cat === 'all' || e.dataset.cat === cat) { e.classList.remove('hidden'); } else { e.classList.add('hidden'); e.classList.remove('expanded'); }
+  });
+}));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.entry').forEach(el => el.classList.remove('expanded')); });
+</script>
+</body>
+</html>
