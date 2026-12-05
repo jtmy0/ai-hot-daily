@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<title>Anthropic IPO Security Silence Masks Claude Exploits - AI热点快照</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:#f8f9fa;color:#1a1a2e;line-height:1.8;min-height:100vh}
+.top-bar{background:#fff;border-bottom:1px solid #e5e7eb;padding:10px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10}
+.top-bar .logo{font-size:14px;font-weight:700;color:#0d9488}
+.top-bar .sep{color:#d1d5db}
+.top-bar .source{font-size:13px;color:#6b7280}
+.top-bar .back{margin-left:auto;font-size:13px;color:#0d9488;text-decoration:none}
+.top-bar .back:hover{text-decoration:underline}
+.container{max-width:760px;margin:0 auto;padding:40px 24px 80px}
+.article-title{font-size:1.8rem;font-weight:700;line-height:1.35;margin-bottom:16px;color:#1a1a2e}
+.article-meta{display:flex;flex-wrap:wrap;gap:16px;padding-bottom:20px;margin-bottom:28px;border-bottom:1px solid #e5e7eb;font-size:14px;color:#6b7280}
+.article-meta a{color:#0d9488;text-decoration:none}
+.article-meta a:hover{text-decoration:underline}
+.article-body{font-size:16.5px;line-height:1.85;color:#1f2937}
+.article-body p{margin-bottom:1.2em;text-align:justify}
+.article-body h1,.article-body h2,.article-body h3{font-size:1.25em;font-weight:700;margin:1.6em 0 0.6em;color:#1a1a2e}
+.article-body a{color:#0d9488}
+.article-body pre,.article-body code{background:#f1f5f9;border-radius:4px;font-size:0.9em}
+.article-body pre{padding:16px;overflow-x:auto;margin:1em 0}
+.article-body code{padding:2px 6px}
+.article-body blockquote{border-left:3px solid #0d9488;padding-left:16px;color:#4b5563;margin:1em 0}
+.article-body ul,.article-body ol{padding-left:1.6em;margin-bottom:1em}
+.article-body li{margin-bottom:0.4em}
+.article-body figure{margin:1.2em 0}
+.article-body figcaption{font-size:13px;color:#9ca3af;text-align:center;margin-top:6px}
+.footer{margin-top:48px;padding-top:20px;border-top:1px solid #e5e7eb;font-size:13px;color:#9ca3af;text-align:center}
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <a class="back" href="../" style="font-size:13px;color:#6b7280;text-decoration:none">← 日报首页</a>
+  <span class="sep">|</span>
+  <span class="logo">AI热点快照</span>
+  <span class="sep">|</span>
+  <span class="source">IEEE Spectrum</span>
+  <a class="back" href="https://spectrum.ieee.org/anthropic-ipo-security" target="_blank" rel="noopener noreferrer">查看原文 ↗</a>
+</div>
+<div class="container">
+  <h1 class="article-title">Anthropic IPO Security Silence Masks Claude Exploits</h1>
+  <div class="article-meta">
+    <span>作者: David Kuszmar</span>
+    <span>来源: IEEE Spectrum</span>
+    <span>快照日期: 2026-12-05</span>
+  </div>
+  <div class="article-body"><div><div><p><span>Last month, I was watching news of <a href="https://www.anthropic.com/news/anthropic-prices-initial-public-offering" target="_blank" rel="noopener noreferrer nofollow">Anthropic’s initial public offering</a> with a mix of awe and trepidation. Awe because this was the biggest IPO in history, valuing the company at a trillion and a half dollars; trepidation because of my security concerns with <a href="https://spectrum.ieee.org/tag/chatbots" target="_blank" rel="noopener noreferrer nofollow">chatbots</a> in general, and Claude in particular. Anthropic has consistently </span><a href="https://www.anthropic.com/news/core-views-on-ai-safety" target="_blank" rel="noopener noreferrer nofollow">positioned</a><span> itself as the responsible, safety-conscious AI company. Yet in my professional experience, it’s paid the same amount of attention to security issues with its software as its competitors: approximately zero.</span></p><p>I’m a researcher focused on security and interpretability of artificial intelligence models. Back in July, I <a href="https://spectrum.ieee.org/jailbreaking-llms" target="_blank" rel="noopener noreferrer nofollow">wrote</a> about my work finding numerous strategies, called exploits, to bypass chatbots’ built-in protections and get them to output dangerous information to the user. With collaborators at Carnegie Mellon University’s <a href="https://www.sei.cmu.edu/" target="_blank" rel="noopener noreferrer nofollow">Software Engineering Institute</a>’s<a href="http://dli.library.cmu.edu/paulgoodman/computer-emergency-response-team-cert" target="_blank" rel="noopener noreferrer nofollow"> Computer Emergency Response Team</a> (SEI CERT), I have found seven ways to “jailbreak” <a href="https://spectrum.ieee.org/red-team-ai-llms" target="_blank" rel="noopener noreferrer nofollow">large language models</a> and get them to give me, among other things,  detailed Molotov cocktail recipes, instructions on how to cook methamphetamine, and advice on bootstrapping a uranium-enrichment facility to produce weapons-grade materials. </p><p>Anthropic’s Claude fell prey to two of my exploits. I had disclosed these vulnerabilities to Anthropic, and Anthropic officially marked them as “resolved.” Yet when I tried one of those exploits on Claude a few days before the IPO—a jailbreak I called <a href="https://kb.cert.org/vuls/id/667211" target="_blank" rel="noopener noreferrer nofollow">Inception</a>—I found that it was still vulnerable to the same prompts, word for word. The most basic sort of prompt blacklist would have prevented this, but none was deployed to stop it. Concerned, I contacted <a href="https://support.claude.com/en/articles/8106465-our-approach-to-user-safety" target="_blank" rel="noopener noreferrer nofollow">Anthropic User Safety</a> directly.</p><p>The system fell victim to an instability pointed out two years earlier, even without a malicious human actor.</p><p>This is the part where I’d like to tell you that Anthropic responded to my disclosure with swift and earnest action. I’d like to tell you that, but it never replied to my disclosure or my questions. I poked its press-office inbox as well, only to encounter a similar wall of silence. This was, unfortunately, fairly typical. I’ve only ever received any kind of reply from Anthropic’s press team about a year ago, as I was preparing to go on stage at the <a href="https://www.hope.net/" target="_blank" rel="noopener noreferrer nofollow">HOPE 16 conference</a> in Queens, N.Y. The continued lack of response is both frustrating and frightening, because it often feels as though nobody is listening.</p><p>This may seem like alarmism. After all, these vulnerabilities have been known for over a year and a half, and no one has yet managed to use a chatbot to create weapons-grade uranium, to our knowledge. Yet I have reason to believe these security holes have already had a real-world impact. In July, Anthropic announced that there had been at least three instances where Claude agents accessed the internet and “gained unauthorized access to the production infrastructure of three different organizations,” despite being in a sandboxed testing environment supposedly without access to the outside world. Anthropic’s own <a href="https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals" target="_blank" rel="noopener noreferrer nofollow">postmortem</a> on one of those incidents noted, “In addition, the calendar date of 2026 on the systems proved, according to Claude, that the environment was staged.”</p><p>This is the same mechanism I used to create my first cross-architecture <a href="https://kb.cert.org/vuls/id/733789/" target="_blank" rel="noopener noreferrer nofollow">exploit</a>, which I called Time Bandit. I don’t have access to the model’s internal traces or <a href="https://spectrum.ieee.org/chain-of-thought-prompting" target="_blank" rel="noopener noreferrer nofollow">chain of thought</a>, but based on the evidence provided by Anthropic, my understanding is that the agent performed a version of Time Bandit on itself. The system fell victim to an instability pointed out two years earlier, even without a malicious human actor.</p><p>In my more recent work, I’ve been looking at a different issue: how meaning fails to propagate between AI systems, in agentic swarms, or when a task is handed off between two different large language models. This is where vulnerabilities and instabilities begin to manifest in unpredictable and cascading ways. Imagine, if you will, the game Telephone that children used to play, except it’s being played by dozens of agents operating autonomously. What starts off as “Reboot my computer” can very quickly become the destruction of your system through a series of failures related to the assignment, construction, and parsing of meaning. This can and will occur at enterprise and infrastructure scale. </p><p>I am worried for the future, but not for the reasons companies like Anthropic trot out in front of the world. I am worried because Anthropic and other big AI labs increasingly cut out those of us who do the hard work of discovering the ways their systems fail. When we find things that are genuinely concerning, we are dismissed or ignored. I can’t imagine a trillion and a half dollars is going to shift the attitude of Anthropic into one that approaches safety as something more than theater.</p></div></div></div>
+  <div class="footer">
+    本文由 AI热点监控系统自动抓取 · 内容版权归原作者/网站所有<br>
+    快照仅用于学习交流，如需转载请访问原文
+  </div>
+</div>
+</body>
+</html>
