@@ -91,7 +91,7 @@ body { background: var(--bg-outer); font-family: var(--font-body); min-height: 1
       <a class="back-link" href="./">← 归档首页</a>
       <h1>AI 热点日报</h1>
       <div class="subtitle">
-        <span class="date">2026年12月8日，星期二 · 道法术器解读</span>
+        <span class="date">2026年12月8日，星期二· 含新增 · 道法术器解读</span>
         <div class="controls">
           <button id="expandAll">展开全部</button>
           <button id="collapseAll">收起全部</button>
@@ -103,203 +103,203 @@ body { background: var(--bg-outer); font-family: var(--font-body); min-height: 1
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-3);"></div>
           <div class="info">
-            <h3>Linux端口劫持暴露权限缺陷</h3>
-            <div class="meta">Hacker News · 🔥 79 · 6小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> Linux内核端口劫持漏洞</h3>
+            <div class="meta">Hacker News · 🔥 80 · 15小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：操作系统内核的权限边界设计长期滞后于多租户与容器化部署的现实需求，非特权用户可劫持TCP端口说明<strong>默认信任模型已不成立</strong>，内核安全正从“隔离进程”转向“隔离能力”。
-<strong>法</strong>：对基础软件的安全评估应建立<strong>攻击面清单化</strong>机制，把“非特权用户能做什么”作为独立审计维度，而非只检查提权路径。
-<strong>术</strong>：梳理现有Linux主机上监听端口的进程与用户归属，对暴露于不可信多用户环境的服务启用网络命名空间隔离，跟踪内核补丁并在测试环境验证端口绑定行为。
-<strong>器</strong>：Linux内核4.11+、ss/netstat、network namespace、eBPF审计工具、发行版安全公告订阅。</p>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：操作系统内核的默认信任边界正在被持续侵蚀，一个存在多年的提权面暴露说明<strong>安全假设比漏洞本身更危险</strong>。<strong>法</strong>：对基础组件的安全审计应从“是否被利用”转向“是否可被利用”，建立默认不信任的资产盘点机制。<strong>术</strong>：立即排查内核版本是否在 4.11 以上且未打补丁；对暴露端口的服务启用命名空间隔离与最小权限绑定；将内核安全更新纳入强制补丁窗口。<strong>器</strong>：Linux 内核补丁、systemd 沙箱、SELinux/AppArmor、端口绑定权限检查工具。</p>
 <a class="source-link" href="https://www.openwall.com/lists/oss-security/2026/12/07/3" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
-      <div class="entry" data-cat="sec" style="animation-delay: 0.18s;">
+      <div class="entry" data-cat="ai" style="animation-delay: 0.18s;">
         <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-3);"></div>
+          <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>21年内核漏洞揭示遗留风险</h3>
-            <div class="meta">Hacker News · 🔥 62 · 6小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> Agent上下文联盟排他性</h3>
+            <div class="meta">36kr · 🔥 58 · 8小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：<strong>长生命周期基础软件的隐性债务</strong>是安全领域最稳定的规律之一，代码存活越久，未被触达的路径越可能成为绕过点，防火墙等边界设备的有效性依赖底层协议栈的正确性。
-<strong>法</strong>：把<strong>协议解析层</strong>作为独立防御面做冗余校验，不假设上游设备已过滤异常报文，采用纵深防御替代单点边界信任。
-<strong>术</strong>：对IPv6流量在主机侧补充独立过滤规则，禁用不必要的IPv6或对分片报文做规范化处理，将内核版本纳入资产清单并设定补丁SLA。
-<strong>器</strong>：iptables/nftables、IPv6分片测试工具、内核CVE数据库、配置基线扫描器。</p>
-<a class="source-link" href="https://orca.security/resources/blog/21-year-old-linux-kernel-flaw-enables-firewall-bypass-via-crafted-ipv6-packets/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI 竞争焦点从模型能力转向<strong>上下文与工作流的互操作标准</strong>，联盟本质是争夺 Agent 生态的接口定义权。<strong>法</strong>：平台型技术采用“开放协议换生态锁定”策略，缺席者将被标准边缘化，参与者需评估协议开放度与退出成本。<strong>术</strong>：梳理自身 Agent 上下文数据的归属与迁移路径；优先接入多联盟兼容层避免单点绑定；在协议草案阶段争取数据可携带条款。<strong>器</strong>：Agent 上下文共享协议、英伟达与微软的 Agent 平台、OpenAI 接口规范、Anthropic 的替代方案。</p>
+<a class="source-link" href="https://www.36kr.com/p/4103023817197314" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
-      <div class="entry" data-cat="sec" style="animation-delay: 0.26s;">
+      <div class="entry" data-cat="ai" style="animation-delay: 0.26s;">
         <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-3);"></div>
+          <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>开放权重语音模型压低门槛</h3>
-            <div class="meta">Hacker News · 🔥 69 · 7小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> 本地LLM训练UI工具走热</h3>
+            <div class="meta">GitHub Trending · 🔥 64 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：语音识别正沿大模型路径重演<strong>权重开放压低推理成本</strong>的趋势，闭源API的溢价空间被开源权重持续压缩，竞争焦点从模型精度转向部署成本与数据主权。
-<strong>法</strong>：对能力已趋同的基础模型采用<strong>自托管优先、API兜底</strong>的双轨策略，把成本结构从按量付费转为固定算力投入，同时保留数据不出域的合规弹性。
-<strong>术</strong>：选取真实业务音频做词错率与延迟基准测试，评估单卡或CPU推理的吞吐是否覆盖峰值，对比自托管总成本与API账单的盈亏平衡点。
-<strong>器</strong>：Cohere Transcribe 2开放权重、Whisper系列、vLLM/whisper.cpp推理框架、GPU或边缘推理节点。</p>
-<a class="source-link" href="https://cohere.com/blog/transcribe-2" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：模型训练与推理能力正从云端向<strong>本地化、低门槛工具链</strong>下沉，开源 UI 降低的是使用门槛而非算力门槛。<strong>法</strong>：工具类项目以“一键可用”聚合流量，再通过模型兼容广度建立护城河，适用于所有开发者工具赛道。<strong>术</strong>：用本地 UI 快速验证小模型微调流程；优先选择支持 GGUF/MLX 多格式的工具避免锁定；在消费级硬件上先跑通推理再评估训练成本。<strong>器</strong>：unslothai 本地 UI、GGUF、MLX、Qwen4、DeepSeek-V4.1。</p>
+<a class="source-link" href="https://github.com/sponsors/unslothai" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.33999999999999997s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>本地训练推理走向一体化</h3>
-            <div class="meta">GitHub Trending · 🔥 58 · 11小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> 编码代理接管浏览器调试</h3>
+            <div class="meta">GitHub Trending · 🔥 62 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：模型能力下沉到本地设备是长期趋势，云端推理的边际成本与数据合规压力共同推动<strong>本地化闭环</strong>从实验走向默认选项。<strong>法</strong>：把训练、微调、推理打包成单一入口，用降低环境配置门槛换取开发者使用习惯，适用于所有工具链型产品。<strong>术</strong>：先用 GGUF/MLX 量化格式跑通小参数模型验证硬件上限；再基于自有数据做 LoRA 微调形成差异化；最后固定版本组合避免依赖漂移。<strong>器</strong>：unslothai 本地 UI、GGUF、MLX、Qwen4、DeepSeek-V4.1。</p>
-<a class="source-link" href="https://github.com/sponsors/unslothai" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
-      </div>
-      <div class="entry" data-cat="ai" style="animation-delay: 0.42000000000000004s;">
-        <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-1);"></div>
-          <div class="info">
-            <h3>编码代理接入浏览器调试</h3>
-            <div class="meta">GitHub Trending · 🔥 58 · 11小时前</div>
-          </div>
-          <div class="expand-icon">▼</div>
-        </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI 编码代理的瓶颈正从写代码转向<strong>验证与调试</strong>，能读取真实运行时状态的代理才具备交付能力。<strong>法</strong>：把成熟开发者工具封装为代理可调用的协议接口，用既有生态补齐代理的感知层，适用于所有自动化执行类系统。<strong>术</strong>：将 DevTools 的 DOM、网络、控制台能力通过 MCP 暴露给代理；限定代理操作权限与超时；用真实页面回归测试替代静态代码审查。<strong>器</strong>：chrome-devtools-mcp、Chrome DevTools、MCP 协议、编码代理框架。</p>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI 编码代理正从生成代码走向闭环验证，浏览器调试接口成为代理感知运行时的必要感官，<strong>工具链的代理化</strong>是长期方向。
+<strong>法</strong>：把成熟人类工具封装为代理可调用的标准化接口，让 AI 在真实环境中自我验证而非依赖人工反馈，可复用于测试、部署、监控等环节。
+<strong>术</strong>：将 MCP 服务接入编码代理并限定权限范围；在 CI 中增加代理自动抓取控制台错误与网络请求的环节；对代理操作浏览器行为做审计日志。
+<strong>器</strong>：chrome-devtools-mcp、Chrome DevTools Protocol、MCP 协议、Claude Code 等编码代理。</p>
 <a class="source-link" href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+      <div class="entry" data-cat="sec" style="animation-delay: 0.42000000000000004s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-3);"></div>
+          <div class="info">
+            <h3><span class="badge-icon"> 🔄</span> 远程控制软件成攻击入口</h3>
+            <div class="meta">Hacker News · 🔥 75 · 昨天</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：远程控制类工具天然处于信任边界之内，<strong>高权限常驻客户端</strong>是攻击面最集中的环节，此类漏洞链将长期反复出现。
+<strong>法</strong>：对高权限常驻软件采取最小权限、分段信任与快速补丁响应的组合策略，把单点失陷的爆炸半径压到最低。
+<strong>术</strong>：立即核查 TeamViewer 客户端版本并升级至修复版；关闭无人值守访问与不必要的入站端口；对远程工具账号启用强多因素认证并纳入终端检测响应监控。
+<strong>器</strong>：TeamViewer 客户端、EDR 终端检测平台、企业补丁管理系统、网络分段与零信任网关。</p>
+<a class="source-link" href="https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="dev" style="animation-delay: 0.5s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-2);"></div>
           <div class="info">
-            <h3>异构存储分层承载大模型</h3>
-            <div class="meta">GitHub Trending · 🔥 68 · 11小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> 异构存储跑大模型</h3>
+            <div class="meta">GitHub Trending · 🔥 92 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：显存容量是硬约束，而<strong>存储层级调度</strong>是软约束，推理引擎的竞争焦点正从算力转向内存带宽与分层编排效率。<strong>法</strong>：把模型权重按访问频率切分到 GPU、RAM、SSD 三级，用调度换容量，适用于所有资源受限下的性能工程。<strong>术</strong>：先测量各层带宽与延迟确定切分比例；对高频层做常驻缓存、低频层做预取；用吞吐与首 token 延迟双指标调优。<strong>器</strong>：magnitudedev/magnitude、GPU 显存、系统 RAM、NVMe SSD。</p>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：推理成本正从算力单点约束转向<strong>存储层级调度</strong>问题，把 GPU、内存、SSD 组成统一内存池是本地跑大模型的长期解法。
+<strong>法</strong>：用分层存储换显存容量，以带宽换模型规模，在可接受延迟内实现消费级硬件运行大参数模型，适用于边缘推理与私有化部署。
+<strong>术</strong>：按模型层热度分配 GPU 与内存驻留比例；用 SSD 承载冷层权重并测量首 token 延迟；对交互式场景设置可容忍的吞吐下限再调参。
+<strong>器</strong>：magnitude 推理引擎、消费级 GPU、大容量内存与 NVMe SSD、量化模型权重。</p>
 <a class="source-link" href="https://github.com/magnitudedev/magnitude" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
-      <div class="entry" data-cat="sec" style="animation-delay: 0.58s;">
+      <div class="entry" data-cat="ai" style="animation-delay: 0.58s;">
         <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-3);"></div>
+          <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>远程控制软件成攻击跳板</h3>
-            <div class="meta">Hacker News · 🔥 87 · 15小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> 自主攻击智能体入场</h3>
+            <div class="meta">GitHub Trending · 🔥 71 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：远程控制工具从效率软件变成攻击面核心，漏洞利用正从单点突破转向链式组合，供应链与信任边界持续外扩。<strong>法</strong>：对高权限常驻客户端建立资产清单与分级管控，把补丁、权限最小化、网络隔离做成可复用流程，而非一次性应急。<strong>术</strong>：1. 盘点全网 TeamViewer 客户端版本，优先升级并禁用无人值守访问；2. 对远程控制端口做白名单与出站审计，异常连接即告警；3. 将此类工具纳入红队演练的初始访问路径。<strong>器</strong>：TeamViewer 客户端、EDR、网络流量审计与漏洞扫描平台。</p>
-<a class="source-link" href="https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：安全攻防正从人工工具辅助转向智能体自主执行，攻击面的扩张速度将超过人类防御者的响应能力，攻防节奏由人决定转为由机器决定。
+<strong>法</strong>：把重复性、高对抗性的专业流程封装为可自主迭代的智能体，用自动化对抗自动化，这一策略可迁移到渗透测试、漏洞挖掘、合规审计等场景。
+<strong>术</strong>：在隔离靶场中先跑通智能体的攻击链路并记录决策日志；建立人工审批卡点，限制其对外网真实目标的操作权限；用其输出反向生成防御规则与检测用例。
+<strong>器</strong>：Decepticon、红队靶场环境、容器沙箱、日志审计平台。</p>
+<a class="source-link" href="https://github.com/BitterSecurity/Decepticon" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.66s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>AI技能焦虑与能力重估</h3>
-            <div class="meta">Hacker News · 🔥 64 · 11小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> 网页转CLI供智能体调用</h3>
+            <div class="meta">GitHub Trending · 🔥 67 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI 把编码、检索等执行型技能快速商品化，稀缺性从会写代码转向定义问题、验证结果与承担判断责任。<strong>法</strong>：把个人能力结构从工具熟练度迁移到问题拆解、系统设计与质量校验，用可复用方法论替代单点技巧。<strong>术</strong>：1. 列出岗位中可被模型替代的环节，逐项设计人机分工；2. 建立输出校验清单，把评审与测试前置；3. 用真实项目沉淀提示与流程资产，而非追逐工具。<strong>器</strong>：主流大模型、代码助手、自动化测试与评审工具。</p>
-<a class="source-link" href="https://news.ycombinator.com/item?id=50796504" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI 智能体的能力瓶颈不在模型本身，而在能否稳定操作真实世界的界面与登录态，<strong>把网页抽象为命令行接口</strong>正在成为智能体落地的基础设施层。
+<strong>法</strong>：将非结构化的图形界面封装为结构化、可脚本化的接口，让智能体以确定性方式调用，适用于所有需要人机界面自动化的业务系统。
+<strong>术</strong>：优先封装高频、低风险的查询类操作，验证稳定性后再扩展到写入类动作；复用已登录的浏览器会话，避免反复认证；为每个命令设定超时与失败重试策略。
+<strong>器</strong>：jackwener 相关项目、Claude Code、Cursor、Chrome 调试协议。</p>
+<a class="source-link" href="https://github.com/sponsors/jackwener" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
-      <div class="entry" data-cat="ai" style="animation-delay: 0.74s;">
+      <div class="entry" data-cat="dev" style="animation-delay: 0.74s;">
         <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-1);"></div>
+          <div class="bullet" style="background: var(--tab-2);"></div>
           <div class="info">
-            <h3>本地大模型一键部署普及</h3>
-            <div class="meta">GitHub Trending · 🔥 100 · 11小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> 镜像仓库成AI供应链枢纽</h3>
+            <div class="meta">GitHub Trending · 🔥 51 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：推理成本下降与消费级硬件适配推进，模型能力从云端集中走向端侧分布，隐私与离线场景成为新竞争维度。<strong>法</strong>：把模型当作可替换组件，用统一接口封装推理层，按成本、延迟、隐私三维度动态选型，避免绑定单一供应商。<strong>术</strong>：1. 在目标硬件上实测量化模型的吞吐与内存占用；2. 用容器或脚本固化安装流程，保证跨平台可复现；3. 对敏感数据场景优先本地推理并做输出质量对比。<strong>器</strong>：一键安装脚本、量化推理框架、Windows/Linux/Mac 消费级硬件。</p>
-<a class="source-link" href="https://github.com/sponsors/Niko1221" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI 与云原生应用的交付越来越依赖制品与模型的统一分发，<strong>容器镜像仓库正从存储设施升级为供应链安全与合规的控制点</strong>，这一地位长期不会削弱。
+<strong>法</strong>：把制品分发、签名验证、漏洞扫描集中到同一可信枢纽，用统一入口管控供应链风险，该思路可复用于模型权重、数据集等新型制品的治理。
+<strong>术</strong>：启用镜像签名与准入策略，阻断未签名制品上线；将漏洞扫描接入 CI 流水线并设定阻断阈值；对多集群分发配置复制与保留策略，控制存储成本。
+<strong>器</strong>：Harbor、CNCF 生态、OCI 制品规范、镜像签名工具。</p>
+<a class="source-link" href="https://github.com/goharbor/harbor" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.82s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>自主攻击智能体进入红队</h3>
-            <div class="meta">GitHub Trending · 🔥 62 · 11小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> Agent实测最强仅过半</h3>
+            <div class="meta">36kr · 🔥 55 · 24小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：安全攻防正从人工驱动转向智能体自主执行，攻击面的扩张速度将超过防御人力的增长，<strong>攻防节奏由机器决定</strong>成为长期趋势。
-<strong>法</strong>：把重复性、高耗时的专家工作封装为可自主运行的智能体，让人类从执行者转为监督者与规则制定者，该模式可迁移至渗透测试、漏洞挖掘、合规审计等场景。
-<strong>术</strong>：在隔离靶场中先跑通智能体的攻击链路并记录完整日志；设定权限边界与人工确认节点，避免越权操作；用其输出反向生成检测规则，形成攻防闭环。
-<strong>器</strong>：Decepticon、GitHub 开源红队工具链、隔离靶场环境。</p>
-<a class="source-link" href="https://github.com/BitterSecurity/Decepticon" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：Agent能力被营销话术严重高估，真实任务完成率与演示效果之间存在系统性落差，<strong>可靠性而非智能水平</strong>才是当前落地瓶颈。<strong>法</strong>：任何新技术进入生产环境前，必须用标准化基准做端到端实测，以任务完成率而非单点能力定义可用边界。<strong>术</strong>：1. 选型前用自有业务场景跑20-50个真实任务，记录成功率与失败模式；2. 对高失败率环节设计人工兜底流程；3. 优先部署容错空间大的辅助型任务，暂缓关键链路全自动。<strong>器</strong>：斯坦福Agent基准测试集、LangSmith、AgentOps等可观测性平台。</p>
+<a class="source-link" href="https://www.36kr.com/p/4102039238050816" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.9s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>密钥管理向AI身份延伸</h3>
-            <div class="meta">GitHub Trending · 🔥 60 · 11小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> 预训练爆发需设停止点</h3>
+            <div class="meta">36kr · 🔥 68 · 11小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：随着 AI Agent 获得独立调用凭证与操作权限，<strong>机器身份数量将远超人类身份</strong>，密钥与访问治理从配角变为基础设施的核心层。
-<strong>法</strong>：把凭证、证书、访问策略统一收敛到单一控制平面，用集中式治理替代分散在各处的硬编码与环境变量，适用于任何多服务、多主体的系统架构。
-<strong>术</strong>：盘点现有密钥与证书的存放位置并标记硬编码风险点；为每个 Agent 分配最小权限的独立身份而非共享主凭证；接入自动轮换与审计日志，定期复核权限。
-<strong>器</strong>：Infisical、密钥轮换与审计平台、CI/CD 集成插件。</p>
-<a class="source-link" href="https://github.com/sponsors/Infisical" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
-      </div>
-      <div class="entry" data-cat="ai" style="animation-delay: 0.98s;">
-        <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-1);"></div>
-          <div class="info">
-            <h3>端侧推理走向工程优化</h3>
-            <div class="meta">GitHub Trending · 🔥 55 · 11小时前</div>
-          </div>
-          <div class="expand-icon">▼</div>
-        </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：大模型推理正从集中式云端向端侧下沉，<strong>本地算力与内存带宽成为新的约束条件</strong>，围绕消费级硬件的推理优化是长期方向。
-<strong>法</strong>：在受限硬件上通过连续批处理与存储分层提升吞吐，用软件调度弥补硬件短板，该思路可复用于边缘设备、嵌入式与私有化部署场景。
-<strong>术</strong>：用连续批处理提升并发请求的 GPU 利用率；将冷数据与模型权重卸载到 SSD 缓存以缓解统一内存压力；在 macOS 上做统一管理，监控内存占用与首 token 延迟。
-<strong>器</strong>：omlx、Apple Silicon、SSD 缓存层、macOS 管理端。</p>
-<a class="source-link" href="https://github.com/jundot/omlx" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
-      </div>
-      <div class="entry" data-cat="ai" style="animation-delay: 1.06s;">
-        <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-1);"></div>
-          <div class="info">
-            <h3>网页转CLI成Agent入口</h3>
-            <div class="meta">GitHub Trending · 🔥 52 · 11小时前</div>
-          </div>
-          <div class="expand-icon">▼</div>
-        </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI Agent 的瓶颈正从模型能力转向对真实数字环境的操作权限，把任意网站封装为 CLI 并复用已登录浏览器会话，本质是让 Agent 绕过 API 缺失与反爬限制，直接接管人类已有的数字身份。<strong>法</strong>：以「复用现有会话+命令行抽象」降低 Agent 接入成本，适用于所有缺乏开放接口的存量系统改造。<strong>术</strong>：1. 优先选择登录态复杂、无官方 API 的内部系统做试点；2. 将浏览器会话隔离到独立 profile，避免污染主账号；3. 为 CLI 输出加结构化 schema，便于 Agent 解析。<strong>器</strong>：jackwener 的浏览器 CLI 项目、Playwright、Chrome DevTools Protocol。</p>
-<a class="source-link" href="https://github.com/sponsors/jackwener" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
-      </div>
-      <div class="entry" data-cat="ai" style="animation-delay: 1.1400000000000001s;">
-        <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-1);"></div>
-          <div class="info">
-            <h3>预训练爆发需设停止点</h3>
-            <div class="meta">36kr · 🔥 56 · 2小时前</div>
-          </div>
-          <div class="expand-icon">▼</div>
-        </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：前沿实验室内部开始公开讨论「停止点」，说明能力增长曲线已快于安全评估与治理框架的跟进速度，<strong>技术加速与风险控制的时间差正在扩大</strong>，这将成为长期结构性矛盾。<strong>法</strong>：在能力跃迁前预设可验证的暂停阈值与外部审计机制，把安全从发布后补救前移到训练前约束，适用于任何高风险技术推进。<strong>术</strong>：1. 建立训练规模与能力评测的触发式审查清单；2. 保留可回滚的检查点与算力调度开关；3. 引入第三方对停止条件做独立验证。<strong>器</strong>：模型评测基准、算力调度平台、第三方安全审计框架。</p>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：前沿模型能力增长正逼近<strong>安全治理滞后于技术迭代</strong>的结构性矛盾，行业内部人士公开呼吁停止点，说明风险共识已从外部批评转向内部预警。<strong>法</strong>：技术高速演进期，组织应建立<strong>能力评估与部署节奏解耦</strong>机制，让安全验证成为发布前置条件而非事后补丁。<strong>术</strong>：1. 为模型上线设置明确的能力阈值与回滚预案；2. 建立内部红队常态化测试；3. 跟踪监管动向，提前准备合规文档与审计记录。<strong>器</strong>：模型评估框架HELM、红队测试工具集、各国AI安全治理白皮书与合规清单。</p>
 <a class="source-link" href="https://www.36kr.com/p/4102840678647561" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
-      <div class="entry" data-cat="sec" style="animation-delay: 1.2200000000000002s;">
+      <div class="entry" data-cat="other" style="animation-delay: 0.98s;">
         <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-3);"></div>
+          <div class="bullet" style="background: var(--tab-6);"></div>
           <div class="info">
-            <h3>LoRa撑起离网高山小屋</h3>
-            <div class="meta">Hacker News · 🔥 86 · 16小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> 语音模型塞进廉价芯片</h3>
+            <div class="meta">36kr · 🔥 50 · 8小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：在云依赖成为默认假设的当下，<strong>低功耗广域网的离网通信正在成为基础设施的冗余层</strong>，极端场景的可靠性需求会持续推动去中心化连接方案落地。<strong>法</strong>：用低带宽、长距离、低功耗的物理层方案替代对公网的依赖，以最小能耗维持关键数据链路，适用于任何网络覆盖盲区的长期监测。<strong>术</strong>：1. 先测算链路预算与地形遮挡，再定网关高度；2. 数据上报做降频与本地缓存，容忍断连；3. 电源按太阳能加电池双冗余设计。<strong>器</strong>：LoRa 模块、LoRaWAN 网关、太阳能供电组件、本地时序数据库。</p>
-<a class="source-link" href="https://www.jakobmaier.at/posts/off-grid-lora-in-the-alps/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI竞争正从云端算力军备转向<strong>端侧低成本推理</strong>，把模型压缩进几十元芯片意味着智能能力将像水电一样嵌入海量硬件，<strong>边缘侧规模化</strong>是下一阶段增量主战场。<strong>法</strong>：在算力受限场景中，以模型小型化加专用芯片协同设计换取成本数量级下降，用规模覆盖精度损失。<strong>术</strong>：1. 评估业务中可接受精度折损的语音交互场景；2. 优先在离线、低功耗、大批量硬件品类试点；3. 与芯片厂商联合优化量化与蒸馏方案。<strong>器</strong>：模型量化与蒸馏工具链、端侧推理框架（如TFLite、ONNX Runtime）、RISC-V及低功耗NPU芯片方案。</p>
+<a class="source-link" href="https://www.36kr.com/p/4103077275158280" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+      <div class="entry" data-cat="other" style="animation-delay: 1.06s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-6);"></div>
+          <div class="info">
+            <h3><span class="badge-icon"> 🆕</span> 组网工具胜负手在体验</h3>
+            <div class="meta">v2ex · 🔥 73</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：基础设施类工具的竞争终局不在功能清单，而在<strong>默认体验与心智占领</strong>，用户用脚投票选择的是省心而非参数。<strong>法</strong>：以零配置开箱即用降低采用门槛，用开源客户端与社区口碑形成自传播，再靠企业版完成商业化闭环。<strong>术</strong>：1. 优先验证跨 NAT 穿透成功率与断线重连表现；2. 对比客户端在主流系统上的安装与登录步骤数；3. 评估自建中继与 ACL 权限管理的可运维性。<strong>器</strong>：Tailscale、ZeroTier、WireGuard、Headscale。</p>
+<a class="source-link" href="https://www.v2ex.com/t/1263051" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+      <div class="entry" data-cat="other" style="animation-delay: 1.1400000000000001s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-6);"></div>
+          <div class="info">
+            <h3><span class="badge-icon"> 🆕</span> 视频大模型拼落地闭环</h3>
+            <div class="meta">zhihu · 🔥 58 · 12小时前</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：视频生成模型的竞争已从参数与画质转向<strong>可控性与生产可用性</strong>，能否嵌入内容生产流水线决定商业价值。<strong>法</strong>：以开源或低价模型获取开发者生态，用可控编辑能力绑定专业创作者，再通过云算力与 API 计费变现。<strong>术</strong>：1. 用同一提示词横向对比时长、一致性、物理合理性；2. 测试首尾帧控制与局部重绘等编辑接口；3. 核算单条视频的推理成本与生成时延。<strong>器</strong>：HappyWan、可灵、Runway、ComfyUI。</p>
+<a class="source-link" href="https://www.zhihu.com/question/2113536668644947148" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+      <div class="entry" data-cat="other" style="animation-delay: 1.2200000000000002s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-6);"></div>
+          <div class="info">
+            <h3><span class="badge-icon"> 🆕</span> 智驾收费转向软件订阅</h3>
+            <div class="meta">zhihu · 🔥 88 · 22小时前</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：智能驾驶正从硬件溢价转向<strong>软件订阅制</strong>，车企的利润重心从一次性卖车迁移到全生命周期服务收入。<strong>法</strong>：先用免费期培养使用习惯与数据积累，再以按月订阅降低决策门槛，同时保留买断选项覆盖高意愿用户。<strong>术</strong>：1. 核算订阅制下的年均支出与买断价的回本周期；2. 确认功能是否依赖已预埋硬件、后期是否涨价；3. 评估二手转让时订阅权益能否随车转移。<strong>器</strong>：特斯拉 FSD、华为 ADS、蔚来 NOP+、小鹏 XNGP。</p>
+<a class="source-link" href="https://www.zhihu.com/question/2113393233808078376" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
     </div>
     <div class="footer">
-      <span>Generated by AI Hot Monitor v2 · DeepSeek · 11:01:23</span>
+      <span>Generated by AI Hot Monitor v2 · DeepSeek · 20:01:39</span>
       <span class="badge">💡 点击条目展开深度解读</span>
     </div>
   </div>
