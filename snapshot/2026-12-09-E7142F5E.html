@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<title>daemonless - AI热点快照</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:#f8f9fa;color:#1a1a2e;line-height:1.8;min-height:100vh}
+.top-bar{background:#fff;border-bottom:1px solid #e5e7eb;padding:10px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10}
+.top-bar .logo{font-size:14px;font-weight:700;color:#0d9488}
+.top-bar .sep{color:#d1d5db}
+.top-bar .source{font-size:13px;color:#6b7280}
+.top-bar .back{margin-left:auto;font-size:13px;color:#0d9488;text-decoration:none}
+.top-bar .back:hover{text-decoration:underline}
+.container{max-width:760px;margin:0 auto;padding:40px 24px 80px}
+.article-title{font-size:1.8rem;font-weight:700;line-height:1.35;margin-bottom:16px;color:#1a1a2e}
+.article-meta{display:flex;flex-wrap:wrap;gap:16px;padding-bottom:20px;margin-bottom:28px;border-bottom:1px solid #e5e7eb;font-size:14px;color:#6b7280}
+.article-meta a{color:#0d9488;text-decoration:none}
+.article-meta a:hover{text-decoration:underline}
+.article-body{font-size:16.5px;line-height:1.85;color:#1f2937}
+.article-body p{margin-bottom:1.2em;text-align:justify}
+.article-body h1,.article-body h2,.article-body h3{font-size:1.25em;font-weight:700;margin:1.6em 0 0.6em;color:#1a1a2e}
+.article-body a{color:#0d9488}
+.article-body pre,.article-body code{background:#f1f5f9;border-radius:4px;font-size:0.9em}
+.article-body pre{padding:16px;overflow-x:auto;margin:1em 0}
+.article-body code{padding:2px 6px}
+.article-body blockquote{border-left:3px solid #0d9488;padding-left:16px;color:#4b5563;margin:1em 0}
+.article-body ul,.article-body ol{padding-left:1.6em;margin-bottom:1em}
+.article-body li{margin-bottom:0.4em}
+.article-body figure{margin:1.2em 0}
+.article-body figcaption{font-size:13px;color:#9ca3af;text-align:center;margin-top:6px}
+.footer{margin-top:48px;padding-top:20px;border-top:1px solid #e5e7eb;font-size:13px;color:#9ca3af;text-align:center}
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <a class="back" href="../" style="font-size:13px;color:#6b7280;text-decoration:none">← 日报首页</a>
+  <span class="sep">|</span>
+  <span class="logo">AI热点快照</span>
+  <span class="sep">|</span>
+  <span class="source">Hacker News</span>
+  <a class="back" href="https://daemonless.io/" target="_blank" rel="noopener noreferrer">查看原文 ↗</a>
+</div>
+<div class="container">
+  <h1 class="article-title">daemonless</h1>
+  <div class="article-meta">
+    
+    <span>来源: Hacker News</span>
+    <span>快照日期: 2026-12-09</span>
+  </div>
+  <div class="article-body"><div><div>
+      
+      
+        
+      
+      
+        <div>
+              
+                
+
+  
+
+
+
+  
+
+
+              
+              
+                <span></span>
+                
+                  
+  
+
+
+  
+  
+
+
+
+
+<div>
+    <p>
+    </p>
+    
+    <p>The native container platform for FreeBSD. Run 165+ modern services and appliances with standard OCI tooling.</p>
+    <p>Production-grade images, automated builds, native jail isolation.</p>
+    
+  </div>
+
+<div>
+  <h2>What is Daemonless?</h2>
+  <p>
+    Daemonless is a fleet of <strong>FreeBSD-native OCI images, stacks, and network appliances</strong> that execute directly on the FreeBSD kernel. It pairs the isolation of Jails with standard container workflows across <a href="https://fjord.daemonless.io/" target="_blank" rel="noopener noreferrer nofollow"><strong>fjord</strong></a>, <strong>Podman</strong>, <strong>AppJail</strong>, <a href="https://sylve.io/" target="_blank" rel="noopener noreferrer nofollow"><strong>Sylve</strong></a>, <a href="https://freecore.org/" target="_blank" rel="noopener noreferrer nofollow"><strong>FreeCORE</strong></a>, and any OCI-compliant runtime—with zero Linux virtual machine overhead.
+  </p>
+</div>
+
+<h2>Featured Applications</h2>
+
+
+<div>
+  <h2>Positioning &amp; Comparison</h2>
+  <p>How Daemonless compares to traditional virtualization and manual jail administration.</p>
+  <div>
+    <table>
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>Docker on Linux/VM</th>
+          <th>Traditional Jails</th>
+          <th>Daemonless</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>OCI Images</strong></td>
+          <td>Yes (Native)</td>
+          <td>No (Manual packages)</td>
+          <td>Yes (Standard OCI compliance)</td>
+        </tr>
+        <tr>
+          <td><strong>Native FreeBSD</strong></td>
+          <td>No (Requires Linux VM)</td>
+          <td>Yes (Native Jails)</td>
+          <td>Yes (Native Jails)</td>
+        </tr>
+        <tr>
+          <td><strong>App-Store Deploy (Compose)</strong></td>
+          <td>Yes (Docker Compose)</td>
+          <td>No (Custom shell/jails)</td>
+          <td>Yes (fjord / Podman / AppJail)</td>
+        </tr>
+        <tr>
+          <td><strong>VM Required</strong></td>
+          <td>Yes (On non-Linux hosts)</td>
+          <td>No</td>
+          <td>No (Zero VM overhead)</td>
+        </tr>
+        <tr>
+          <td><strong>ZFS Volume Integration</strong></td>
+          <td>No (Virtual disk overhead)</td>
+          <td>Yes (Native datasets)</td>
+          <td>Yes (Native datasets)</td>
+        </tr>
+        <tr>
+          <td><strong>In-Container Privilege</strong></td>
+          <td>Varies by image</td>
+          <td>Manual (admin-configured)</td>
+          <td>Unprivileged by default (UID:GID 1000:1000)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Host root is required to manage jails (same as Docker's own daemon on Linux) — that's independent of what runs inside one. See <span>the security model breakdown</span> for the full picture.</p>
+</div>
+
+<div>
+  <h2>Architecture: How it Works</h2>
+  <p>Run standard, unmodified container commands. Podman translates them natively to FreeBSD Jails.</p>
+  <div>
+<pre><code>flowchart TD
+    host["FreeBSD Host Kernel"] --&gt; runtime["Podman / ocijail / AppJail"]
+    subgraph isolation["Native Jail Isolation (Zero VM Overhead)"]
+        runtime --&gt; base["Base Image (/init, rcd for appliances)"]
+        base --&gt; apps["Image Catalog (Immich, Radarr, Nextcloud...)"]
+    end
+
+    style host fill:#ab2b28,stroke:#333,stroke-width:2px,color:#fff
+    style runtime fill:#2980b9,stroke:#333,stroke-width:2px,color:#fff
+    style base fill:#d35400,stroke:#333,stroke-width:1px,color:#fff
+    style apps fill:#27ae60,stroke:#333,stroke-width:1px,color:#fff</code></pre>
+  </div>
+</div>
+
+<div>
+<ul>
+<li>
+<p> <strong>Reliable Foundation</strong></p>
+<hr />
+<p>Built on <strong>FreeBSD</strong> and native jails. The app is the container's process, so fjord, Podman, AppJail, or Kubernetes restart, stop, and log it like any other container. Multi-process appliances run under <code>rcd(8)</code>.</p>
+</li>
+<li>
+<p> <strong>Minimal Footprint</strong></p>
+<hr />
+<p>Ultra-lightweight images with cleaned package caches and minimal overhead.</p>
+</li>
+<li>
+<p> <strong>Secure by Default</strong></p>
+<hr />
+<p>Run as any user with <strong>PUID/PGID</strong> support. True isolation with Jails, signed images, and per-package SBOMs.</p>
+</li>
+<li>
+<p> <strong>Networking</strong></p>
+<hr />
+<p>Bridge port forwarding with <code>pf</code>, direct LAN/VLAN addresses via <code>cni-epair</code>, and turnkey HTTPS via <code>reverse-proxy</code>.</p>
+</li>
+<li>
+<p> <strong>Automated Updates</strong></p>
+<hr />
+<p>Automated CI/CD pipelines build and integration-test images against upstream releases and FreeBSD package sets.</p>
+</li>
+<li>
+<p> <strong>Transparent &amp; Open</strong></p>
+<hr />
+<p>100% open source. Every image is built from an auditable <code>Containerfile</code> and <code>compose.yaml</code>.</p>
+</li>
+</ul>
+</div>
+<h2>Start Here: Quick Example</h2>
+<p><strong>Turnkey (Recommended):</strong> Install <a href="https://fjord.daemonless.io/" target="_blank" rel="noopener noreferrer nofollow"><code>fjord</code></a> (<code>pkg install sysutils/fjord</code>) — it checks and configures your host (<code>pf</code>, CNI, storage) and manages apps and stacks. Or use <code>podman</code> / <code>appjail</code> directly as the manual CLI path.</p>
+<div><pre><span></span><code><span></span><span># Option 1: Start here with fjord (Recommended — handles host setup, apps &amp; stacks)</span>
+<span></span>pkg<span> </span>install<span> </span>sysutils/fjord
+<span></span>fjord<span> </span>install<span> </span>tautulli
+<span></span>
+<span></span><span># Option 2: Manual CLI with Podman (after one-time pf/fdescfs setup)</span>
+<span></span>pkg<span> </span>install<span> </span>podman-suite
+<span></span>podman<span> </span>run<span> </span>-d<span> </span>--name<span> </span>tautulli<span> </span><span>\</span>
+<span></span><span>  </span>-p<span> </span><span>8181</span>:8181<span> </span><span>\</span>
+<span></span><span>  </span>-e<span> </span><span>PUID</span><span>=</span><span>1000</span><span> </span>-e<span> </span><span>PGID</span><span>=</span><span>1000</span><span> </span><span>\</span>
+<span></span><span>  </span>-v<span> </span>/containers/tautulli:/config<span> </span><span>\</span>
+<span></span><span>  </span>ghcr.io/daemonless/tautulli:latest
+</code></pre></div>
+
+<p>Running Podman or AppJail manually requires a one-time <code>pf</code> and <code>fdescfs</code> host setup — see the <span>Quick Start</span> guide before your first container. <code>PUID</code>/<code>PGID</code> make the service run as your host UID so mounted datasets keep clean ownership.</p>
+<h2>Ecosystem &amp; Platforms</h2>
+<p>Run Daemonless images through the recommended turnkey manager, via manual CLI, or on a FreeBSD platform:</p>
+<div>
+<ul>
+<li>
+<p> <strong>fjord (Start Here)</strong></p>
+<hr />
+<p>Recommended turnkey web UI &amp; CLI (<code>pkg install sysutils/fjord</code>): checks/sets up host <code>pf</code>, CNI, and storage, and manages apps &amp; stacks.</p>
+<p><a href="https://fjord.daemonless.io/" target="_blank" rel="noopener noreferrer nofollow"> fjord.daemonless.io</a></p>
+</li>
+<li>
+<p> <strong>Podman &amp; AppJail (Manual CLI)</strong></p>
+<hr />
+<p>Deploy directly with <code>podman-compose</code> or <code>appjail-director</code> on any FreeBSD 15 host.</p>
+<p><span> Quick Start</span></p>
+</li>
+<li>
+<p> <strong>Sylve</strong></p>
+<hr />
+<p>Modern FreeBSD virtualization and system management platform for Bhyve VMs, Jails, ZFS, and Daemonless OCI containers.</p>
+<p><a href="https://sylve.io/" target="_blank" rel="noopener noreferrer nofollow"> sylve.io</a></p>
+</li>
+<li>
+<p> <strong>FreeCORE</strong></p>
+<hr />
+<p>Community-driven FreeBSD and OpenZFS storage appliance with native Daemonless container support.</p>
+<p><a href="https://freecore.org/" target="_blank" rel="noopener noreferrer nofollow"> freecore.org</a></p>
+</li>
+</ul>
+</div>
+<h2>Guides &amp; How-Tos</h2>
+<div>
+<ul>
+<li>
+<p> <strong>Quick Start</strong></p>
+<hr />
+<p>Host setup, <code>pf</code> firewall, and your first container — with fjord, Podman, or AppJail.</p>
+<p><span> Get deployed</span></p>
+</li>
+<li>
+<p> <strong>ZFS Storage</strong></p>
+<hr />
+<p>Map OCI volumes to native ZFS datasets for snapshots, quotas, and replication.</p>
+<p><span> Storage guide</span></p>
+</li>
+<li>
+<p> <strong>Networking &amp; VLANs</strong></p>
+<hr />
+<p>Port forwarding, bridges, <code>cni-epair</code> LAN/VLAN addresses, and <code>reverse-proxy</code>.</p>
+<p><span> Networking guide</span></p>
+</li>
+<li>
+<p> <strong>Operations &amp; Updates</strong></p>
+<hr />
+<p>Keep services current with <code>fjord update</code>, <code>podman pull</code>, and CI-verified images.</p>
+<p><span> Operations guide</span></p>
+</li>
+</ul>
+</div>
+<h2>Why Daemonless?</h2>
+<div>
+<ul>
+<li>
+<p><strong>Philosophy</strong></p>
+<hr />
+<p>Combining the proven security boundary of FreeBSD Jails with standard OCI distribution and declarative Compose stacks.</p>
+<p><span> Our Mission</span></p>
+</li>
+<li>
+<p><strong>Architecture</strong></p>
+<hr />
+<p>Deep dive into <code>base-exec</code>, <code>base-rcd</code>, <code>ocijail</code>, and how the image inheritance tree is built and tested.</p>
+<p><span> How it Works</span></p>
+</li>
+<li>
+<p><strong>Community</strong></p>
+<hr />
+<p>Connect with FreeBSD operators and contributors, request new ports, or ship an image with <code>dbuild</code>.</p>
+<p><span> Get Involved</span></p>
+</li>
+</ul>
+</div>
+
+  
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+  
+
+
+  
+
+
+
+                
+              
+            </div>
+        
+          
+        
+      
+      
+        
+      
+    </div></div></div>
+  <div class="footer">
+    本文由 AI热点监控系统自动抓取 · 内容版权归原作者/网站所有<br>
+    快照仅用于学习交流，如需转载请访问原文
+  </div>
+</div>
+</body>
+</html>
