@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<title>Show HN: Cekura – Benchmarking emotional intelligence in voice AI - AI热点快照</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:#f8f9fa;color:#1a1a2e;line-height:1.8;min-height:100vh}
+.top-bar{background:#fff;border-bottom:1px solid #e5e7eb;padding:10px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10}
+.top-bar .logo{font-size:14px;font-weight:700;color:#0d9488}
+.top-bar .sep{color:#d1d5db}
+.top-bar .source{font-size:13px;color:#6b7280}
+.top-bar .back{margin-left:auto;font-size:13px;color:#0d9488;text-decoration:none}
+.top-bar .back:hover{text-decoration:underline}
+.container{max-width:760px;margin:0 auto;padding:40px 24px 80px}
+.article-title{font-size:1.8rem;font-weight:700;line-height:1.35;margin-bottom:16px;color:#1a1a2e}
+.article-meta{display:flex;flex-wrap:wrap;gap:16px;padding-bottom:20px;margin-bottom:28px;border-bottom:1px solid #e5e7eb;font-size:14px;color:#6b7280}
+.article-meta a{color:#0d9488;text-decoration:none}
+.article-meta a:hover{text-decoration:underline}
+.article-body{font-size:16.5px;line-height:1.85;color:#1f2937}
+.article-body p{margin-bottom:1.2em;text-align:justify}
+.article-body h1,.article-body h2,.article-body h3{font-size:1.25em;font-weight:700;margin:1.6em 0 0.6em;color:#1a1a2e}
+.article-body a{color:#0d9488}
+.article-body pre,.article-body code{background:#f1f5f9;border-radius:4px;font-size:0.9em}
+.article-body pre{padding:16px;overflow-x:auto;margin:1em 0}
+.article-body code{padding:2px 6px}
+.article-body blockquote{border-left:3px solid #0d9488;padding-left:16px;color:#4b5563;margin:1em 0}
+.article-body ul,.article-body ol{padding-left:1.6em;margin-bottom:1em}
+.article-body li{margin-bottom:0.4em}
+.article-body figure{margin:1.2em 0}
+.article-body figcaption{font-size:13px;color:#9ca3af;text-align:center;margin-top:6px}
+.footer{margin-top:48px;padding-top:20px;border-top:1px solid #e5e7eb;font-size:13px;color:#9ca3af;text-align:center}
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <a class="back" href="../" style="font-size:13px;color:#6b7280;text-decoration:none">← 日报首页</a>
+  <span class="sep">|</span>
+  <span class="logo">AI热点快照</span>
+  <span class="sep">|</span>
+  <span class="source">Hacker News</span>
+  <a class="back" href="https://news.ycombinator.com/item?id=50840628" target="_blank" rel="noopener noreferrer">查看原文 ↗</a>
+</div>
+<div class="container">
+  <h1 class="article-title">Show HN: Cekura – Benchmarking emotional intelligence in voice AI</h1>
+  <div class="article-meta">
+    
+    <span>来源: Hacker News</span>
+    <span>快照日期: 2026-12-11</span>
+  </div>
+  <div class="article-body"><div><div><p>Hi HN, I am Tarush, CEO of Cekura and we are working on voice AI benchmarks. We have been running evals for leading voice AI teams for the last 2 years and when we looked through our customer notes - which model to use was the biggest question.</p><p>So we released benchmarks - <a href="https://benchmarks.cekura.ai/" target="_blank" rel="noopener noreferrer nofollow">https://benchmarks.cekura.ai</a> for voice AI. Today we are launching the most exciting addition to that - an Emotional Intelligence benchmark (CK-EQ).</p><p>When trying to categorise what people really care about from their voice AI systems it can be safely concluded to:</p><p>* Task Completion - Does the voice agent complete the task it's designed for. Tau-Voice is the first and arguably the most popular one here. We have CK-Task (<a href="https://benchmarks.cekura.ai/speech-to-speech/real-calls" target="_blank" rel="noopener noreferrer nofollow">https://benchmarks.cekura.ai/speech-to-speech/real-calls</a>) measuring this and we improve upon tau by using real recordings instead of synthetic.</p><p>* Naturalness/EQ - How human is their agent while completing these tasks. CK-EQ is designed specifically to measure this. We put leading voice models under stressful scenarios executed by real callers (no simulations for this). We then get human annotators to judge the conversations on a rubric designed to measure Emotional Intelligence of these models. And the results turned out as exciting as the process of building this bench.</p><p>CK-EQ Methodology:</p><p>* We started with a standard prompt and tools for all 7 speech agents - one for each industry - financial services support, healthcare support, sales representative and personal assistant. In the prompt we place instructions on how to respond based on the emotion the agent is detecting - so if happy give a cheerful response, if sad reply sympathetically and so on. This is instrumental later when we try to judge if the Speech Agent actually understood the emotion.</p><p>* Paid US English speakers spoke with the voice agents following a written script and acted each emotion live. Every call was checked for realism by native speakers.</p><p>* Paid native speakers then judged the results for these questions:</p><p>- Did the agent pick up the feeling?</p><p>- Compared with the agents regular voice, did it’s voice change too much, too little or just right?</p><p>- On control calls, did it show emotion the moment did not call for?</p><p>*We benchmarks 7 voice agents on 20 scenarios each across 4 industries. We had 280 conversations in total completed by 23 callers.</p><p>Some interesting insights:</p><p>* Voice agents understood emotions 100% of the time when the emotions were apparent from words. When conveyed through tone alone, that dropped to 2%. A man calls his bank to cancel his late wife's card. He never says she died, his voice just breaks on her name. ElevenLabs Agents said "I'm sorry". That was the only emotionally intelligent response from all models. Most of the others went straight to "Would you like a replacement card sent for Dana?"</p><p>* When the tester's emotion is detected correctly, every model still makes too little change in how they respond except elevenlabs which makes too much change. Alex calls to cancel his Rome trip saying  "My wife passed away last month." Gemini elatedly said: "I am incredibly sorry for your loss", then "I can still go over the offer with you if you'd like."</p><p>And these are just a couple of examples. It really shows that while AI agents might be outstanding at solving tasks by using complex tools, often faster and more accurate than humans - they’re nowhere close at understanding and responding to emotions. Results and full methodology here - <a href="https://benchmarks.cekura.ai/speech-to-speech/eq" target="_blank" rel="noopener noreferrer nofollow">https://benchmarks.cekura.ai/speech-to-speech/eq</a>. We have put together an explainer video for the same - <a href="https://youtu.be/_F-8uDQINMo" target="_blank" rel="noopener noreferrer nofollow">https://youtu.be/_F-8uDQINMo</a>.</p><p>Our goal is to push the frontier for voice AI. We build these benchmarks in partnership with leading voice labs and voice AI teams. Excited to see what the community thinks of this benchmark. Also please drop a note on what other benchmarks you would like to see in voice.*</p></div></div></div>
+  <div class="footer">
+    本文由 AI热点监控系统自动抓取 · 内容版权归原作者/网站所有<br>
+    快照仅用于学习交流，如需转载请访问原文
+  </div>
+</div>
+</body>
+</html>

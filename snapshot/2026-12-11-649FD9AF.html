@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<title>Accurate, robust transcription for real-world audio - AI热点快照</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:#f8f9fa;color:#1a1a2e;line-height:1.8;min-height:100vh}
+.top-bar{background:#fff;border-bottom:1px solid #e5e7eb;padding:10px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10}
+.top-bar .logo{font-size:14px;font-weight:700;color:#0d9488}
+.top-bar .sep{color:#d1d5db}
+.top-bar .source{font-size:13px;color:#6b7280}
+.top-bar .back{margin-left:auto;font-size:13px;color:#0d9488;text-decoration:none}
+.top-bar .back:hover{text-decoration:underline}
+.container{max-width:760px;margin:0 auto;padding:40px 24px 80px}
+.article-title{font-size:1.8rem;font-weight:700;line-height:1.35;margin-bottom:16px;color:#1a1a2e}
+.article-meta{display:flex;flex-wrap:wrap;gap:16px;padding-bottom:20px;margin-bottom:28px;border-bottom:1px solid #e5e7eb;font-size:14px;color:#6b7280}
+.article-meta a{color:#0d9488;text-decoration:none}
+.article-meta a:hover{text-decoration:underline}
+.article-body{font-size:16.5px;line-height:1.85;color:#1f2937}
+.article-body p{margin-bottom:1.2em;text-align:justify}
+.article-body h1,.article-body h2,.article-body h3{font-size:1.25em;font-weight:700;margin:1.6em 0 0.6em;color:#1a1a2e}
+.article-body a{color:#0d9488}
+.article-body pre,.article-body code{background:#f1f5f9;border-radius:4px;font-size:0.9em}
+.article-body pre{padding:16px;overflow-x:auto;margin:1em 0}
+.article-body code{padding:2px 6px}
+.article-body blockquote{border-left:3px solid #0d9488;padding-left:16px;color:#4b5563;margin:1em 0}
+.article-body ul,.article-body ol{padding-left:1.6em;margin-bottom:1em}
+.article-body li{margin-bottom:0.4em}
+.article-body figure{margin:1.2em 0}
+.article-body figcaption{font-size:13px;color:#9ca3af;text-align:center;margin-top:6px}
+.footer{margin-top:48px;padding-top:20px;border-top:1px solid #e5e7eb;font-size:13px;color:#9ca3af;text-align:center}
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <a class="back" href="../" style="font-size:13px;color:#6b7280;text-decoration:none">← 日报首页</a>
+  <span class="sep">|</span>
+  <span class="logo">AI热点快照</span>
+  <span class="sep">|</span>
+  <span class="source">Google</span>
+  <a class="back" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/" target="_blank" rel="noopener noreferrer">查看原文 ↗</a>
+</div>
+<div class="container">
+  <h1 class="article-title">Accurate, robust transcription for real-world audio</h1>
+  <div class="article-meta">
+    <span>作者: Parisa Haghani</span>
+    <span>来源: Google</span>
+    <span>快照日期: 2026-12-11</span>
+  </div>
+  <div class="article-body"><div>
+
+    
+
+
+
+
+
+
+
+
+
+<div>
+    
+    <div>
+          
+
+          <div>
+            <div>
+                
+                  <p>Dec 10, 2026</p>
+                
+                
+                  <p><span>|</span></p>
+                
+              </div>
+
+
+            
+            
+              <p>
+                Gemini Transcribe Live 1 and Gemini Transcribe 1 bring higher-accuracy speech-to-text to real-time voice agents, long-form audio, and everyday Google products.
+              </p>
+            
+          </div>
+
+          <hr />
+
+          
+          <div>
+  
+    
+    <div>
+        
+            <p>Parisa Haghani</p>
+            
+              
+                <p>Principal Software Engineer</p>
+              
+            
+        
+      </div>
+  
+    
+    <div>
+        
+            <p>Anton Beckerman</p>
+            
+              
+                <p>Research Product Manager</p>
+              
+            
+        
+      </div>
+  
+</div>
+          <hr />
+        </div>
+
+    
+    <div>
+        <p>
+        </p>
+      </div>
+  </div>
+
+    
+    
+    <div>
+
+          
+          
+
+
+  
+    
+
+
+  
+    <div><p>Today we're announcing Gemini Transcribe Live 1 and Gemini Transcribe 1, building on our previously released <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5-transcribe/" target="_blank" rel="noopener noreferrer nofollow">transcription models.</a> These are our first <a href="https://deepmind.google/models/gemini-audio/" target="_blank" rel="noopener noreferrer nofollow">Gemini Audio</a> models to use a new naming system, marking a new era of audio models as our research in this area continues to accelerate. Both models deliver higher accuracy and let you add up to 1,000 custom terms to improve recognition, tailored for two core transcription workflows:</p><ul><li><b>Gemini Transcribe Live 1</b>: Built for real-time streaming cascaded voice agents and live phone calls (8kHz telephony), and stronger recognition for short, noisy spoken replies and alphanumerics.</li><li><b>Gemini Transcribe 1</b>: Built for batch transcription on audio up to 8 hours long, offering word-level timestamps and recognition of up to 8 speakers on recordings under 15 minutes.</li></ul><h2>Higher precision across real-world audio</h2><p>Transcription quality shows up in the details: a pharmaceutical drug name spelled correctly, an account number captured in the right order, or a reply understood through background noise. Across external benchmarks, both Gemini Transcribe Live 1 and Gemini Transcribe 1 deliver clear accuracy gains over our <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5-transcribe/" target="_blank" rel="noopener noreferrer nofollow">previous transcription models</a>, in both streaming and on pre-recorded audio use-cases.</p><p>On <a href="https://voicearena.com/entity-bench" target="_blank" rel="noopener noreferrer nofollow">Voice Arena</a>, Gemini Transcribe Live 1 ranks #1 for streaming on both word error rate (WER) and entity accuracy, staying accurate even through background chatter, and #3 for pre-recorded audio. Both models also deliver major accuracy gains on Artificial Analysis over their predecessors, Gemini 3.5 Transcribe Live and Gemini 3.5 Transcribe. On <a href="https://artificialanalysis.ai/speech-to-text/streaming" target="_blank" rel="noopener noreferrer nofollow">Artificial Analysis</a>, Gemini Transcribe Live 1 reaches a 2.6% streaming WER (#3 overall) and Gemini Transcribe 1 achieves 2.2% on non-streaming WER, down from 2.6%.</p></div>
+  
+
+
+  
+
+  
+    
+
+
+
+
+
+  
+    
+      
+        <div>
+          
+            
+
+
+
+
+  
+  
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+    <p>
+    </p>
+  
+
+
+          
+        </div>
+
+        
+      
+    
+      
+        <div>
+          
+            
+
+
+
+
+  
+  
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+    <p>
+    </p>
+  
+
+
+          
+        </div>
+
+        
+      
+    
+      
+        <div>
+          
+            
+
+
+
+
+  
+  
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+    <p>
+    </p>
+  
+
+
+          
+        </div>
+
+        
+      
+    
+  
+
+
+  
+
+  
+    
+
+
+  
+    <p>Gemini Transcribe Live 1 also holds up under everyday background noise. On the Simple Voice Queries (<a href="https://huggingface.co/datasets/google/mseb_svq" target="_blank" rel="noopener noreferrer nofollow">SVQ</a>) streaming benchmark across 12 locales, it leads across competitors and outperforms our previous transcription model, Gemini 3.5 Transcribe Live, across real-world audio conditions, staying close to its clean-speech accuracy.</p>
+  
+
+
+  
+
+  
+    
+
+
+
+
+
+  
+  
+  
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+    
+
+    
+      <p>
+      </p>
+    
+  
+
+
+  
+
+  
+    
+
+
+  
+    <div><h2>Consistent accuracy across languages and accents</h2><div><p>Gemini Transcribe Live 1 supports 88 languages and Gemini Transcribe 1 supports 93 languages. On Voice Arena, Gemini Transcribe Live 1 achieves top performance in WER and entity accuracy across all seven evaluated accents. On FLEURS, both models deliver consistently low word error rates across 25 major languages, with 19 below 5% WER/CER.</p><p>They also automatically identify and return the language tags of the spoken audio so that downstream applications can skip manual language selection, automatically route calls, pick regional formatting, and trigger regional compliance workflows.</p></div></div>
+  
+
+
+  
+
+  
+    
+
+
+
+
+
+  
+    
+      
+        <div>
+          
+            
+
+
+
+
+  
+  
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+    <p>
+    </p>
+  
+
+
+          
+        </div>
+
+        
+      
+    
+      
+        <div>
+          
+            
+
+
+
+
+  
+  
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+    <p>
+    </p>
+  
+
+
+          
+        </div>
+
+        
+      
+    
+  
+
+
+  
+
+  
+    
+
+
+  
+    <div><h2>Real-time voice agents on noisy phone lines</h2><p>Contact and live support centers are where live speech-to-text gets put to the test: compressed 8kHz phone audio, background chatter, and callers who answer with a quick "yes" or few words. Gemini Transcribe Live 1 can keep up with rapid voice-agent turn-taking on noisy phone lines without cutting speakers off early. It also accurately captures alphanumeric account codes as they are spoken out.</p></div>
+  
+
+
+  
+
+  
+    
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+    
+      <div>
+        <p>Watch Gemini Transcribe Live 1 handle noisy 8kHz phone audio, background chatter, and rapid voice-agent turn-taking.</p>
+      </div>
+    
+
+    
+  
+
+
+  
+
+  
+    
+
+
+  
+    <div><h2>Up to 8-hour transcription with word-level timestamps</h2><p>Meetings, earnings calls, and podcasts often run for hours. Gemini Transcribe 1 can handle continuous audio up to 8 hours long without losing track of the recording, processing pre-recorded audio ~30% faster than Gemini 3.5 Transcribe. Word-level timestamps let teams build synced captions, subtitle alignment, and compliance review tools out of the box.</p></div>
+  
+
+
+  
+
+  
+    
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+    
+      <div>
+        <p>Transcribe a 6 hour 37 minute recording in one request, with word-level timestamps and accurate entities. Gemini Transcribe 1 supports recordings up to 8 hours long.</p>
+      </div>
+    
+
+    
+  
+
+
+  
+
+  
+    
+
+
+  
+    <div><h2>Custom vocabulary for contextual biasing for up to 1,000 terms</h2><p>In domains like finance, legal, and customer support, one misspelled term can change the meaning of a record, whether it's a medication name, a ticker symbol, or a legal citation. With custom vocabulary biasing, teams can pass up to 1,000 domain-specific terms in a single request, so both Gemini Transcribe Live 1 and Gemini Transcribe 1 spell them correctly when they're spoken and leave them out when they're not.</p></div>
+  
+
+
+  
+
+  
+    
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+    
+      <div>
+        <p>Spell complex pharmaceutical drug names accurately using a custom medical glossary (up to 1,000 terms supported) in Gemini Transcribe 1.</p>
+      </div>
+    
+
+    
+  
+
+
+  
+
+  
+    
+
+
+  
+    <div><h2>Upgraded multi-speaker recognition for up to 8 speakers</h2><p>Accurately separating different speakers is essential for transcribing videos. For recordings under 15 minutes, Gemini Transcribe 1 can separate up to 8 speakers cleanly in a single request.</p></div>
+  
+
+
+  
+
+  
+    
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+    
+      <div>
+        <p>Cleanly attribute turns across up to 8 speakers with word-level timestamps.</p>
+      </div>
+    
+
+    
+  
+
+
+  
+
+  
+    
+
+
+  
+    <div><h2>Early results from partners, developers, and enterprises</h2><p>Whether you are building a new cascaded voice agent or scaling high-volume contact center and media transcription pipelines, Gemini Transcribe 1 and Gemini Transcribe Live 1 fit directly into existing production stacks on <a href="https://aistudio.google.com/" target="_blank" rel="noopener noreferrer nofollow">Google AI Studio</a> and <a href="https://cloud.google.com/ai" target="_blank" rel="noopener noreferrer nofollow">Gemini for business</a>. Real-time voice platforms like Pipecat, Agora, LiveKit, and Stream are already integrating Gemini Transcribe Live 1, so teams can drop streaming transcription directly into voice agents, telephony pipelines, and web apps:</p></div>
+  
+
+
+  
+
+  
+    
+
+
+
+
+
+
+
+
+
+
+
+
+  
+    
+      
+        
+
+
+
+  
+
+  
+
+
+      
+        
+
+
+
+  
+
+  
+
+
+      
+        
+
+
+
+  
+
+  
+
+
+      
+        
+
+
+
+  
+
+  
+
+
+      
+    
+
+    
+  
+
+  
+
+  
+    
+
+
+  
+    <p>Early access teams are already putting Gemini Transcribe 1 and Gemini Transcribe Live 1 to work across multilingual speech therapy, audiobook quality control, contact centers, and real-time voice-agent captions:</p>
+  
+
+
+  
+
+  
+    
+
+
+
+
+
+
+
+
+
+
+
+
+  
+    
+      
+        
+
+
+
+  
+
+  
+
+
+      
+        
+
+
+
+  
+
+  
+
+
+      
+        
+
+
+
+  
+
+  
+
+
+      
+        
+
+
+
+  
+
+  
+
+
+      
+        
+
+
+
+  
+
+  
+
+
+      
+        
+
+
+
+  
+
+  
+
+
+      
+        
+
+
+
+  
+
+  
+
+
+      
+        
+
+
+
+  
+
+  
+
+
+      
+        
+
+
+
+  
+
+  
+
+
+      
+        
+
+
+
+  
+
+  
+
+
+      
+    
+
+    
+  
+
+  
+
+  
+    
+
+
+  
+    <div><h3>Start using our latest transcription models</h3><p>Gemini Transcribe Live 1 and Gemini Transcribe 1 are rolling out starting today:</p><ul><li><b>For Developers:</b> Available today via the <a href="https://ai.google.dev/gemini-api/docs/audio" target="_blank" rel="noopener noreferrer nofollow">Gemini API</a> and <a href="https://aistudio.google.com/" target="_blank" rel="noopener noreferrer nofollow">Google AI Studio</a>.</li><li><b>For Enterprises:</b> Generally available in <a href="https://cloud.google.com/ai" target="_blank" rel="noopener noreferrer nofollow">Gemini for business</a> via <a href="https://docs.cloud.google.com/gemini/platform/models/gemini/transcribe-1" target="_blank" rel="noopener noreferrer nofollow">API</a> and the <a href="https://console.cloud.google.com/agent-platform/studio/multimodal-live?model=gemini-transcribe-live-1" target="_blank" rel="noopener noreferrer nofollow">console</a>.</li><li><b>For Consumers:</b> Available today in the <a href="https://gemini.google/about/" target="_blank" rel="noopener noreferrer nofollow">Gemini app</a> and on <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer nofollow">YouTube</a> for automatic captions on all videos, including Shorts, and rolling out on <a href="https://www.google.com/chrome/" target="_blank" rel="noopener noreferrer nofollow">Chrome</a> and <a href="https://antigravity.google/" target="_blank" rel="noopener noreferrer nofollow">Google Antigravity</a>.</li></ul></div>
+  
+
+
+  
+
+  
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div>
+          <h2>
+            Get the latest news from Google in your inbox
+          </h2>
+          <p>
+            Sign up for our newsletters with product updates, event information, special offers, and more.
+          </p>
+
+          
+
+          
+
+
+
+
+
+
+
+          <p>
+            Your information will be used in accordance with <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer nofollow">Google's privacy policy.</a> You may opt out at any time.
+          </p>
+        </div>
+
+
+
+
+
+  
+
+
+          
+          
+
+          
+            
+
+
+
+
+          
+        </div>
+  </div></div>
+  <div class="footer">
+    本文由 AI热点监控系统自动抓取 · 内容版权归原作者/网站所有<br>
+    快照仅用于学习交流，如需转载请访问原文
+  </div>
+</div>
+</body>
+</html>
