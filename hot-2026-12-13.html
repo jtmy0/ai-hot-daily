@@ -91,7 +91,7 @@ body { background: var(--bg-outer); font-family: var(--font-body); min-height: 1
       <a class="back-link" href="./">← 归档首页</a>
       <h1>AI 热点日报</h1>
       <div class="subtitle">
-        <span class="date">2026年12月13日，星期日 · 道法术器解读</span>
+        <span class="date">2026年12月13日，星期日· 含新增 · 道法术器解读</span>
         <div class="controls">
           <button id="expandAll">展开全部</button>
           <button id="collapseAll">收起全部</button>
@@ -99,198 +99,198 @@ body { background: var(--bg-outer); font-family: var(--font-body); min-height: 1
       </div>
     </div>
     <div class="entries" id="entries">
-      <div class="entry" data-cat="ai" style="animation-delay: 0.1s;">
+      <div class="entry" data-cat="sec" style="animation-delay: 0.1s;">
         <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-1);"></div>
+          <div class="bullet" style="background: var(--tab-3);"></div>
           <div class="info">
-            <h3>AI证明黎曼猜想通过Lean核验</h3>
-            <div class="meta">Hacker News · 🔥 60 · 4小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> WiFi驱动漏洞暴露供应链风险</h3>
+            <div class="meta">Hacker News · 🔥 73 · 18小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI正从语言生成工具转向可形式化验证的数学推理主体，Lean核验通过意味着机器产出开始进入可审计的知识生产链条，长期将重塑数学研究的协作与信任机制。
-<strong>法</strong>：以形式化验证系统作为AI输出的可信锚点，把不可验证的自然语言结论转化为可机器审计的证明对象，适用于任何高风险AI产出场景。
-<strong>术</strong>：将AI生成的证明拆解为Lean可检查的引理链；对关键步骤做独立人工复核；建立证明库版本追踪。
-<strong>器</strong>：Lean、OpenAI推理模型、数学证明库Mathlib。</p>
-<a class="source-link" href="https://math.mit.edu/~drew/erh/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：终端设备的安全边界正从应用层下沉到驱动与固件层，联发科WiFi驱动的WPA2/WPA3认证绕过与SAE密钥恢复漏洞说明，<strong>底层组件的缺陷会一次性击穿整个加密协议栈</strong>，而这类问题在IoT与路由器存量设备中修复周期极长。
+<strong>法</strong>：把安全评估的重心从“协议是否先进”转向“实现是否可信”，对任何依赖第三方芯片驱动的产品，建立<strong>组件级威胁建模</strong>与补丁响应SLA，而非只做应用层渗透测试。
+<strong>术</strong>：盘点在用设备中联发科WiFi芯片型号与驱动版本；对无法打补丁的设备做网络分段与WPA3降级评估；将驱动/固件版本纳入资产清单并设到期强制替换。
+<strong>器</strong>：联发科官方安全公告、OpenWrt固件、Nessus/OpenVAS、网络分段与802.1X准入控制。</p>
+<a class="source-link" href="https://www.openwall.com/lists/oss-security/2026/12/12/5" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
-      <div class="entry" data-cat="ai" style="animation-delay: 0.18s;">
+      <div class="entry" data-cat="sec" style="animation-delay: 0.18s;">
         <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-1);"></div>
+          <div class="bullet" style="background: var(--tab-3);"></div>
           <div class="info">
-            <h3>OpenAI连发论文攻数学圣杯</h3>
-            <div class="meta">36kr · 🔥 72 · 1小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> 智能家居中枢成攻击面焦点</h3>
+            <div class="meta">Hacker News · 🔥 66 · 19小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI公司正把数学难题当作能力展示与品牌背书的高地，论文密集发布本质是<strong>以学术公信力换取商业叙事</strong>，数学成为大模型竞争的验证场。
-<strong>法</strong>：用可被第三方核验的硬成果建立技术权威，再向资本与市场传导，适用于所有需要突破信任门槛的技术产品。
-<strong>术</strong>：优先选择有明确判定标准的难题；主动邀请独立数学家核验；同步公开方法与局限。
-<strong>器</strong>：OpenAI论文平台、MIT数学家核验网络、arXiv预印本。</p>
-<a class="source-link" href="https://www.36kr.com/p/4109996474893827" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：智能家居中枢正从“便利工具”演变为<strong>家庭网络的信任根</strong>，一旦中枢被攻破，攻击者可横向控制全部子设备，因此其安全更新的紧迫性已等同于操作系统补丁，而非普通应用升级。
+<strong>法</strong>：对任何承担集中控制与凭证托管角色的系统，采用<strong>最小权限+快速补丁+可回滚</strong>三件套，把“能否在24小时内完成全网升级”作为架构设计的硬约束。
+<strong>术</strong>：立即核对Home Assistant版本并升级至2026.12.2；升级前做配置与数据库快照以便回滚；关闭不必要的外网暴露与未授权集成，审计长期令牌。
+<strong>器</strong>：Home Assistant 2026.12.2、备份/快照功能、反向代理与访问控制、令牌审计插件。</p>
+<a class="source-link" href="https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="sec" style="animation-delay: 0.26s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-3);"></div>
           <div class="info">
-            <h3>联发科WiFi驱动曝认证绕过漏洞</h3>
-            <div class="meta">Hacker News · 🔥 65 · 9小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> PWA安装门槛降低重塑分发</h3>
+            <div class="meta">Hacker News · 🔥 64 · 12小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：终端芯片驱动的安全缺陷正成为<strong>供应链级系统性风险</strong>，认证绕过与密钥恢复意味着加密协议在实现层被架空，长期看安全重心将从协议设计转向驱动与固件实现。
-<strong>法</strong>：把安全审计前移到驱动与固件层，对预认证阶段做攻击面收敛，适用于所有嵌入式和物联网设备的安全治理。
-<strong>术</strong>：排查联发科芯片设备并升级驱动；关闭不必要的WPA3 SAE过渡模式；对预认证流量做隔离监控。
-<strong>器</strong>：联发科驱动补丁、WPA3 SAE、固件安全扫描工具。</p>
-<a class="source-link" href="https://www.openwall.com/lists/oss-security/2026/12/12/5" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：Web与原生应用的边界持续消融，PWA安装流程简化意味着<strong>分发渠道的权力正从应用商店向浏览器与链接回流</strong>，长期看会压低获客成本并削弱平台抽成模式的必要性。
+<strong>法</strong>：把“可安装性”当作产品的一等指标，用<strong>低摩擦转化路径</strong>替代高成本买量，先让用户在Web完成核心体验，再引导安装以获取留存与推送能力。
+<strong>术</strong>：补齐manifest与Service Worker以满足可安装条件；在关键转化点嵌入安装引导而非首屏弹窗；用离线可用与推送作为安装理由，监测安装率与留存差。
+<strong>器</strong>：Web App Manifest、Service Worker、Chrome安装体验API、Lighthouse PWA审计。</p>
+<a class="source-link" href="https://blogs.windows.com/msedgedev/2026/12/10/making-the-web-a-better-place-to-discover-and-install-apps/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
-      <div class="entry" data-cat="sec" style="animation-delay: 0.33999999999999997s;">
+      <div class="entry" data-cat="ai" style="animation-delay: 0.33999999999999997s;">
         <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-3);"></div>
+          <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>智能家居安全补丁常态化</h3>
-            <div class="meta">Hacker News · 🔥 60 · 10小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> 密码学者联名要求开放研究</h3>
+            <div class="meta">36kr · 🔥 79 · 4小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：智能家居从极客玩具变成家庭基础设施后，安全漏洞的代价从数据泄露升级为物理世界风险，厂商被迫把安全更新纳入常规运维节奏。<strong>法</strong>：任何接入物理世界的软件系统，都应建立与版本发布绑定的安全响应机制，把补丁窗口压缩到小时级而非周级。<strong>术</strong>：订阅官方安全公告并开启自动更新；对暴露公网的实例做端口收敛与访问白名单；升级前备份配置与自动化脚本，避免回滚成本。<strong>器</strong>：Home Assistant 2026.12.2、反向代理与内网穿透工具、配置备份插件。</p>
-<a class="source-link" href="https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI 安全对齐与学术开放之间的张力正在成为长期结构性矛盾，模型厂商以滥用风险为由收紧访问，实质是把<strong>安全审查权</strong>变成了行业准入壁垒。<strong>法</strong>：当封闭平台阻碍基础研究时，学术共同体通过联名、公开信和舆论施压形成集体议价，倒逼平台建立<strong>分级访问机制</strong>，这套路径可复用于任何被平台垄断的研究资源。<strong>术</strong>：一是梳理自身研究需求，明确需要模型哪类能力与访问级别；二是联合机构形成联名诉求，附具体研究方案与伦理承诺；三是同步准备开源模型作为备选，降低对单一平台的依赖。<strong>器</strong>：OpenAI API、Anthropic Claude、开源密码学模型、学术联名平台。</p>
+<a class="source-link" href="https://www.36kr.com/p/4110345211397635" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="sec" style="animation-delay: 0.42000000000000004s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-3);"></div>
           <div class="info">
-            <h3>存储产能被AI需求挤占</h3>
-            <div class="meta">Hacker News · 🔥 53 · 2小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> abc猜想证明再引讨论</h3>
+            <div class="meta">Hacker News · 🔥 87 · 18小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI 训练与推理对存储的吞噬正在重塑硬件供需结构，消费级与近线存储让位于数据中心订单，<strong>产能分配权从零售市场转向大客户长约</strong>。<strong>法</strong>：当上游供给被长期合约锁定，下游应把采购从现货思维转为长约与库存前置思维，用时间换价格确定性。<strong>术</strong>：评估未来 12 个月存储需求并提前锁量；对冷数据分层降级到低成本介质；监控合约价与现货价差作为补库信号。<strong>器</strong>：希捷近线 HDD、对象存储分层方案、云厂商冷存储档位。</p>
-<a class="source-link" href="https://www.tomshardware.com/pc-components/hdds/seagate-has-sold-out-all-of-next-years-hdd-supply-keeps-raising-prices-to-test-demand-and-still-hasnt-hit-a-price-ceiling-margins-surge-from-20-percent-to-60-percent-amid-14-quarter-shortage" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：数学重大猜想的验证周期正在被<strong>形式化证明工具</strong>压缩，传统同行评议依赖少数专家共识的模式，逐步让位于机器可检验的证明链条，这是学术验证基础设施的长期迁移。<strong>法</strong>：面对高争议、高复杂度的成果，把主观信任问题转化为<strong>可机械验证的中间步骤</strong>，用形式化拆解替代整体性背书，该方法适用于任何需要跨机构建立信任的复杂交付。<strong>术</strong>：一是将证明拆分为可独立检验的引理模块；二是用证明助手逐段形式化，标注未通过验证的环节；三是公开形式化仓库，让争议聚焦到具体步骤而非作者声誉。<strong>器</strong>：Lean、Coq、Isabelle、arXiv 预印本平台。</p>
+<a class="source-link" href="https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
-      <div class="entry" data-cat="ai" style="animation-delay: 0.5s;">
+      <div class="entry" data-cat="sec" style="animation-delay: 0.5s;">
         <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-1);"></div>
+          <div class="bullet" style="background: var(--tab-3);"></div>
           <div class="info">
-            <h3>模型路由成Agent成本杠杆</h3>
-            <div class="meta">GitHub Trending · 🔥 59 · 11小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> 阿尔茨海默论文图像复用</h3>
+            <div class="meta">Hacker News · 🔥 86 · 14小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：多模型并存成为常态后，竞争焦点从单一模型能力转向<strong>调度层</strong>，谁掌握请求分发权谁就掌握成本与体验的平衡点。<strong>法</strong>：在异构供应商之间建立统一抽象层，按任务难度、延迟预算和价格动态选路，把模型替换变成配置项而非重构。<strong>术</strong>：先按任务类型打标签并设定成本上限；用低延迟路由做 A/B 对比验证质量损失；保留降级链路应对单模型故障。<strong>器</strong>：weave-os/router、多家模型 API、可观测性与成本监控面板。</p>
-<a class="source-link" href="https://github.com/weave-os/router" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：科研诚信的发现机制正从同行举报转向<strong>自动化图像比对</strong>，论文工厂与数据复用的存量问题会被系统性暴露，学术出版的信任成本长期上升。<strong>法</strong>：把人工抽查升级为全量自动化筛查，用<strong>模式识别</strong>替代专家肉眼审稿，这套思路可迁移到任何需要批量质检的内容审核场景。<strong>术</strong>：一是对目标领域论文做图像哈希与相似度全量扫描；二是建立复用图像的公开索引，标注重复区域与来源；三是推动期刊将图像筛查纳入投稿前置流程。<strong>器</strong>：ImageTwin、Proofig、PubMed、Retraction Watch 数据库。</p>
+<a class="source-link" href="https://science.caseyhandmer.com/alzheimers/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="sec" style="animation-delay: 0.58s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-3);"></div>
           <div class="info">
-            <h3>纯数学突破仍是AI底座</h3>
-            <div class="meta">Hacker News · 🔥 52 · 5小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> 投影映射重塑桌面游戏体验</h3>
+            <div class="meta">Hacker News · 🔥 72 · 19小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI 能力上限仍由基础数学与理论计算机科学的进展决定，奇数 zeta 值代数独立性这类纯数学成果短期无产品形态，却是密码学、编码理论和模型可解释性的长期底层供给。<strong>法</strong>：把基础研究视为长周期基础设施投资，用公开问题清单牵引资源，而非按季度回报评估。<strong>术</strong>：建立数学与 AI 交叉的预印本跟踪机制；将公开难题拆解为可验证的小问题分发给研究团队；对理论成果设置 5-10 年转化评估窗口。<strong>器</strong>：arXiv、Lean/Coq 形式化证明工具、Mathlib 库。</p>
-<a class="source-link" href="https://github.com/openai/math/blob/main/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：物理世界与数字信息的融合正从屏幕走向空间，计算界面正在脱离二维限制，向环境嵌入式交互演进，桌面只是起点。<strong>法</strong>：用投影将数字内容叠加到实体对象上，以低成本改造现有物理场景，而非重建硬件，适用于教育、零售、展览等需要虚实结合的领域。<strong>术</strong>：1. 用普通投影仪加摄像头做桌面标定，实现棋盘格识别与动态映射；2. 先做静态叠加验证精度，再逐步加入实时交互反馈；3. 开源硬件方案降低试错成本，优先验证用户是否愿意为增强体验付费。<strong>器</strong>：TableTop-Beamer 开源项目、普通投影仪、摄像头、OpenCV 标定工具。</p>
+<a class="source-link" href="https://github.com/McFredward/TableTop-Beamer" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.66s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>安全审计正被代理化封装</h3>
-            <div class="meta">GitHub Trending · 🔥 94 · 11小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> 编码代理切入安全审计赛道</h3>
+            <div class="meta">GitHub Trending · 🔥 76 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：安全审计正从人工专家服务转为<strong>可复用的代理技能包</strong>，审计能力被封装成可调用、可独立验证的模块，供给从人力密集转向工具密集。<strong>法</strong>：把高门槛专业流程拆成多阶段、可机器验证的流水线，每阶段产出独立证据，适用于合规、代码审查、财务稽核等场景。<strong>术</strong>：将审计拆为侦察、扫描、验证、报告四阶段；每阶段输出带哈希的独立证据链；在 CI 中设强制门禁，未通过不合并。<strong>器</strong>：cloudflare/security-audit-skill、GitHub Actions、SAST/DAST 扫描器。</p>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI 编码代理正从代码生成向<strong>全流程工程能力</strong>扩展，安全审计这类高门槛、强验证的环节成为代理能力升级的试金石，长期看代理将承担更多需要独立验证的工程任务。<strong>法</strong>：将复杂工程任务拆解为多阶段流水线，每阶段由代理执行并引入独立验证机制，确保输出可信，该模式可复用于合规检查、代码迁移等场景。<strong>术</strong>：1. 在 CI 流程中集成多阶段审计代理，先跑只读扫描再逐步开放修复建议；2. 要求每阶段输出附带可复现的验证证据，避免代理幻觉；3. 从低风险仓库试点，积累误报率数据后再扩大范围。<strong>器</strong>：cloudflare/security-audit-skill、编码代理框架、CI/CD 平台。</p>
 <a class="source-link" href="https://github.com/cloudflare/security-audit-skill" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.74s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>上下文窗口进入外置管理</h3>
-            <div class="meta">GitHub Trending · 🔥 89 · 11小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> 自进化代理走向长期陪伴</h3>
+            <div class="meta">GitHub Trending · 🔥 61 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：编码代理的瓶颈从模型能力转向<strong>上下文预算管理</strong>，工具输出外置到沙箱与本地存储成为标准架构，代理从“塞满窗口”转向“按需检索”。<strong>法</strong>：把大体积中间产物移出主上下文，用索引加按需读取替代全量注入，适用于任何长会话代理系统。<strong>术</strong>：将工具输出写入本地 SQLite 并只回传摘要与句柄；沙箱内执行解析，主上下文只保留结论；设置上下文占用阈值触发自动外置。<strong>器</strong>：mksglu 本地插件、SQLite、沙箱运行时。</p>
-<a class="source-link" href="https://github.com/sponsors/mksglu" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI 代理的竞争焦点正从单次任务能力转向<strong>持续学习与记忆积累</strong>，代理与用户的长期关系成为产品壁垒，一次性工具型代理将被可成长的代理替代。<strong>法</strong>：让代理在使用过程中沉淀用户偏好与历史上下文，形成个性化记忆资产，该策略适用于客服、个人助理、教育辅导等需要长期互动的场景。<strong>术</strong>：1. 设计轻量记忆层，记录关键交互并定期摘要，避免上下文膨胀；2. 设置用户可审查的记忆管理界面，平衡个性化与隐私；3. 用固定任务集定期评估代理成长效果，防止记忆污染导致能力退化。<strong>器</strong>：NousResearch/hermes-agent、向量数据库、记忆管理中间件。</p>
+<a class="source-link" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.82s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>Agent 下沉到聊天入口</h3>
-            <div class="meta">GitHub Trending · 🔥 79 · 11小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> AI渗透测试工具开源化</h3>
+            <div class="meta">GitHub Trending · 🔥 52 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI 能力的竞争焦点正从模型本身转向分发入口，谁占据用户日常对话场景，谁就掌握 Agent 的调用权与数据回流。<strong>法</strong>：把能力封装进已有高频场景而非另建入口，用插件与工作流降低集成门槛，形成「场景即平台」的扩张路径。<strong>术</strong>：优先接入 Discord、Slack 等已有社群工具验证需求；用插件系统把知识库与外部 API 解耦，便于替换模型；以工作流编排替代硬编码，缩短交付周期。<strong>器</strong>：LangBot、Discord/Slack Bot API、向量知识库、插件运行时。</p>
-<a class="source-link" href="https://github.com/langbot-app/LangBot" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：安全攻防正从人工经验驱动转向AI自动化驱动，渗透测试的边际成本趋近于零，攻击面与防御面同步扩张。<strong>法</strong>：将专家知识编码为可复用的自动化流程，先覆盖高频标准场景，再逐步渗透长尾复杂场景，适用于所有知识密集型服务。<strong>术</strong>：1. 在CI/CD流水线中接入AI扫描，实现每次提交自动检测；2. 用历史漏洞数据微调模型，降低误报率；3. 保留人工复核环节，避免自动化误判导致业务中断。<strong>器</strong>：Shannon、GitHub Actions、OWASP ZAP、Semgrep。</p>
+<a class="source-link" href="https://github.com/KeygraphHQ/shannon" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
-      <div class="entry" data-cat="dev" style="animation-delay: 0.9s;">
-        <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-2);"></div>
-          <div class="info">
-            <h3>Rust 抢占 GPU 界面层</h3>
-            <div class="meta">GitHub Trending · 🔥 70 · 11小时前</div>
-          </div>
-          <div class="expand-icon">▼</div>
-        </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：<strong>渲染性能与内存安全</strong>正成为桌面与嵌入式界面的硬约束，GPU 加速叠加系统级语言，是 UI 框架长期演进的方向。<strong>法</strong>：用单一框架同时覆盖即时模式与保留模式，降低团队在两种范式间的迁移成本，以开源生态换取采用速度。<strong>术</strong>：评估现有界面的重绘瓶颈，优先在高频刷新场景试点；用 Rust 绑定复用已有 C/C++ 渲染资产；关注跨平台后端成熟度再决定生产迁移。<strong>器</strong>：Zed 的 GPUI、Rust 工具链、wgpu、Vulkan/Metal 后端。</p>
-<a class="source-link" href="https://github.com/sponsors/zed-industries" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
-      </div>
-      <div class="entry" data-cat="ai" style="animation-delay: 0.98s;">
+      <div class="entry" data-cat="ai" style="animation-delay: 0.9s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>Agent 走向持续进化</h3>
-            <div class="meta">GitHub Trending · 🔥 61 · 11小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> 私有化AI代理需求崛起</h3>
+            <div class="meta">GitHub Trending · 🔥 51 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：Agent 的差异化正从单次任务能力转向<strong>长期记忆与自我迭代</strong>，能随使用积累经验、调整策略的系统会形成数据护城河。<strong>法</strong>：把记忆、反馈、策略更新做成闭环，让每次交互都成为训练信号，而非一次性调用。<strong>术</strong>：先建立可检索的长期记忆存储；设计反馈回路记录成功与失败轨迹；用版本化策略对比新旧表现，避免退化。<strong>器</strong>：Hermes Agent、向量数据库、轨迹日志与评测框架。</p>
-<a class="source-link" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：数据主权与合规约束正在把AI部署从公有云推向私有环境，<strong>监管越严的行业越先自建</strong>，这是长期结构性趋势。<strong>法</strong>：以开源框架降低锁定风险，用私有算力换取合规确定性，先服务高监管垂直行业再向通用市场扩散。<strong>术</strong>：1. 盘点数据分级，明确哪些数据禁止出境或上云；2. 在自有GPU集群部署代理框架并做压力测试；3. 建立模型版本与审计日志，满足监管留痕要求。<strong>器</strong>：PraisonAI、Ollama、vLLM、本地GPU集群。</p>
+<a class="source-link" href="https://github.com/MervinPraison/PraisonAI" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+      <div class="entry" data-cat="dev" style="animation-delay: 0.98s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-2);"></div>
+          <div class="info">
+            <h3><span class="badge-icon"> 🔄</span> 实时情报仪表盘开源化</h3>
+            <div class="meta">GitHub Trending · 🔥 69 · 20小时前</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：地缘与市场信息的获取正从机构垄断转向<strong>开源实时聚合</strong>，信息差窗口持续收窄，决策速度成为核心壁垒。<strong>法</strong>：用开放API与MCP协议把多源数据统一接入，以仪表盘形式降低认知负荷，先聚合再筛选后推送。<strong>术</strong>：1. 通过REST API接入多源数据并设置去重规则；2. 用MCP服务器对接自有AI代理实现自动摘要；3. 设定关键事件阈值触发告警，避免信息过载。<strong>器</strong>：worldmonitor、MCP协议、REST API、开源可视化面板。</p>
+<a class="source-link" href="https://github.com/koala73/worldmonitor" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 1.06s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>开源自托管AI机器人替代方案</h3>
-            <div class="meta">GitHub Trending · 🔥 57 · 11小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> AI攻数学圣杯，人机协作新范式</h3>
+            <div class="meta">36kr · 🔥 94 · 10小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：闭源AI机器人向开源自托管迁移是长期趋势，数据主权与定制权正取代功能丰富度成为企业选型的核心变量。<strong>法</strong>：以开源内核加自托管部署切入闭源产品的价格与合规痛点，先获取对数据敏感的客户，再靠社区生态扩大覆盖面。<strong>术</strong>：1. 优先在客服、内部知识库等数据敏感场景做替代验证；2. 评估自托管带来的运维与安全成本，与闭源订阅费做三年期对比；3. 检查项目生产就绪度与社区活跃度，避免锁定早期项目。<strong>器</strong>：CopilotKit/OpenBot、开源LLM推理框架、容器化部署平台。</p>
-<a class="source-link" href="https://github.com/CopilotKit/OpenBot" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI正从语言生成工具升级为科学发现引擎，数学这类高度依赖直觉与证明的领域被突破，意味着AI开始进入人类知识生产的核心环节，长期看科研分工将重构。<strong>法</strong>：用AI做大规模假设生成与证明搜索，再由人类专家核验，形成<strong>人机协作的科研流水线</strong>，可迁移到物理、生物等基础学科。<strong>术</strong>：1. 将待攻问题拆解为可形式化的子命题，交给模型批量生成候选证明；2. 建立独立数学家核验机制，防止模型幻觉污染结论；3. 优先选择有形式化验证工具支撑的领域切入。<strong>器</strong>：OpenAI推理模型、Lean/Coq形式化证明工具、arXiv论文平台。</p>
+<a class="source-link" href="https://www.36kr.com/p/4109996474893827" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
-      <div class="entry" data-cat="dev" style="animation-delay: 1.1400000000000001s;">
-        <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-2);"></div>
-          <div class="info">
-            <h3>开源实时情报仪表盘与MCP</h3>
-            <div class="meta">GitHub Trending · 🔥 69 · 11小时前</div>
-          </div>
-          <div class="expand-icon">▼</div>
-        </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：信息优势正从人工搜集转向<strong>机器可读的实时数据流</strong>，开源情报工具把地缘与市场信号变成可编程输入，决策链条被压缩。<strong>法</strong>：把非结构化信息封装为REST API与MCP接口，让AI智能体直接消费，工具价值从“给人看”转为“给模型用”。<strong>术</strong>：1. 通过MCP接入现有智能体工作流，做事件驱动提醒；2. 用REST API把情报数据与内部风控或交易系统对接；3. 自建部署时校验数据源时效与准确性，避免单一来源误判。<strong>器</strong>：worldmonitor、MCP协议、REST API、开源可视化面板。</p>
-<a class="source-link" href="https://github.com/koala73/worldmonitor" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
-      </div>
-      <div class="entry" data-cat="ai" style="animation-delay: 1.2200000000000002s;">
+      <div class="entry" data-cat="ai" style="animation-delay: 1.1400000000000001s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>智能体集群成为研究新范式</h3>
-            <div class="meta">36kr · 🔥 93 · 23小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> AI耗水争议背后的资源账</h3>
+            <div class="meta">36kr · 🔥 58 · 2小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI能力提升的路径正从<strong>单模型规模扩张</strong>转向<strong>多智能体协作编排</strong>，集群化分工让复杂任务拆解与并行执行成为可能，这是架构层面的长期转向。<strong>法</strong>：把复杂任务拆为角色化子任务，由多个智能体分工、互相校验，用编排层而非更大模型解决复杂度。<strong>术</strong>：1. 先在小范围任务上验证多智能体分工的收益是否超过单模型加提示词；2. 建立智能体间的通信协议与失败回滚机制；3. 监控集群的token成本与延迟，避免协作开销吞掉收益。<strong>器</strong>：DeepMind智能体集群论文方法、多智能体编排框架、Agent通信协议。</p>
-<a class="source-link" href="https://www.36kr.com/p/4108533498234369" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：算力扩张的隐性成本正从电力延伸到水资源，数据中心选址与冷却方式成为AI产业<strong>被低估的约束条件</strong>，长期看资源约束会倒逼能效竞争。<strong>法</strong>：把AI成本核算从单一电费扩展到水、土地、碳排的全要素账本，用<strong>全生命周期成本</strong>评估技术路线，适用于任何重资产基础设施行业。<strong>术</strong>：1. 对比液冷与风冷的单位算力耗水与耗电，选型时纳入当地水资源禀赋；2. 要求云厂商披露PUE与WUE指标，作为采购谈判依据；3. 优先在低温或水资源充裕地区部署训练集群。<strong>器</strong>：数据中心液冷方案、PUE/WUE监测平台、云厂商能效报告。</p>
+<a class="source-link" href="https://www.36kr.com/p/4110512196355591" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+      <div class="entry" data-cat="other" style="animation-delay: 1.2200000000000002s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-6);"></div>
+          <div class="info">
+            <h3><span class="badge-icon"> 🆕</span> 华为终端承压，供应链韧性考验</h3>
+            <div class="meta">zhihu · 🔥 69 · 11小时前</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：地缘技术管制下，单一企业的终端业务高度依赖<strong>供应链自主可控</strong>，短期困难本质是先进制程与生态替代的时间差问题，长期趋势是国产替代从点状突破转向体系化。<strong>法</strong>：在外部约束不可控时，用<strong>多路径备份加生态自建</strong>对冲断供风险，把资源集中到可自主的环节，适用于所有受制于人的硬件企业。<strong>术</strong>：1. 提前锁定关键元器件库存并培育第二供应商；2. 加速自研操作系统与芯片的开发者生态迁移；3. 用中低端产品线稳住现金流，为高端突破争取时间。<strong>器</strong>：鸿蒙生态、国产芯片代工产线、开发者迁移工具链。</p>
+<a class="source-link" href="https://www.zhihu.com/question/2115366102150681869" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
     </div>
     <div class="footer">
-      <span>Generated by AI Hot Monitor v2 · DeepSeek · 11:01:22</span>
+      <span>Generated by AI Hot Monitor v2 · DeepSeek · 20:01:38</span>
       <span class="badge">💡 点击条目展开深度解读</span>
     </div>
   </div>
