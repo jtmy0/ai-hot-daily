@@ -91,7 +91,7 @@ body { background: var(--bg-outer); font-family: var(--font-body); min-height: 1
       <a class="back-link" href="./">← 归档首页</a>
       <h1>AI 热点日报</h1>
       <div class="subtitle">
-        <span class="date">2026年12月15日，星期二 · 道法术器解读</span>
+        <span class="date">2026年12月15日，星期二· 含新增 · 道法术器解读</span>
         <div class="controls">
           <button id="expandAll">展开全部</button>
           <button id="collapseAll">收起全部</button>
@@ -103,194 +103,203 @@ body { background: var(--bg-outer); font-family: var(--font-body); min-height: 1
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>开源AI视频编辑器崛起</h3>
-            <div class="meta">GitHub Trending · 🔥 72 · 11小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> DeepSeek-Flash 模型竞争转…</h3>
+            <div class="meta">Hacker News · 🔥 100 · 23小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：视频生产正从专业软件授权转向<strong>开源+模型调用</strong>的组合，编辑能力被拆解为可编排的原子操作，长期看内容生产门槛将持续下探。<strong>法</strong>：把复杂创作流程封装为<strong>自然语言指令+可复用模板</strong>，用开源社区换取分发与迭代速度，适用于所有工具型产品。<strong>术</strong>：先用自有素材跑通剪辑-字幕-重制闭环；将高频操作沉淀为模板并开源；接入模型API做二次开发而非自建模型。<strong>器</strong>：hyperframes、Claude、GitHub、FFmpeg。</p>
-<a class="source-link" href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：大模型竞争正从参数规模转向单位推理成本，Flash 类轻量模型密集迭代说明<strong>性价比已成为主流战场的胜负手</strong>，而非单纯能力上限。
+<strong>法</strong>：用高频小版本迭代压低单次调用成本，以价格和速度换取开发者默认集成，再靠生态粘性锁定长期份额。
+<strong>术</strong>：
+- 在限时窗口内完成 API 接入与基准对比，量化延迟与成本
+- 评估模型切换成本，避免深度绑定单一供应商
+- 保留多模型路由层，按任务复杂度分流
+<strong>器</strong>：DeepSeek-v4.1-Flash-1214、OpenRouter、LiteLLM 路由层、vLLM 推理框架。</p>
+<a class="source-link" href="https://api-docs.deepseek.com/zh-cn/updates/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.18s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>AI渗透测试工具开源化</h3>
-            <div class="meta">GitHub Trending · 🔥 60 · 11小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> AI 数学证明进入可验证阶段</h3>
+            <div class="meta">Hacker News · 🔥 53 · 12小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：安全测试正从人工经验驱动转向<strong>代码理解+自动化验证</strong>，渗透测试的边际成本被大幅压低，长期看安全能力将像CI一样嵌入研发流水线。<strong>法</strong>：以<strong>源码分析为入口</strong>、以可复现的漏洞报告为交付物，把专家经验固化为可审计的自动化流程，适用于所有高门槛专业服务。<strong>术</strong>：在测试环境接入源码仓库跑基线扫描；对API做认证与越权用例验证；将结果接入CI做门禁并人工复核误报。<strong>器</strong>：Shannon、GitHub Actions、Burp Suite、OWASP ZAP。</p>
-<a class="source-link" href="https://github.com/KeygraphHQ/shannon" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI 生成内容的价值锚点正从“看起来对”转向<strong>可形式化验证</strong>，Lean 证明的独立校验意味着 AI 输出开始具备可审计的确定性，这是从辅助工具走向生产级基础设施的关键一步。
+<strong>法</strong>：把不可信生成结果交给独立验证器把关，用<strong>生成—校验分离</strong>的架构替代人工逐条复核，适用于代码、合同、财务等高风险场景。
+<strong>术</strong>：
+- 为关键输出建立形式化或自动化校验环节
+- 保留原始证明/推理链以便第三方复现
+- 将验证失败率纳入模型选型指标
+<strong>器</strong>：Lean 4、mathlib、Alpöge–Anonymous–Claude 证明集、形式化验证工具链。</p>
+<a class="source-link" href="https://math.mit.edu/~drew/alpoge-anon-claude/index.html" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.26s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>DeepSeek更新昇腾参与训练</h3>
-            <div class="meta">36kr · 🔥 55 · 3小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> 银行开放 MCP 接口给 AI 代理</h3>
+            <div class="meta">Hacker News · 🔥 51 · 11小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：大模型竞争正从单点模型能力转向<strong>算力自主+工程效率</strong>的系统竞争，国产芯片进入训练环节意味着供应链约束被逐步拆解。<strong>法</strong>：用<strong>国产算力适配</strong>换取成本与合规空间，同时以编程场景为切口验证模型实用性，适用于所有受算力约束的团队。<strong>术</strong>：在编程任务上做A/B对比评测；验证昇腾环境下的推理与微调链路；将高频代码生成场景固化为内部工作流。<strong>器</strong>：DeepSeek、华为昇腾、CANN、主流IDE插件。</p>
-<a class="source-link" href="https://www.36kr.com/p/4112686417806855" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：金融服务的入口正从 App 界面向<strong>AI 代理可调用的协议层</strong>迁移，MCP 服务器本质是把银行能力标准化为机器可读接口，谁先占据代理调用链，谁就掌握下一代分发权。
+<strong>法</strong>：把核心业务能力封装成标准化协议端点对外开放，用<strong>接口先占</strong>换取代理生态中的默认位置，同时以权限分级控制风险。
+<strong>术</strong>：
+- 梳理可对外开放的只读与交易类能力清单
+- 为代理调用设置额度、审计与人工确认阈值
+- 建立沙箱环境供第三方代理联调
+<strong>器</strong>：MCP 协议、Nubank MCP Server、OAuth 授权、API 网关与审计日志。</p>
+<a class="source-link" href="https://nu-mcp.nubank.com.br/?lang=en" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.33999999999999997s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>DeepSeek Flash版发布</h3>
-            <div class="meta">Hacker News · 🔥 100 · 14小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> 谷歌免费智能体抢入口</h3>
+            <div class="meta">36kr · 🔥 80 · 12小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：大模型竞争正从参数规模转向<strong>单位成本下的推理效率</strong>，Flash类轻量版本成为厂商争夺高频调用场景的主战场。<strong>法</strong>：以低价或免费版本快速获取开发者流量，再通过企业级API和定制服务变现，适用于所有平台型技术产品。<strong>术</strong>：在发布窗口期完成基准测试与成本对比；将高频低价值任务迁移至Flash版本；保留旗舰模型处理复杂推理。<strong>器</strong>：DeepSeek-v4.1-Flash-1214、主流推理API、开源评测框架。</p>
-<a class="source-link" href="https://api-docs.deepseek.com/zh-cn/updates/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：大模型竞争正从模型能力转向<strong>入口与生态</strong>，免费策略本质是用短期收入换用户习惯和数据飞轮。<strong>法</strong>：先以零成本抢占高频使用场景形成平台效应，再通过增值服务与生态绑定变现，适用于所有技术平台型产品。<strong>术</strong>：在免费窗口期内完成与现有工作流的集成测试；积累真实使用数据评估长期切换成本；提前规划付费分层与配额边界。<strong>器</strong>：Gemini个人智能体、Google Workspace、OpenAI ChatGPT、AWS/Azure云平台。</p>
+<a class="source-link" href="https://www.36kr.com/p/4112695271638529" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.42000000000000004s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>Gemini Agent上线</h3>
-            <div class="meta">Hacker News · 🔥 61 · 10小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> DeepSeek迭代节奏提速</h3>
+            <div class="meta">36kr · 🔥 53 · 9小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI竞争焦点从对话能力转向<strong>任务执行能力</strong>，Agent化是模型厂商将能力嵌入工作流、锁定用户的关键路径。<strong>法</strong>：把模型能力封装为可调用工具链，通过生态集成而非单点性能建立切换成本。<strong>术</strong>：梳理可自动化的重复任务清单；在沙箱环境测试Agent的权限边界与失败回滚；建立人工审核节点控制误操作风险。<strong>器</strong>：Gemini Agent、浏览器自动化工具、任务编排平台。</p>
-<a class="source-link" href="https://gemini.google/overview/agent/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：模型迭代已进入<strong>高频小步快跑</strong>阶段，单次发布的技术领先窗口被压缩，持续交付能力比单点突破更决定位置。<strong>法</strong>：以固定节奏发布可验证的增量版本，用真实场景反馈驱动下一轮优化，形成发布-反馈-迭代的闭环。<strong>术</strong>：建立版本对比基准测试集，量化每次迭代的收益与回退；锁定关键场景做灰度验证；把发布节奏与算力预算绑定管理。<strong>器</strong>：DeepSeek V4.1-Flash-1214、开源评测基准、推理API与自建推理集群。</p>
+<a class="source-link" href="https://www.36kr.com/p/4112876825020166" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
-      <div class="entry" data-cat="dev" style="animation-delay: 0.5s;">
+      <div class="entry" data-cat="ai" style="animation-delay: 0.5s;">
         <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-2);"></div>
+          <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>开源后训练栈Grad</h3>
-            <div class="meta">Hacker News · 🔥 54 · 10小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> 开源AI视频编辑器入场</h3>
+            <div class="meta">GitHub Trending · 🔥 100 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：模型能力差距收窄后，<strong>后训练与数据工程</strong>成为差异化核心，开源工具链正在降低微调门槛并重塑开发者生态。<strong>法</strong>：以开源基础设施吸引开发者，通过托管服务和企业支持实现商业化，复制云计算的开放核心模式。<strong>术</strong>：用自有小数据集跑通完整后训练流程；对比开源栈与闭源微调服务的成本与效果；将训练配置纳入版本管理以便复现。<strong>器</strong>：Grad开源后训练栈、开源基座模型、GPU训练集群。</p>
-<a class="source-link" href="https://github.com/gradiated/grad" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI视频生产正从专业工具向<strong>开源可编程工作流</strong>迁移，编辑能力被拆解为可组合的模块，门槛下降带来供给爆发。<strong>法</strong>：把复杂创作流程封装为可调用组件，通过开源社区扩大分发，再以托管服务或企业版变现。<strong>术</strong>：先用自有素材跑通端到端剪辑链路；评估与Claude等模型的调用成本与延迟；检查许可证对商用分发的限制。<strong>器</strong>：heygen-com/hyperframes、Claude、GitHub Trending、开源视频编辑与渲染工具链。</p>
+<a class="source-link" href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.58s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>上下文管理成Agent新战场</h3>
-            <div class="meta">GitHub Trending · 🔥 73 · 11小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> 插件生态成模型竞争新战场</h3>
+            <div class="meta">GitHub Trending · 🔥 51 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：Agent能力瓶颈正从模型推理转向<strong>上下文工程</strong>，工具输出挤占窗口是结构性矛盾，本地化、沙箱化的上下文隔离将成为标配能力。<strong>法</strong>：把高频噪声数据移出主链路，用外部存储与沙箱做旁路处理，只回传摘要，适用于所有长会话型系统。<strong>术</strong>：将工具输出落盘到SQLite而非直接注入对话；用沙箱执行并只返回结构化摘要；为回传内容设token上限与截断策略。<strong>器</strong>：本地插件、SQLite、沙箱运行时、编码Agent（Claude Code/Cursor类）。</p>
-<a class="source-link" href="https://github.com/sponsors/mksglu" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：大模型竞争正从模型能力转向<strong>插件与工具生态</strong>，谁掌握调用入口，谁就掌握用户工作流与数据回流。<strong>法</strong>：以开放插件协议吸引第三方开发者，用生态广度换取平台锁定，适用于所有平台型技术产品。<strong>术</strong>：优先接入高频刚需场景的插件；建立插件审核与权限隔离机制；用调用量数据筛选头部插件做深度集成。<strong>器</strong>：OpenAI Plugins、GitHub Trending、OpenAI API、第三方插件市场。</p>
+<a class="source-link" href="https://github.com/openai/plugins" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.66s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>Agent从工具转向可成长伙伴</h3>
-            <div class="meta">GitHub Trending · 🔥 60 · 11小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> Agent从对话走向自主执行</h3>
+            <div class="meta">Hacker News · 🔥 63 · 19小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：Agent竞争焦点从单次任务完成度转向<strong>持续记忆与能力累积</strong>，可成长性成为差异化核心，开源框架正在抢占这一层。<strong>法</strong>：以记忆沉淀和技能复用构建复利效应，让每次交互都转化为下次的起点，适用于所有需要长期陪伴的产品。<strong>术</strong>：建立持久化记忆层并区分短期/长期；把成功执行路径固化为可复用技能；设计反馈回路让用户纠正直接写入记忆。<strong>器</strong>：Hermes Agent、向量数据库、开源Agent框架、本地模型推理栈。</p>
-<a class="source-link" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI 产品形态正从问答式对话转向<strong>自主执行任务的 Agent</strong>，价值衡量标准从回答质量变为任务完成率。<strong>法</strong>：把复杂任务拆解为可验证的子步骤，让模型在工具调用与结果校验之间循环，适用于自动化流程类场景。<strong>术</strong>：为 Agent 设定明确的工具白名单与权限边界；对每步输出做结构化校验再进入下一步；保留人工确认节点处理高风险操作。<strong>器</strong>：Gemini Agent、Hacker News、函数调用接口、浏览器与终端自动化工具。</p>
+<a class="source-link" href="https://gemini.google/overview/agent/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.74s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>AI操控电脑冲击桌面入口</h3>
-            <div class="meta">36kr · 🔥 88 · 3小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> 显存与上下文成本成落地瓶颈</h3>
+            <div class="meta">Hacker News · 🔥 53 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI从对话层下沉到<strong>操作系统操控层</strong>，桌面入口与权限体系被重构，苹果的封闭生态护城河首次面临跨应用自动化的正面冲击。<strong>法</strong>：抢占用户意图入口而非功能入口，通过接管跨应用操作流程形成不可替代性，适用于所有平台型厂商。<strong>术</strong>：梳理高频跨应用工作流并优先自动化；评估屏幕理解与键鼠模拟的稳定性边界；在权限与安全沙箱上提前布局合规方案。<strong>器</strong>：ChatGPT Skydive、桌面自动化框架、屏幕理解模型、系统级权限API。</p>
-<a class="source-link" href="https://www.36kr.com/p/4112662698002179" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：模型能力提升的同时，<strong>推理成本与上下文长度</strong>成为规模化落地的硬约束，成本工程正与算法同等重要。<strong>法</strong>：在部署前量化显存、上下文与延迟的取舍关系，用计算器类工具做容量规划，适用于所有 LLM 生产部署。<strong>术</strong>：按业务场景估算 token 与 KV Cache 占用；对长上下文做分段与摘要压缩；用缓存与量化降低单位请求成本。<strong>器</strong>：LLM Memory Calculator、Hacker News、KV Cache 优化工具、模型量化方案。</p>
+<a class="source-link" href="https://sebastianraschka.com/llm-architecture-gallery/memory-calculator/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.82s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>谷歌免费智能体硬刚OpenAI</h3>
-            <div class="meta">36kr · 🔥 68 · 3小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> 国产算力与模型协同训练</h3>
+            <div class="meta">36kr · 🔥 58 · 12小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：智能体竞争正从模型能力比拼转向<strong>入口与用户习惯</strong>的争夺，免费是换取数据飞轮和生态锁定的手段。<strong>法</strong>：以零价格快速铺开用户基数，再通过增值服务与生态绑定变现，适用于所有平台型技术产品。<strong>术</strong>：在免费窗口期内完成集成测试并积累使用数据；评估长期切换成本与数据迁移难度；关注免费额度与功能边界的后续调整。<strong>器</strong>：Gemini个人智能体、OpenAI ChatGPT、Google Workspace生态。</p>
-<a class="source-link" href="https://www.36kr.com/p/4112695271638529" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：大模型训练正从单一GPU集群转向<strong>异构算力协同</strong>，国产芯片进入主流训练链路意味着算力供给的多元化成为长期趋势。<strong>法</strong>：以模型迭代倒逼硬件适配，用真实训练负载验证国产算力，形成软硬协同的闭环，可复用于任何国产替代场景。<strong>术</strong>：在训练任务中拆分算子适配层，先跑通小规模验证再扩到全量；把昇腾适配纳入CI流程，持续回归测试；用许愿式编程降低开发门槛，快速验证新能力。<strong>器</strong>：DeepSeek模型、华为昇腾、许愿式编程工具链。</p>
+<a class="source-link" href="https://www.36kr.com/p/4112686417806855" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
-      <div class="entry" data-cat="sec" style="animation-delay: 0.9s;">
+      <div class="entry" data-cat="ai" style="animation-delay: 0.9s;">
         <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-3);"></div>
+          <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>Antigravity日志写入287GB</h3>
-            <div class="meta">Hacker News · 🔥 63 · 16小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> 自主红队智能体开源化</h3>
+            <div class="meta">GitHub Trending · 🔥 76 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI编码工具的效率提升伴随<strong>资源消耗失控</strong>风险，工程治理正从功能优先转向成本与可观测性优先。<strong>法</strong>：对自动化工具设置资源配额与日志分级，把异常写入纳入监控告警，避免单点任务拖垮基础设施。<strong>术</strong>：为后台任务日志设定大小上限与轮转策略；对写入量做实时监控并设置阈值告警；排查日志级别配置与循环写入缺陷。<strong>器</strong>：Google Antigravity CLI、日志轮转工具、Prometheus等监控平台。</p>
-<a class="source-link" href="https://github.com/google-antigravity/antigravity-cli/issues/1641" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：安全攻防正从人工渗透转向<strong>智能体自主执行</strong>，攻击面自动化与防御自动化同步升级是长期趋势。<strong>法</strong>：把复杂攻防流程拆成可编排的智能体任务链，用沙箱隔离执行、用日志留痕审计，适用于任何高风险自动化场景。<strong>术</strong>：在隔离环境中部署智能体，限定目标范围与权限；对每步动作记录可回溯日志；先做授权靶场验证再考虑生产使用。<strong>器</strong>：Decepticon自主红队智能体、沙箱环境、日志审计平台。</p>
+<a class="source-link" href="https://github.com/BitterSecurity/Decepticon" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.98s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>免费Claude Code多框架适配</h3>
-            <div class="meta">GitHub Trending · 🔥 57 · 11小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> 上下文窗口的本地卸载</h3>
+            <div class="meta">GitHub Trending · 🔥 65 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI编码工具正走向<strong>多框架兼容与低成本接入</strong>，单一厂商锁定被开源适配层削弱，开发者议价能力上升。<strong>法</strong>：用统一适配层封装多个编码代理，降低切换成本，把选择权留在使用方而非供应商。<strong>术</strong>：评估适配层对目标框架的覆盖度与更新频率；在测试环境验证多框架切换的稳定性；关注许可证与密钥管理合规风险。<strong>器</strong>：free-claude-code、Claude Code、Codex、OpenCode、VSCode。</p>
-<a class="source-link" href="https://github.com/Alishahryar1/free-claude-code" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：编码智能体的瓶颈正从模型能力转向<strong>上下文管理</strong>，把工具输出移出上下文窗口是降低token成本与提升准确率的长期方向。<strong>法</strong>：用本地插件做上下文分层，热数据留在窗口、冷数据落盘检索，可复用于任何长会话智能体。<strong>术</strong>：安装本地插件并配置沙箱与SQLite存储；设定工具输出自动卸载阈值；按需检索历史输出而非全量注入。<strong>器</strong>：mksglu本地插件、SQLite、沙箱运行时。</p>
+<a class="source-link" href="https://github.com/sponsors/mksglu" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 1.06s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>AI接受度存在清晰边界</h3>
-            <div class="meta">36kr · 🔥 89 · 23小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> AI接管输入层，鼠标键盘成旧入口</h3>
+            <div class="meta">zhihu · 🔥 53 · 11小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI渗透并非均匀推进，而是沿“可验证、低情感、高重复”的领域逐层扩张，<strong>工作、友情、艺术</strong>恰好对应效率、关系、表达三种不同属性，接受度差异反映的是人类对不可替代性的判断。
-<strong>法</strong>：任何技术落地都应先做<strong>场景分层</strong>，按风险与情感权重排序，优先切入可量化收益的环节，把高情感场景留给人类主导。
-<strong>术</strong>：1. 按“可验证性×情感权重”给业务场景打分，先做高分低情感项；2. 在高情感环节设计人机协作而非替代；3. 用用户调研数据校准边界，避免一刀切推广。
-<strong>器</strong>：Anthropic 全球调研数据集、场景分层矩阵、用户接受度问卷工具。</p>
-<a class="source-link" href="https://www.36kr.com/p/4111538234344963" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：人机交互的入口正从手动输入转向意图表达，AI 直接操作电脑意味着操作系统层的控制权开始向模型迁移，这是长期不可逆的趋势。<strong>法</strong>：以<strong>速度与自动化</strong>为切口抢占高频操作场景，先替代重复性点击，再逐步接管复杂工作流，适用于所有入口级产品。<strong>术</strong>：1. 在浏览器与桌面端优先接入自动化操作，覆盖表单填写、跨应用搬运等高频任务；2. 用速度对比数据建立用户信任，量化节省时间；3. 保留人工确认环节，降低误操作风险。<strong>器</strong>：OpenAI Skydive、浏览器自动化框架、桌面端 RPA 工具。</p>
+<a class="source-link" href="https://www.zhihu.com/question/2116092199033164333" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
-      <div class="entry" data-cat="other" style="animation-delay: 1.1400000000000001s;">
+      <div class="entry" data-cat="ai" style="animation-delay: 1.1400000000000001s;">
         <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-6);"></div>
+          <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>订阅疲劳催生自研替代</h3>
-            <div class="meta">v2ex · 🔥 86</div>
+            <h3><span class="badge-icon"> 🔄</span> AI操控电脑冲击苹果生态壁垒</h3>
+            <div class="meta">36kr · 🔥 100 · 12小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：工具软件正从“功能付费”转向“<strong>订阅疲劳</strong>”驱动的替代潮，用户对持续付费的容忍度下降，单一开发者用<strong>一个 App 整合多个付费工具</strong>的模式会持续出现。
-<strong>法</strong>：把多工具的高频痛点合并为<strong>一体化轻量产品</strong>，用免费或低价切入，靠口碑和社区分发替代广告投放，适用于所有被订阅制割裂的细分工具市场。
-<strong>术</strong>：1. 列出目标用户同时订阅的 2-3 个工具，找出重叠功能；2. 先做核心截图录屏闭环，送码换早期反馈；3. 在开发者社区首发，用对比评测建立替代认知。
-<strong>器</strong>：PokoShot、iShot、Snipaste、Screen Studio、macOS 原生录屏 API。</p>
-<a class="source-link" href="https://www.v2ex.com/t/1264572" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：当 AI 能跨应用直接操作设备，<strong>应用商店与系统权限</strong>构成的护城河被削弱，平台竞争从分发渠道转向模型能力与执行效率。<strong>法</strong>：以<strong>跨应用执行能力</strong>为核心卖点，绕开单一生态的入口限制，适用于所有依赖平台分发的软件产品。<strong>术</strong>：1. 评估自身产品被 AI 直接调用的接口开放程度；2. 将核心功能拆解为可被模型调用的原子操作；3. 监控苹果等平台对自动化权限的政策变化，预留合规方案。<strong>器</strong>：OpenAI Skydive、macOS 辅助功能接口、跨平台自动化 SDK。</p>
+<a class="source-link" href="https://www.36kr.com/p/4112662698002179" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 1.2200000000000002s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>Flash级模型进入性价比竞争</h3>
-            <div class="meta">zhihu · 🔥 62 · 16小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> 内部数据暴露模型迭代真实代价</h3>
+            <div class="meta">36kr · 🔥 53 · 24小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：大模型竞争重心正从参数规模转向<strong>单位成本下的可用性</strong>，Flash 级模型的意义在于把推理价格压到可大规模调用的区间，模型能力差距收窄后，<strong>成本与延迟</strong>成为选型主变量。
-<strong>法</strong>：模型选型应建立<strong>任务分级路由</strong>，简单任务走低价快模型，复杂任务才升级到旗舰模型，用混合调用替代单一模型绑定，适用于所有推理成本敏感的应用。
-<strong>术</strong>：1. 把业务请求按复杂度分三档，分别匹配不同价位模型；2. 用同一批测试集对比 V4.1-Flash 与旗舰版的准确率和延迟；3. 设置成本上限与降级策略，避免峰值调用失控。
-<strong>器</strong>：DeepSeek V4.1-Flash-1214、模型路由层、统一评测集、API 用量监控。</p>
-<a class="source-link" href="https://www.zhihu.com/question/2115879674416981763" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：模型迭代的<strong>真实成本</strong>往往被宣传掩盖，内部数据揭示上代模型的失败率，说明能力提升依赖大量试错与算力投入，行业进入以效率换增长的阶段。<strong>法</strong>：用<strong>内部基准数据</strong>反向校准对外叙事，把失败案例转化为迭代依据，适用于所有技术产品的版本管理。<strong>术</strong>：1. 建立分场景的失败率台账，区分能力缺陷与使用方式问题；2. 对外发布时同步披露关键指标口径，避免预期落差；3. 将上代模型的失败样本纳入下代训练与评测集。<strong>器</strong>：OpenAI 内部评测数据、模型基准测试平台、A/B 实验工具。</p>
+<a class="source-link" href="https://www.36kr.com/p/4112011850139145" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
     </div>
     <div class="footer">
-      <span>Generated by AI Hot Monitor v2 · DeepSeek · 11:01:31</span>
+      <span>Generated by AI Hot Monitor v2 · DeepSeek · 20:01:39</span>
       <span class="badge">💡 点击条目展开深度解读</span>
     </div>
   </div>
