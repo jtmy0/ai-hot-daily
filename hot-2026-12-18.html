@@ -91,7 +91,7 @@ body { background: var(--bg-outer); font-family: var(--font-body); min-height: 1
       <a class="back-link" href="./">← 归档首页</a>
       <h1>AI 热点日报</h1>
       <div class="subtitle">
-        <span class="date">2026年12月18日，星期五 · 道法术器解读</span>
+        <span class="date">2026年12月18日，星期五· 含新增 · 道法术器解读</span>
         <div class="controls">
           <button id="expandAll">展开全部</button>
           <button id="collapseAll">收起全部</button>
@@ -99,189 +99,189 @@ body { background: var(--bg-outer); font-family: var(--font-body); min-height: 1
       </div>
     </div>
     <div class="entries" id="entries">
-      <div class="entry" data-cat="sec" style="animation-delay: 0.1s;">
+      <div class="entry" data-cat="ai" style="animation-delay: 0.1s;">
         <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-3);"></div>
+          <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>Mistral双模型分层打法</h3>
-            <div class="meta">Hacker News · 🔥 75 · 8小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> AI基准测试信任危机</h3>
+            <div class="meta">Hacker News · 🔥 52 · 3小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：大模型竞争已从单点能力比拼转向<strong>产品矩阵分层</strong>，用 Nano/Flash 这类轻量型号覆盖成本敏感场景，是模型厂商争夺推理调用量的必然路径。<strong>法</strong>：以旗舰模型立品牌、以轻量模型抢调用量，通过<strong>价格与延迟分层</strong>把不同预算的开发者锁进同一生态，适用于所有算力密集型平台。<strong>术</strong>：1. 对高频低复杂度任务（分类、抽取、路由）优先切到 Nano 级模型，实测成本降幅；2. 建立模型路由层，按任务难度动态选型；3. 用 Flash 级模型做批量离线处理，保留旗舰模型处理长尾难题。<strong>器</strong>：Mistral 5 Nano/Flash、LiteLLM 等模型路由框架、vLLM 推理服务。</p>
-<a class="source-link" href="https://mistral.ai/news/mistral-5/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：基准测试从技术度量工具异化为营销资产，模型能力与榜单分数的相关性正在系统性衰减，评测公信力成为行业稀缺资源。<strong>法</strong>：任何依赖单一公开指标的评估体系都会被博弈，需转向<strong>任务级真实场景评测</strong>与第三方盲测，把指标设计权与执行权分离。<strong>术</strong>：1. 建立内部私有评测集，覆盖真实业务分布而非公开题库；2. 对供应商榜单做污染检测，比对训练数据与测试集重合度；3. 用A/B线上指标替代离线分数做最终决策。<strong>器</strong>：HELM、LMSYS Chatbot Arena、自建评测流水线、数据去重工具。</p>
+<a class="source-link" href="https://hamel.dev/blog/posts/benchmarks/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
-      <div class="entry" data-cat="sec" style="animation-delay: 0.18s;">
+      <div class="entry" data-cat="ai" style="animation-delay: 0.18s;">
         <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-3);"></div>
+          <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>密码管理器自动填充越权</h3>
-            <div class="meta">Hacker News · 🔥 59 · 9小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> AI完成数学证明并形式化验证</h3>
+            <div class="meta">36kr · 🔥 52 · 23小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：安全产品的信任建立在<strong>最小权限</strong>之上，自动填充这类便利功能一旦扩大数据暴露面，便利性收益会迅速被信任损失抵消，这是安全行业反复出现的规律。<strong>法</strong>：任何自动化便利功能都应先做<strong>数据边界审计</strong>，明确字段级授权范围，再决定是否默认开启，适用于所有涉及敏感数据的集成设计。<strong>术</strong>：1. 立即核查自动填充的字段白名单，关闭非必要字段（姓名、邮箱、卡号片段）；2. 对填充行为做本地日志与异常告警；3. 评估是否需轮换已暴露的卡号信息。<strong>器</strong>：1Password、Bitwarden、浏览器扩展权限审计工具、密钥轮换流程。</p>
-<a class="source-link" href="https://www.terra.security/blog/1leak-1password-autofill-leak" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI从生成文本转向生成<strong>可机器验证的严格产物</strong>，形式化证明把模型输出接入确定性检验闭环，这是能力可信度的结构性跃迁。<strong>法</strong>：让模型产出可被独立验证的结构化结果，用验证器替代人工信任，适用于代码、合同、财务等一切高风险生成场景。<strong>术</strong>：1. 要求模型输出附带可执行校验步骤而非结论；2. 在Lean/Coq等证明助手中做形式化回检；3. 对未通过验证的输出直接丢弃，不进入下游。<strong>器</strong>：Lean 4、GPT-6.3、mathlib、形式化验证工具链。</p>
+<a class="source-link" href="https://www.36kr.com/p/4116138670835462" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.26s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>OpenAI插件化生态入口</h3>
-            <div class="meta">GitHub Trending · 🔥 94 · 11小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> OpenAI开放插件生态入口</h3>
+            <div class="meta">GitHub Trending · 🔥 95 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：平台竞争的核心正从模型能力转向<strong>分发入口</strong>，插件机制让模型直接触达外部工具与数据，本质是把开发者生态变成模型能力的延伸，长期看入口方掌握议价权。<strong>法</strong>：以标准化接口把第三方能力接入自有平台，用<strong>生态锁定</strong>替代单点功能竞争，适用于所有希望提升用户留存的技术平台。<strong>术</strong>：1. 梳理自身业务中可被插件化的高频动作，优先做只读查询类；2. 按平台规范定义清晰的输入输出 schema 与权限声明；3. 上线后监控调用成功率与错误分布，快速迭代。<strong>器</strong>：openai/plugins 仓库、OpenAI 插件规范、函数调用（function calling）接口。</p>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：模型能力趋同后，竞争焦点转向<strong>分发入口与工具调用协议</strong>，插件体系本质是把模型变成操作系统，用生态锁定替代单点性能领先。<strong>法</strong>：以标准化接口聚合第三方能力，让外部开发者承担长尾功能成本，平台方掌握调用路由与数据回流。<strong>术</strong>：1. 评估插件协议与MCP等开放标准的兼容性，避免单平台绑定；2. 优先接入高频刚需场景，验证调用成功率与延迟；3. 保留自建工具调用层，作为平台切换的缓冲。<strong>器</strong>：openai/plugins、MCP协议、Function Calling、GitHub Trending。</p>
 <a class="source-link" href="https://github.com/openai/plugins" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="dev" style="animation-delay: 0.33999999999999997s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-2);"></div>
           <div class="info">
-            <h3>安全左移成软件交付标配</h3>
-            <div class="meta">GitHub Trending · 🔥 63 · 11小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> 开源智驾OS的生态卡位</h3>
+            <div class="meta">GitHub Trending · 🔥 79 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：软件供应链安全正从合规检查演变为交付流水线的内置环节，漏洞扫描与SBOM生成正在成为<strong>默认基础设施</strong>而非附加选项。<strong>法</strong>：把安全能力前置到开发与构建阶段，用自动化扫描替代人工审计，将风险发现成本压到最低。<strong>术</strong>：在CI流水线中集成镜像与代码扫描；为每个构建产物生成SBOM并归档；对Kubernetes配置做基线校验。<strong>器</strong>：Trivy、GitHub Actions、Kubernetes、容器镜像仓库。</p>
-<a class="source-link" href="https://github.com/aquasecurity/trivy" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：智能驾驶的竞争正从整车硬件转向软件栈与数据闭环，开源操作系统成为车企与开发者争夺生态入口的长期路径。<strong>法</strong>：以开源核心降低接入门槛，用社区贡献和路测数据反哺迭代，形成<strong>软件定义硬件</strong>的正循环，适用于所有平台型技术产品。<strong>术</strong>：评估现有车型的硬件兼容性并完成刷机测试；在封闭场地验证接管率与误触发率；建立数据回传与版本回滚机制。<strong>器</strong>：openpilot、comma 3X 硬件、GitHub 社区、CAN 总线诊断工具。</p>
+<a class="source-link" href="https://github.com/commaai/openpilot" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="dev" style="animation-delay: 0.42000000000000004s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-2);"></div>
           <div class="info">
-            <h3>开源自动驾驶OS的生态卡位</h3>
-            <div class="meta">GitHub Trending · 🔥 58 · 11小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> 供应链安全左移成刚需</h3>
+            <div class="meta">GitHub Trending · 🔥 63 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：辅助驾驶的竞争焦点正从整车硬件转向<strong>软件栈与数据闭环</strong>，开源操作系统通过社区贡献积累路测数据，形成难以复制的规模优势。<strong>法</strong>：以开源核心降低车企与开发者接入门槛，用社区迭代速度换取技术领先，再通过硬件适配与数据服务变现。<strong>术</strong>：评估openpilot对目标车型的兼容清单；在封闭场地验证感知与接管逻辑；跟踪社区版本更新节奏与安全补丁。<strong>器</strong>：openpilot、comma硬件设备、ROS生态、车载CAN总线工具。</p>
-<a class="source-link" href="https://github.com/commaai/openpilot" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：软件供应链攻击面持续扩大，安全检测正从上线后扫描前移到<strong>开发与构建阶段</strong>，成为交付流程的固定环节。<strong>法</strong>：把漏洞、配置错误、密钥泄露和 SBOM 生成统一到一条流水线，用<strong>自动化门禁</strong>替代人工审计，换到任何代码仓库都成立。<strong>术</strong>：在 CI 中接入镜像与仓库扫描并设置阻断阈值；为每次构建生成 SBOM 存档；对高危项配置自动修复与告警。<strong>器</strong>：trivy、Kubernetes、GitHub Actions、容器镜像仓库。</p>
+<a class="source-link" href="https://github.com/aquasecurity/trivy" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.5s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>AI科研验证进入重资本阶段</h3>
-            <div class="meta">36kr · 🔥 52 · 3小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> AI参与数学猜想的边界</h3>
+            <div class="meta">Hacker News · 🔥 60 · 19小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI在科研中的角色正从辅助工具转向<strong>假设生成器</strong>，瓶颈从算力转向实验验证，资本开始直接为验证环节买单。<strong>法</strong>：用模型批量产出可证伪假设，再以资金和实验资源筛选高价值方向，把科研从线性试错改为<strong>并行筛选</strong>。<strong>术</strong>：建立假设生成到实验验证的闭环流程；设定明确的证伪标准与优先级排序；对高潜力方向配置专项验证预算。<strong>器</strong>：Claude、生物实验自动化平台、假设管理数据库、专项验证基金。</p>
-<a class="source-link" href="https://www.36kr.com/p/4116931555084289" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
-      </div>
-      <div class="entry" data-cat="ai" style="animation-delay: 0.58s;">
-        <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-1);"></div>
-          <div class="info">
-            <h3>AI猜想进入可验证时代</h3>
-            <div class="meta">Hacker News · 🔥 63 · 10小时前</div>
-          </div>
-          <div class="expand-icon">▼</div>
-        </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI正从内容生成转向<strong>科学猜想与假设生产</strong>，人类角色收缩为验证与筛选，长期看科研瓶颈将从灵感转向验证吞吐量。<strong>法</strong>：把模型当作<strong>高并发假设生成器</strong>，用人工或形式化手段做低成本证伪，形成猜想—验证—反馈的闭环，该策略可迁移到材料、药物、算法设计等场景。<strong>术</strong>：1. 限定问题域并给出可判定的验证标准；2. 批量生成候选猜想后按可检验性排序；3. 保留失败样本用于校准提示与筛选规则。<strong>器</strong>：Claude、Lean 形式化证明器、arXiv 与开源数学数据集。</p>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：大模型正从文本生成走向<strong>假设生成与形式化验证</strong>，但数学发现的可靠性仍取决于人类设定的验证闭环。<strong>法</strong>：把模型输出当作候选猜想而非结论，用形式化工具和反例搜索做<strong>可证伪筛选</strong>，这套流程可迁移到科研与工程假设检验。<strong>术</strong>：将猜想转写为可机检命题；用证明助手尝试形式化或构造反例；记录失败路径作为下一轮提示输入。<strong>器</strong>：Claude、Lean、Coq、定理证明与符号计算工具。</p>
 <a class="source-link" href="https://www.anthropic.com/conjectures" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+      <div class="entry" data-cat="sec" style="animation-delay: 0.58s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-3);"></div>
+          <div class="info">
+            <h3><span class="badge-icon"> 🔄</span> 密码管理器自动填充泄露风险</h3>
+            <div class="meta">Hacker News · 🔥 58 · 18小时前</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：密码管理器的安全边界正从加密存储扩展到自动填充链路，任何便利性功能都会成为新的攻击面。<strong>法</strong>：安全产品需按最小权限原则拆分功能模块，将高敏感数据与低敏感数据隔离处理，避免单点泄露扩大影响。<strong>术</strong>：审查自动填充的字段范围，关闭非必要字段填充；对卡号等敏感信息启用二次确认；定期审计扩展权限。<strong>器</strong>：1Password、Bitwarden、浏览器内置密码管理器。</p>
+<a class="source-link" href="https://www.terra.security/blog/1leak-1password-autofill-leak" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.66s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>AI证明数学难题的工程化</h3>
-            <div class="meta">36kr · 🔥 51 · 14小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> AI生成科学猜想并出资验证</h3>
+            <div class="meta">36kr · 🔥 56 · 12小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI在数学上的突破本质是<strong>生成加形式化验证</strong>的工程闭环，而非单点智力跃迁，长期趋势是证明生产从个人天才转向可流水线的协作系统。<strong>法</strong>：用<strong>形式化语言做裁判</strong>，让模型负责搜索与构造、验证器负责把关，把不可靠的自然语言输出转成可机检的确定结论，适用于代码、合约、硬件验证等高风险领域。<strong>术</strong>：1. 先定义可机检的目标命题与公理集；2. 让模型分步产出引理并逐条送入验证器；3. 对失败引理做局部重试而非整体重写。<strong>器</strong>：GPT 系列模型、Lean 4、mathlib、自动化定理证明工具链。</p>
-<a class="source-link" href="https://www.36kr.com/p/4116138670835462" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI正从内容生成工具转向科研假设的生产者，验证成本成为新的瓶颈，资本开始为AI产出的不确定性买单。<strong>法</strong>：用AI批量生成候选假设，再以低成本实验筛选，形成“生成-验证-反馈”的科研流水线，适用于药物发现与材料研发。<strong>术</strong>：建立假设生成与实验验证的分离流程；设定验证预算上限与淘汰标准；保留人工复核环节控制幻觉风险。<strong>器</strong>：Claude、自动化实验平台、生物信息数据库。</p>
+<a class="source-link" href="https://www.36kr.com/p/4116931555084289" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.74s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>自主攻击代理重塑红队</h3>
-            <div class="meta">GitHub Trending · 🔥 100 · 11小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> a16z预测AI雇佣人类与万物降本</h3>
+            <div class="meta">36kr · 🔥 100 · 10小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：安全攻防正从人工经验驱动转向<strong>代理自主执行</strong>，攻击成本与响应速度同步下降，长期看防御方必须假设对手具备持续自动化试探能力。<strong>法</strong>：把渗透测试拆成<strong>侦察—规划—执行—复盘</strong>的代理循环，用沙箱与授权边界约束自主性，该模式可复用于漏洞挖掘、合规审计与应急响应。<strong>术</strong>：1. 在隔离靶场与明确授权范围内运行，禁止直连生产网；2. 记录完整动作日志以便复现与归因；3. 将代理发现转为可验证的修复项而非直接利用。<strong>器</strong>：Decepticon、容器沙箱、Burp Suite、漏洞扫描与日志审计平台。</p>
-<a class="source-link" href="https://github.com/BitterSecurity/Decepticon" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI从工具变为经济主体，开始反向配置人类劳动与硬件资源，企业安全从成本项转为竞争壁垒。<strong>法</strong>：把AI视为可调度劳动力的买方而非单纯软件，围绕其需求重构组织与供应链，同时将安全能力产品化。<strong>术</strong>：梳理可被AI调度的任务清单；评估硬件降本对自身成本结构的影响；将安全合规能力打包为对外服务。<strong>器</strong>：a16z报告、AI Agent平台、企业安全工具链。</p>
+<a class="source-link" href="https://www.36kr.com/p/4116999019972871" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.82s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>Agent技能框架成新基建</h3>
-            <div class="meta">GitHub Trending · 🔥 70 · 11小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> 轻量开源替代品挤压闭源API</h3>
+            <div class="meta">Hacker News · 🔥 52 · 7小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：Agent竞争正从模型能力转向<strong>工程化方法论</strong>，可复用的技能框架比单点模型更决定落地效率。<strong>法</strong>：把开发流程沉淀为可组合的技能模块，让Agent按标准协议调用，降低跨项目迁移成本。<strong>术</strong>：1. 将高频任务拆成独立技能包并定义输入输出契约；2. 用版本化仓库管理技能，配套测试用例；3. 在真实项目中跑通端到端闭环再扩展。<strong>器</strong>：obra agentic skills framework、GitHub、Claude Code 类Agent运行时。</p>
-<a class="source-link" href="https://github.com/sponsors/obra" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI基础设施的竞争正从模型能力转向部署成本与可控性，轻量开源替代品持续侵蚀闭源API的边际市场。<strong>法</strong>：以极小体积和零依赖实现核心功能，用<strong>可自托管</strong>换取开发者信任，再靠社区迭代补齐能力，适用于所有工具型产品。<strong>术</strong>：1. 在单机环境验证30MB级二进制的冷启动与内存占用；2. 对比闭源API的延迟与账单，量化切换收益；3. 将调用层抽象为适配器，保留回退路径。<strong>器</strong>：Go语言、OpenAI兼容接口、Docker、Hacker News社区反馈。</p>
+<a class="source-link" href="https://github.com/web-casa/divemakeup" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.9s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>Gemini官方技能库卡位生态</h3>
-            <div class="meta">GitHub Trending · 🔥 59 · 11小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> 从氛围编程到智能体工程</h3>
+            <div class="meta">GitHub Trending · 🔥 97 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：模型厂商正把竞争焦点从API能力转向<strong>开发者工作流入口</strong>，官方技能库是锁定生态的长期手段。<strong>法</strong>：以官方维护的标准化技能降低接入门槛，形成“模型+技能+SDK”一体化依赖，换场景仍适用。<strong>术</strong>：1. 优先复用官方技能而非自建封装；2. 梳理现有调用链，替换为官方SDK接口；3. 关注技能更新节奏，评估版本升级的迁移成本。<strong>器</strong>：gemini-skills、Gemini API、Gemini SDK、GitHub Trending。</p>
-<a class="source-link" href="https://github.com/google-gemini/gemini-skills" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI编码的瓶颈已从生成代码转向<strong>工程化约束</strong>，提示词与流程规范正在成为新的核心资产。<strong>法</strong>：把零散的对话式开发沉淀为可复用的实践库与检查清单，用<strong>流程标准化</strong>替代个人手感，适用于任何依赖大模型的协作场景。<strong>术</strong>：1. 将高频任务固化为带上下文的提示模板；2. 为每次改动设置测试与审查关卡；3. 记录失败案例并反哺模板迭代。<strong>器</strong>：Claude Code、GitHub Trending、版本控制与CI流水线。</p>
+<a class="source-link" href="https://github.com/shanraisshan/claude-code-best-practice" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.98s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>DeepSeek插件走向工作流编排</h3>
-            <div class="meta">Hacker News · 🔥 51 · 5小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> 官方技能包成模型能力入口</h3>
+            <div class="meta">GitHub Trending · 🔥 79 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：Agent工具正从单点对话转向<strong>多插件协同的工作流编排</strong>，看板、交接、旁路等模块化能力成为标配。<strong>法</strong>：用YAML声明式配置串联插件，把状态管理与任务流转外置，适用于任何多步骤自动化场景。<strong>术</strong>：1. 用YAML定义任务流与触发条件；2. 以Kanban插件做状态追踪，Handoff处理上下文交接；3. Sidecar承担旁路校验，避免主流程阻塞。<strong>器</strong>：DeepSeek Harness、Kanban/Handoff/Sidecar插件、YAML工作流、Hacker News。</p>
-<a class="source-link" href="https://lukstei.com/dsh-plugins/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：模型厂商正把竞争焦点从参数规模转向<strong>开发者体验</strong>，官方技能包成为锁定调用习惯的入口。<strong>法</strong>：以官方维护的示例与技能库降低接入门槛，用<strong>标准化封装</strong>把模型能力转化为可组合模块，适用于所有平台型API。<strong>术</strong>：1. 优先采用官方技能包而非自写封装，减少版本漂移；2. 将技能调用纳入集成测试，监控API变更；3. 评估技能包对多模型迁移的锁定程度。<strong>器</strong>：Gemini API、Gemini SDK、Agent交互框架、GitHub Trending。</p>
+<a class="source-link" href="https://github.com/google-gemini/gemini-skills" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 1.06s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>从氛围编程到智能体工程</h3>
-            <div class="meta">GitHub Trending · 🔥 95 · 11小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> 数据目录走向多模态统一</h3>
+            <div class="meta">GitHub Trending · 🔥 56 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI 编程正从「提示词技巧」转向<strong>可复用的工程规范</strong>，竞争焦点从模型能力迁移到人机协作流程的标准化。<strong>法</strong>：把零散的提示经验沉淀为版本化、可评审的实践库，用工程纪律约束不确定性，适用于任何依赖生成式输出的生产场景。<strong>术</strong>：建立提示与工作流的版本管理；为每类任务固化输入输出契约与验收标准；用回归用例验证模型升级后的行为漂移。<strong>器</strong>：Claude Code、GitHub 仓库、CI 流水线与自动化测试框架。</p>
-<a class="source-link" href="https://github.com/shanraisshan/claude-code-best-practice" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI 时代的数据治理正从单一表结构目录转向覆盖表、文件、模型与向量的<strong>多模态统一元数据层</strong>，开放标准比单一引擎更重要。<strong>法</strong>：以开放协议定义元数据接口，让不同计算引擎共享同一份资产目录，避免数据被锁定在某个平台内。<strong>术</strong>：1. 先盘点现有数据与模型资产，映射到统一命名空间；2. 用开放 API 接入现有查询引擎做兼容性验证；3. 把权限与血缘纳入目录，作为后续治理基线。<strong>器</strong>：Unity Catalog、Delta Lake、Iceberg、Spark、Trino。</p>
+<a class="source-link" href="https://github.com/unitycatalog/unitycatalog" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
-      <div class="entry" data-cat="ai" style="animation-delay: 1.1400000000000001s;">
+      <div class="entry" data-cat="dev" style="animation-delay: 1.1400000000000001s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-2);"></div>
+          <div class="info">
+            <h3><span class="badge-icon"> 🆕</span> 推理框架走向硬件插件化</h3>
+            <div class="meta">GitHub Trending · 🔥 55 · 20小时前</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：大模型推理的竞争焦点正从模型本身转向<strong>算力供给的多元化</strong>，推理框架通过插件化把硬件适配从核心代码中解耦，成为长期趋势。<strong>法</strong>：核心保持硬件无关，把适配层做成可插拔插件，由社区分担长尾硬件的维护成本，降低新芯片的接入门槛。<strong>术</strong>：1. 评估目标硬件的算子覆盖与显存带宽瓶颈；2. 通过插件接口接入并跑通基准测试，对比吞吐与延迟；3. 将适配代码回馈上游，锁定长期维护。<strong>器</strong>：vLLM、华为昇腾 Ascend、CANN、PyTorch。</p>
+<a class="source-link" href="https://github.com/sponsors/vllm-project" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+      <div class="entry" data-cat="ai" style="animation-delay: 1.2200000000000002s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>AI视频中间层正在塌陷</h3>
-            <div class="meta">36kr · 🔥 52 · 3小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> 本地优先的私有会议记录</h3>
+            <div class="meta">GitHub Trending · 🔥 51 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：视频生成能力下沉到基础模型后，<strong>中间层工具的价值被压缩</strong>，行业利润向模型层与分发层两端集中。<strong>法</strong>：避免把产品建立在单一模型的能力缺口上，转向不可替代的数据、工作流与分发渠道，适用于所有被基础模型吞并的赛道。<strong>术</strong>：盘点现有功能中哪些已被新模型原生覆盖；把资源迁移到素材库、版权与合规、批量生产管线；用多模型路由降低单一供应商依赖。<strong>器</strong>：GPT-6.3 视频能力、多模型 API 网关、素材与版权管理系统。</p>
-<a class="source-link" href="https://www.36kr.com/p/4116904126482432" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
-      </div>
-      <div class="entry" data-cat="other" style="animation-delay: 1.2200000000000002s;">
-        <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-6);"></div>
-          <div class="info">
-            <h3>大模型为何反复横跳</h3>
-            <div class="meta">36kr · 🔥 51 · 3小时前</div>
-          </div>
-          <div class="expand-icon">▼</div>
-        </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：模型能力并非单调上升，<strong>版本迭代与安全对齐的权衡</strong>会造成局部性能回退，稳定性正成为比峰值能力更稀缺的指标。<strong>法</strong>：把模型视为会漂移的外部依赖，用持续评测与灰度发布替代一次性选型，适用于所有接入第三方模型的产品。<strong>术</strong>：建立覆盖核心场景的固定评测集并定期回归；新版本先小流量灰度再全量；保留上一版本回滚通道与提示兼容层。<strong>器</strong>：模型评测平台、A/B 灰度发布系统、多版本 API 路由与监控告警。</p>
-<a class="source-link" href="https://www.36kr.com/p/4116903894845443" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI 应用正从云端集中处理转向<strong>本地优先与数据主权</strong>，敏感场景下数据不出设备成为产品分水岭。<strong>法</strong>：把存储与推理下沉到本地，用自带密钥模式把模型成本与数据控制权交还用户，以隐私换取信任与留存。<strong>术</strong>：1. 明确哪些数据必须留在本地，划定同步边界；2. 用本地数据库存储转写与摘要，接入自有模型密钥；3. 验证离线可用性与导出格式，避免形成新的锁定。<strong>器</strong>：fastrepl、SQLite、本地 Whisper 类转写模型、BYOK 密钥管理。</p>
+<a class="source-link" href="https://github.com/sponsors/fastrepl" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
     </div>
     <div class="footer">
-      <span>Generated by AI Hot Monitor v2 · DeepSeek · 11:01:51</span>
+      <span>Generated by AI Hot Monitor v2 · DeepSeek · 20:01:38</span>
       <span class="badge">💡 点击条目展开深度解读</span>
     </div>
   </div>
