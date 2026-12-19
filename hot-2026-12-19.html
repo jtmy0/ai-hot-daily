@@ -91,7 +91,7 @@ body { background: var(--bg-outer); font-family: var(--font-body); min-height: 1
       <a class="back-link" href="./">← 归档首页</a>
       <h1>AI 热点日报</h1>
       <div class="subtitle">
-        <span class="date">2026年12月19日，星期六 · 道法术器解读</span>
+        <span class="date">2026年12月19日，星期六· 含新增 · 道法术器解读</span>
         <div class="controls">
           <button id="expandAll">展开全部</button>
           <button id="collapseAll">收起全部</button>
@@ -103,203 +103,212 @@ body { background: var(--bg-outer); font-family: var(--font-body); min-height: 1
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>全双工视频重塑实时交互</h3>
-            <div class="meta">Hacker News · 🔥 68 · 11小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> 全双工视频重塑实时交互</h3>
+            <div class="meta">Hacker News · 🔥 68 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：多模态交互正从“轮次式问答”转向<strong>全双工实时感知</strong>，延迟与带宽成为新的竞争维度，模型能力差距会被交互体验差距取代。
-<strong>法</strong>：把模型能力封装成<strong>低延迟实时通道</strong>，用端到端流式架构替代请求-响应模式，适用于所有实时交互型产品。
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：多模态交互正从“请求-响应”转向<strong>持续双向流</strong>，延迟与打断能力成为体验分水岭，实时性本身成为模型能力的一部分。
+<strong>法</strong>：把模型从“被调用的函数”改造成“常驻会话通道”，用<strong>端到端时延</strong>而非单轮准确率定义产品指标，适用于所有实时交互型AI产品。
 <strong>术</strong>：
-- 优先压测端到端延迟与丢帧率，而非只看基准分数
-- 用视频流做连续上下文，减少重复提示词开销
-- 在弱网下设计降级策略，保证音频通道优先
-<strong>器</strong>：GPT-Live-1.2、WebRTC、实时音视频流媒体服务。</p>
+- 先测首字延迟与打断恢复时间，再谈功能
+- 用真实网络抖动场景压测，而非实验室环境
+- 设计降级路径：视频不可用时自动退回语音或文本
+<strong>器</strong>：GPT-Live-1.2、WebRTC、LiveKit、TURN/STUN 中继服务。</p>
 <a class="source-link" href="https://openai.com/index/introducing-gpt-live-1-2/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
-      <div class="entry" data-cat="dev" style="animation-delay: 0.18s;">
-        <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-2);"></div>
-          <div class="info">
-            <h3>开源智驾OS的生态卡位</h3>
-            <div class="meta">GitHub Trending · 🔥 79 · 11小时前</div>
-          </div>
-          <div class="expand-icon">▼</div>
-        </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：机器人操作系统正沿“<strong>开源底座+硬件适配</strong>”路径复制安卓模式，长期壁垒不在算法而在数据闭环与车规级验证。
-<strong>法</strong>：以开源代码换取<strong>真实路测数据</strong>和硬件厂商适配，形成“社区贡献—数据回流—模型迭代”的正循环。
-<strong>术</strong>：
-- 先锁定少数车型做深度适配，跑通端到端验证
-- 建立数据回传与脱敏管线，明确合规边界
-- 用社区PR分摊硬件驱动维护成本
-<strong>器</strong>：openpilot、comma.ai 硬件、CAN 总线接口、开源车机平台。</p>
-<a class="source-link" href="https://github.com/commaai/openpilot" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
-      </div>
-      <div class="entry" data-cat="dev" style="animation-delay: 0.26s;">
-        <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-2);"></div>
-          <div class="info">
-            <h3>供应链安全左移到CI</h3>
-            <div class="meta">GitHub Trending · 🔥 63 · 11小时前</div>
-          </div>
-          <div class="expand-icon">▼</div>
-        </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：安全检测正从上线前审计转为<strong>CI/CD 内嵌的持续扫描</strong>，SBOM 与漏洞情报成为软件交付的标配元数据。
-<strong>法</strong>：把安全门禁<strong>左移并自动化</strong>，用统一扫描器覆盖镜像、K8s、代码仓库和密钥，失败即阻断流水线。
-<strong>术</strong>：
-- 在流水线中设置高危漏洞阻断阈值，而非仅告警
-- 每次构建自动生成 SBOM 并归档，便于溯源
-- 密钥扫描纳入 pre-commit 钩子，降低泄露面
-<strong>器</strong>：Trivy、GitHub Actions、Kubernetes、SBOM 生成工具。</p>
-<a class="source-link" href="https://github.com/aquasecurity/trivy" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
-      </div>
-      <div class="entry" data-cat="ai" style="animation-delay: 0.33999999999999997s;">
+      <div class="entry" data-cat="ai" style="animation-delay: 0.18s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>Anthropic推出Rattle语言</h3>
-            <div class="meta">Hacker News · 🔥 75 · 11小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> AI研究护栏走向制度化</h3>
+            <div class="meta">Hacker News · 🔥 73 · 10小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI 厂商正从模型层向开发工具链下沉，语言与运行时成为锁定开发者生态的新入口。<strong>法</strong>：以自研 DSL 或语言绑定承载模型能力，把调用方留在自家工具链内，形成迁移成本。<strong>术</strong>：评估 Rattle 与现有 Python/TS 栈的互操作成本；在非关键路径做小规模试点；记录编译与调试链路对 CI 的影响。<strong>器</strong>：Rattle 语言、Anthropic API、Claude 系列模型、GitHub Actions。</p>
-<a class="source-link" href="https://github.com/anthropics/rattle" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI能力扩张与安全约束同步收紧，<strong>合规能力正从成本项变为准入项</strong>，研究自由度将按风险等级分层管理。
+<strong>法</strong>：把安全审查前置到研究立项阶段，用<strong>分级授权+可审计日志</strong>替代事后追责，适用于任何高风险技术研发流程。
+<strong>术</strong>：
+- 建立模型能力与风险等级对照表，明确哪些实验需审批
+- 对敏感权重、数据集访问留存完整操作日志
+- 定期做红队演练并形成可提交的合规文档
+<strong>器</strong>：内部模型注册表、访问审计系统、红队测试框架、合规文档模板。</p>
+<a class="source-link" href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
-      <div class="entry" data-cat="sec" style="animation-delay: 0.42000000000000004s;">
+      <div class="entry" data-cat="sec" style="animation-delay: 0.26s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-3);"></div>
           <div class="info">
-            <h3>Swarmholler离线检索书库</h3>
-            <div class="meta">Hacker News · 🔥 59 · 9小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> 后量子密钥进入工程落地</h3>
+            <div class="meta">Hacker News · 🔥 55 · 8小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：知识检索正从中心化平台转向<strong>本地优先与离线索引</strong>，数据主权与可用性成为核心诉求。<strong>法</strong>：把多源目录聚合为统一本地索引，用离线能力换取隐私与抗封锁，适用于任何被平台限制的数据获取场景。<strong>术</strong>：先建本地元数据索引再按需拉取全文；用增量同步降低带宽；对目录源做可用性轮询与降级。<strong>器</strong>：Swarmholler、Anna's Archive、本地 SQLite/全文索引、离线镜像。</p>
-<a class="source-link" href="https://github.com/emberian/swarmholler" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：量子威胁的时间窗口不确定，但<strong>密钥迁移周期长达数年</strong>，提前部署后量子算法是确定性成本而非投机。
+<strong>法</strong>：采用<strong>混合密钥交换</strong>过渡，新旧算法并行，避免一次性切换带来的兼容性风险，适用于所有长周期基础设施升级。
+<strong>术</strong>：
+- 盘点现有SSH密钥与证书的算法分布和生命周期
+- 在测试环境启用混合算法，验证客户端与服务端兼容性
+- 制定分阶段轮换计划，保留回退到传统算法的通道
+<strong>器</strong>：GitLab.com、OpenSSH、ML-KEM（Kyber）、ML-DSA（Dilithium）。</p>
+<a class="source-link" href="https://about.gitlab.com/blog/gitlabcom-now-supports-post-quantum-ssh/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+      <div class="entry" data-cat="dev" style="animation-delay: 0.33999999999999997s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-2);"></div>
+          <div class="info">
+            <h3><span class="badge-icon"> 🔄</span> 开源智驾OS化趋势</h3>
+            <div class="meta">GitHub Trending · 🔥 65 · 20小时前</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：辅助驾驶正从封闭的整车功能演变为可被第三方迭代的开源操作系统，软件定义汽车的主导权从主机厂向社区与数据闭环转移。
+<strong>法</strong>：以开源内核降低适配门槛，用众包路测数据反哺模型迭代，形成“硬件通用化+软件社区化”的规模效应。
+<strong>术</strong>：在支持的车型上刷入并采集真实路况数据；对比原厂与开源方案的接管率差异；评估硬件兼容清单与安全冗余边界。
+<strong>器</strong>：openpilot、comma 硬件设备、GitHub 社区、车载 CAN 总线接口。</p>
+<a class="source-link" href="https://github.com/commaai/openpilot" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+      <div class="entry" data-cat="dev" style="animation-delay: 0.42000000000000004s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-2);"></div>
+          <div class="info">
+            <h3><span class="badge-icon"> 🔄</span> 物理AI框架开源化</h3>
+            <div class="meta">GitHub Trending · 🔥 62 · 20小时前</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI 竞争正从语言模型转向<strong>物理世界建模</strong>，科学计算与工程仿真成为下一阶段算力与生态的争夺焦点。
+<strong>法</strong>：把物理约束嵌入神经网络训练流程，用开源框架绑定科研与工业用户，再通过算力与工具链变现。
+<strong>术</strong>：基于框架复现一个流体或结构仿真基线；对比纯数据驱动与物理约束模型的误差；评估在自有 GPU 集群上的训练成本。
+<strong>器</strong>：PhysicsNeMo、NVIDIA CUDA 生态、PyTorch、科学计算数据集。</p>
+<a class="source-link" href="https://github.com/NVIDIA/physicsnemo" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.5s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>OpenAI开放插件生态</h3>
-            <div class="meta">GitHub Trending · 🔥 96 · 11小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> 本地推理引擎多后端</h3>
+            <div class="meta">GitHub Trending · 🔥 53 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：模型能力正被封装为<strong>可插拔的插件接口</strong>，平台竞争从模型参数转向生态位与分发渠道。<strong>法</strong>：以标准化插件协议降低第三方接入成本，用分发规模反哺模型使用频次，形成双边网络效应。<strong>术</strong>：按官方 schema 封装现有能力为插件；优先覆盖高频检索与自动化场景；监控插件调用量与失败率做迭代。<strong>器</strong>：openai/plugins 仓库、OpenAI API、插件 manifest、GitHub Trending。</p>
-<a class="source-link" href="https://github.com/openai/plugins" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：大模型推理正从云端集中走向<strong>端侧与本地化</strong>，跨硬件后端统一成为降低部署成本的关键竞争点。
+<strong>法</strong>：用单一推理引擎抽象 Metal、CUDA、ROCm 多后端，把模型选择权交还用户，以兼容性换取开发者生态。
+<strong>术</strong>：在本地机器上分别用 Metal 与 CUDA 后端跑同一模型；记录吞吐与显存占用差异；验证量化版本对输出质量的影响。
+<strong>器</strong>：ds4 推理引擎、DeepSeek 4 Flash/PRO、Metal、CUDA、ROCm。</p>
+<a class="source-link" href="https://github.com/antirez/ds4" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.58s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>Gemini官方技能库开源</h3>
-            <div class="meta">GitHub Trending · 🔥 79 · 11小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> Anthropic推Rattle语言</h3>
+            <div class="meta">Hacker News · 🔥 78 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：模型能力正从单一API调用转向<strong>可组合的技能层</strong>，官方把最佳实践封装成可复用模块，本质是把模型竞争升级为开发者生态竞争。<strong>法</strong>：将高频场景沉淀为标准化技能包，降低接入门槛，用<strong>官方范式</strong>锁定开发者路径依赖，适用于所有平台型AI产品。<strong>术</strong>：优先接入官方Skills示例跑通端到端流程；对照自研提示词与官方技能包做效果基线对比；把稳定技能封装进内部工具链，减少重复调优。<strong>器</strong>：Gemini API、Gemini SDK、gemini-skills 仓库、Agent 交互框架。</p>
-<a class="source-link" href="https://github.com/google-gemini/gemini-skills" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI公司自研领域语言，本质是把模型能力沉淀为可验证的工程接口，长期看语言与形式化验证会成为AI基础设施的标配层。<strong>法</strong>：以<strong>可验证性</strong>换取信任，用受限语言降低模型输出不确定性，适用于所有高风险自动化场景。<strong>术</strong>：1. 在关键链路引入受限DSL替代自由文本输出；2. 为语言配套解析器与验证器，先跑通小范围闭环；3. 把验证失败率纳入发布指标。<strong>器</strong>：Rattle语言、形式化验证工具链、Anthropic模型API。</p>
+<a class="source-link" href="https://github.com/anthropics/rattle" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.66s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>Unity Catalog统一数据AI目…</h3>
-            <div class="meta">GitHub Trending · 🔥 53 · 11小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> Rattle解析器三处漏洞</h3>
+            <div class="meta">Hacker News · 🔥 70 · 13小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：数据与AI资产的<strong>统一元数据层</strong>正在成为基础设施标配，多模态目录解决的是跨引擎、跨团队的数据发现与治理碎片化问题。<strong>法</strong>：用开放目录协议把表、文件、模型、函数纳入同一命名空间，先统一<strong>元数据治理</strong>再谈上层应用，避免重复建设。<strong>术</strong>：梳理现有数据源与模型资产清单，映射到统一目录的命名空间；接入权限与血缘追踪，验证跨引擎读取一致性；在目录层定义访问策略，替代各系统分散授权。<strong>器</strong>：Unity Catalog、Delta Lake、Spark、多模态数据目录接口。</p>
-<a class="source-link" href="https://github.com/unitycatalog/unitycatalog" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：<strong>验证器本身也会出错</strong>，安全边界取决于最薄弱环节，长期趋势是验证工具需要独立审计与对抗测试。<strong>法</strong>：把验证组件当作不可信代码对待，用<strong>红队测试</strong>与差分测试暴露解析器缺陷，适用于所有安全关键系统。<strong>术</strong>：1. 对解析器做模糊测试与畸形输入回归；2. 建立独立实现做差分比对；3. 公开漏洞并给出修复时间表。<strong>器</strong>：模糊测试框架、差分测试脚本、Rattle解析器源码。</p>
+<a class="source-link" href="https://modulovalue.com/blog/bugs-in-a-verified-parser/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
-      <div class="entry" data-cat="dev" style="animation-delay: 0.74s;">
+      <div class="entry" data-cat="sec" style="animation-delay: 0.74s;">
         <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-2);"></div>
+          <div class="bullet" style="background: var(--tab-3);"></div>
           <div class="info">
-            <h3>英伟达开源物理仿真框架</h3>
-            <div class="meta">GitHub Trending · 🔥 52 · 11小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> 离线检索图书论文目录</h3>
+            <div class="meta">Hacker News · 🔥 63 · 18小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI正从语言与视觉向<strong>物理规律建模</strong>延伸，仿真与神经网络的结合是工业级AI落地的长期方向，开源框架意在抢占科学计算生态位。<strong>法</strong>：以开源框架聚合科研与工程用户，用<strong>物理约束</strong>提升模型泛化与可信度，再通过GPU算力与部署链路形成商业闭环。<strong>术</strong>：选一个典型物理场景跑通官方示例，确认数据格式与训练流程；对比纯数据驱动与物理约束模型的精度和收敛速度；评估在自有GPU集群上的训练与推理成本。<strong>器</strong>：PhysicsNeMo、PyTorch、CUDA、NVIDIA GPU 集群。</p>
-<a class="source-link" href="https://github.com/NVIDIA/physicsnemo" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：<strong>离线优先</strong>的知识检索正在回潮，数据主权与可及性需求推动工具从云端依赖转向本地索引，长期看开放目录的本地化访问会持续增长。<strong>法</strong>：用本地索引加增量同步替代在线查询，把<strong>可用性</strong>与隐私控制权交还用户，适用于所有受访问限制的数据源。<strong>术</strong>：1. 抓取目录元数据建立本地全文索引；2. 设计增量更新与断点续传；3. 提供离线搜索与导出接口。<strong>器</strong>：Swarmholler、Anna's Archive目录、本地全文索引引擎。</p>
+<a class="source-link" href="https://github.com/emberian/swarmholler" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.82s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>本地优先AI笔记的隐私转向</h3>
-            <div class="meta">GitHub Trending · 🔥 51 · 11小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> AI代理接入安全工具链</h3>
+            <div class="meta">GitHub Trending · 🔥 75 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI应用正从云端集中式处理向<strong>本地优先、数据主权回归</strong>演进，隐私合规与离线可用性成为差异化壁垒。<strong>法</strong>：以BYOK（自带密钥）和本地存储降低平台锁定与信任成本，用开源社区换取分发效率，适用于所有高敏感数据场景。<strong>术</strong>：1. 将会议录音与转写数据落在本地SQLite，避免上传第三方；2. 接入用户自有API密钥，明确数据不出设备；3. 以无机器人（bot-free）设计减少会议平台依赖。<strong>器</strong>：fastrepl、本地SQLite、BYOK模型接口、原生桌面客户端。</p>
-<a class="source-link" href="https://github.com/sponsors/fastrepl" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI代理正从对话助手转向可调用外部工具的执行体，安全攻防成为代理能力落地的首个高价值场景，工具协议标准化是长期方向。<strong>法</strong>：以<strong>MCP等开放协议</strong>为接口层，把专业工具封装成代理可调用的能力单元，用协议解耦模型与工具，避免绑定单一厂商。<strong>术</strong>：1. 将扫描、侦察等安全工具封装为MCP server并定义清晰输入输出；2. 在隔离环境测试代理调用链，限制高危操作权限；3. 记录调用日志用于审计与回放。<strong>器</strong>：HexStrike AI MCP Agents、Claude/GPT/Copilot、MCP协议、Docker隔离环境。</p>
+<a class="source-link" href="https://github.com/0x4m4/hexstrike-ai" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
-      <div class="entry" data-cat="dev" style="animation-delay: 0.9s;">
+      <div class="entry" data-cat="ai" style="animation-delay: 0.9s;">
         <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-2);"></div>
+          <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>vLLM插件化适配国产算力</h3>
-            <div class="meta">GitHub Trending · 🔥 51 · 11小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> 本地优先AI会议笔记</h3>
+            <div class="meta">GitHub Trending · 🔥 73 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：推理框架正从绑定单一GPU生态转向<strong>硬件插件化</strong>，算力供给多元化是长期趋势，国产加速卡通过兼容层进入主流推理栈。<strong>法</strong>：核心框架保持硬件无关，以社区维护的插件承接碎片化硬件适配，降低上游维护负担并加速生态覆盖。<strong>术</strong>：1. 将Ascend适配做成独立插件仓库，与vLLM主干解耦；2. 复用社区维护模式，按硬件厂商分摊适配成本；3. 优先保证算子覆盖与吞吐基准可复现。<strong>器</strong>：vLLM、华为Ascend、社区硬件插件、CANN工具链。</p>
-<a class="source-link" href="https://github.com/sponsors/vllm-project" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：隐私敏感场景推动AI应用从云端集中处理转向<strong>本地优先架构</strong>，数据主权与合规成本正成为企业采购的硬约束。<strong>法</strong>：采用<strong>BYOK加本地存储</strong>模式，把模型调用权与数据留存权交还用户，以开源换取信任与分发，适用于所有涉密数据处理产品。<strong>术</strong>：1. 用本地SQLite存储会议记录，默认不上传云端；2. 支持用户自带API Key，模型可替换；3. 提供导出与删除接口，明确数据边界。<strong>器</strong>：fastrepl、本地SQLite、BYOK机制、开源许可证。</p>
+<a class="source-link" href="https://github.com/sponsors/fastrepl" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.98s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>形式化验证解析器的边界</h3>
-            <div class="meta">Hacker News · 🔥 63 · 4小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> Gemini技能包标准化</h3>
+            <div class="meta">GitHub Trending · 🔥 68 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：形式化验证能证明规格内性质，但<strong>规格与实现之间的缝隙</strong>始终存在，验证过的解析器仍可能被输入边界与假设击穿。<strong>法</strong>：把验证结论限定在明确假设内，用对抗性测试与模糊测试补充形式化证明，形成“证明+测试”双轨质量体系。<strong>术</strong>：1. 逐条列出验证所依赖的前提假设并公开；2. 针对解析器构造畸形输入做差分与模糊测试；3. 将发现的缺陷固化为回归用例。<strong>器</strong>：Rattle解析器、模糊测试框架、差分测试工具、形式化验证工具链。</p>
-<a class="source-link" href="https://modulovalue.com/blog/bugs-in-a-verified-parser/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：大模型竞争正从参数规模转向<strong>能力封装与调用规范</strong>，官方技能包本质是把模型能力产品化、降低集成门槛，生态锁定前移。<strong>法</strong>：以<strong>标准化技能单元</strong>沉淀最佳实践，让开发者按需组合而非从零调优，适用于所有平台型AI产品的开发者运营。<strong>术</strong>：1. 梳理高频任务，封装为可复用技能包并附示例；2. 统一SDK与API调用规范，减少版本碎片；3. 建立技能版本管理与兼容性说明。<strong>器</strong>：gemini-skills、Gemini API/SDK、模型与代理交互接口。</p>
+<a class="source-link" href="https://github.com/google-gemini/gemini-skills" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
-      <div class="entry" data-cat="ai" style="animation-delay: 1.06s;">
+      <div class="entry" data-cat="dev" style="animation-delay: 1.06s;">
         <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-1);"></div>
+          <div class="bullet" style="background: var(--tab-2);"></div>
           <div class="info">
-            <h3>AI基准测试信任危机</h3>
-            <div class="meta">Hacker News · 🔥 71 · 18小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> 参数化人体模型开放生态</h3>
+            <div class="meta">GitHub Trending · 🔥 62 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI评测正从「刷榜竞赛」转向「可信度竞赛」，基准分数与真实能力的脱节是长期结构性矛盾，榜单公信力衰减不可逆。<strong>法</strong>：任何依赖单一量化指标的选型决策都应建立<strong>多源交叉验证</strong>机制，用真实任务回测替代公开榜单。<strong>术</strong>：1. 用自有业务样本构建私有评测集，覆盖长尾与对抗场景；2. 对公开榜单做污染检测，核查训练数据是否包含测试集；3. 记录模型在真实工单上的通过率而非分数。<strong>器</strong>：LMSYS Chatbot Arena、HELM、自建 eval harness、EleutherAI lm-evaluation-harness。</p>
-<a class="source-link" href="https://hamel.dev/blog/posts/benchmarks/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：三维人体建模正从封闭商业资产转向<strong>开放参数化标准</strong>，头部厂商以开源生态抢占感知与生成的数据入口。<strong>法</strong>：以单一高频场景（头部）切入建立标准，再向全身与感知栈横向扩展，形成开发者依赖。<strong>术</strong>：1. 先接入 GNM Head 跑通参数化拟合与渲染管线；2. 评估与现有动捕、AR 管线的兼容成本；3. 跟踪后续全身模型与感知栈的版本节奏。<strong>器</strong>：google/GNM、Blender、Three.js、MediaPipe。</p>
+<a class="source-link" href="https://github.com/google/GNM" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
-      <div class="entry" data-cat="ai" style="animation-delay: 1.1400000000000001s;">
+      <div class="entry" data-cat="dev" style="animation-delay: 1.1400000000000001s;">
         <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-1);"></div>
+          <div class="bullet" style="background: var(--tab-2);"></div>
           <div class="info">
-            <h3>Gemini Helium通用模型发布</h3>
-            <div class="meta">zhihu · 🔥 51 · 11小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> 开源蓝牙追踪自建AirTag</h3>
+            <div class="meta">GitHub Trending · 🔥 59 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：通用模型竞争已进入「能力收敛、成本分化」阶段，单一模型通吃场景的叙事正在瓦解，<strong>多模型路由</strong>成为企业级架构的长期形态。<strong>法</strong>：以任务类型和成本预算为维度做模型分层调度，把最强模型留给高价值推理，把廉价模型下沉到高频简单任务。<strong>术</strong>：1. 按延迟、单价、上下文长度建立模型选型矩阵；2. 用统一抽象层封装多厂商 API，避免供应商锁定；3. 对关键任务做 A/B 回放，量化切换收益。<strong>器</strong>：Google DeepMind Gemini Helium、Vertex AI、LiteLLM、OpenRouter。</p>
-<a class="source-link" href="https://www.zhihu.com/question/2117404159565620833" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：定位能力正从厂商封闭网络下沉为<strong>可自建的开放协议</strong>，隐私与自主可控成为硬件追踪的新竞争维度。<strong>法</strong>：复用成熟众包网络协议，用低成本固件实现替代方案，把平台依赖转化为协议依赖。<strong>术</strong>：1. 用 ESP32 等低成本模组刷入 OpenHaystack 固件；2. 通过 Apple 查找网络验证离线定位链路；3. 评估自建方案的隐私边界与合规风险。<strong>器</strong>：seemoo-lab/openhaystack、ESP32、Apple Find My 网络、Mail 插件。</p>
+<a class="source-link" href="https://github.com/seemoo-lab/openhaystack" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 1.2200000000000002s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>从氛围编程到智能体工程</h3>
-            <div class="meta">GitHub Trending · 🔥 98 · 11小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> OpenAI公益报告与增长刹车</h3>
+            <div class="meta">36kr · 🔥 62 · 10小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI 编程正从「提示词即产出」的随机试错，转向<strong>可复现的工程化流程</strong>，规范、测试与上下文管理成为新的核心竞争力。<strong>法</strong>：把 AI 编码纳入既有软件工程纪律，用文档化规则、测试先行和版本化上下文替代临场发挥。<strong>术</strong>：1. 在仓库内固化 CLAUDE.md 等项目规则文件，约束模型行为；2. 强制测试先行，让模型输出必须通过 CI 校验；3. 将提示词与上下文模板纳入版本控制并评审。<strong>器</strong>：Claude Code、shanraisshan/claude-code-best-practice、GitHub Actions、Cursor。</p>
-<a class="source-link" href="https://github.com/shanraisshan/claude-code-best-practice" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI 平台进入<strong>规模与治理并重</strong>阶段，用户量级越大，安全与公益叙事越成为增长的前置约束而非附属品。<strong>法</strong>：在用户规模跨过临界点后，主动以透明度报告和节奏控制换取监管与公众信任，降低系统性风险。<strong>术</strong>：1. 拆解报告中披露的使用分布与风险数据；2. 对照自身产品的安全阈值设定发布节奏；3. 建立可对外披露的治理指标。<strong>器</strong>：ChatGPT、OpenAI 公益报告、AI 安全评估框架。</p>
+<a class="source-link" href="https://www.36kr.com/p/4118368645189897" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
     </div>
     <div class="footer">
-      <span>Generated by AI Hot Monitor v2 · DeepSeek · 11:01:33</span>
+      <span>Generated by AI Hot Monitor v2 · DeepSeek · 20:01:39</span>
       <span class="badge">💡 点击条目展开深度解读</span>
     </div>
   </div>
