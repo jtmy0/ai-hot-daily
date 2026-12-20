@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<title>AI 热点日报 — 2026年12月20日</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-outer: #2d2d2d; --bg-page: #f8f6f1; --text-primary: #1a1a1a;
+  --text-secondary: #555; --text-muted: #999;
+  --tab-1: #98d4bb; --tab-2: #c7b8ea; --tab-3: #f4b8c5; --tab-4: #a8d8ea; --tab-5: #ffe6a7; --tab-6: #d4c5b9;
+  --font-display: 'Bodoni Moda', serif; --font-body: 'DM Sans', sans-serif; --border: #e0dcd4;
+  --expand-bg: #f0ede8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; overflow-x: hidden; }
+body { background: var(--bg-outer); font-family: var(--font-body); min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; padding: clamp(1rem, 3vw, 3rem); }
+.notebook { position: relative; background: var(--bg-page); width: min(92vw, 920px); border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1), 0 20px 60px rgba(0,0,0,0.3); padding: clamp(2rem, 5vw, 4rem); padding-right: clamp(2.5rem, 6vw, 5rem); animation: pageIn 0.6s ease-out; }
+.notebook::before { content: ''; position: absolute; left: clamp(14px, 2vw, 24px); top: 0; bottom: 0; width: 2px; background: repeating-linear-gradient(to bottom, transparent 0px, transparent 30px, var(--border) 30px, var(--border) 32px); }
+.hole { position: absolute; left: clamp(8px, 1.5vw, 16px); width: clamp(10px, 1.5vw, 16px); height: clamp(10px, 1.5vw, 16px); border-radius: 50%; background: var(--bg-outer); border: 1.5px solid #bbb; }
+.hole:nth-child(1) { top: 12%; } .hole:nth-child(2) { top: 50%; } .hole:nth-child(3) { top: 88%; }
+
+.tabs { position: absolute; right: 0; top: 10%; display: flex; flex-direction: column; gap: 4px; z-index: 10; }
+.tab { padding: clamp(0.3rem, 0.8vw, 0.6rem) clamp(0.5rem, 1vw, 0.8rem); border-radius: 6px 0 0 6px; font-size: clamp(0.5rem, 1vh, 0.7rem); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(0,0,0,0.6); writing-mode: vertical-rl; text-orientation: mixed; min-height: clamp(40px, 6vh, 60px); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.2s; border: none; background: none; font-family: inherit; }
+.tab:hover { transform: translateX(-4px); }
+.tab.active { transform: translateX(-6px); box-shadow: -2px 0 8px rgba(0,0,0,0.1); }
+.tab[data-cat="all"] { background: var(--text-primary); color: #fff; }
+.tab[data-cat="ai"] { background: var(--tab-1); }
+.tab[data-cat="dev"] { background: var(--tab-2); }
+.tab[data-cat="sec"] { background: var(--tab-3); }
+.tab[data-cat="biz"] { background: var(--tab-4); }
+.tab[data-cat="auto"] { background: var(--tab-5); }
+.tab[data-cat="other"] { background: var(--tab-6); }
+
+.header { margin-bottom: clamp(0.8rem, 2vw, 1.5rem); padding-bottom: clamp(0.6rem, 1.2vw, 1rem); border-bottom: 2px solid var(--text-primary); }
+.header h1 { font-family: var(--font-display); font-size: clamp(1.5rem, 4vw, 2.8rem); font-weight: 700; letter-spacing: -0.02em; color: var(--text-primary); }
+.header .subtitle { display: flex; justify-content: space-between; align-items: center; margin-top: 0.4rem; flex-wrap: wrap; gap: 0.5rem; }
+.header .date { font-family: var(--font-display); font-style: italic; font-size: clamp(0.7rem, 1.1vw, 0.95rem); color: var(--text-secondary); }
+.header .controls { display: flex; gap: 0.5rem; }
+.header .controls button { font-family: var(--font-body); font-size: clamp(0.55rem, 0.85vw, 0.72rem); padding: 0.25rem 0.6rem; border: 1px solid var(--border); border-radius: 4px; background: #fff; color: var(--text-secondary); cursor: pointer; transition: all 0.2s; }
+.header .controls button:hover { background: var(--text-primary); color: #fff; border-color: var(--text-primary); }
+.back-link { display: inline-flex; align-items: center; gap: 0.3em; font-size: clamp(0.6rem, 0.9vw, 0.75rem); color: var(--text-muted); text-decoration: none; margin-bottom: clamp(0.4rem, 0.8vw, 0.6rem); transition: color 0.2s; }
+.back-link:hover { color: var(--text-primary); }
+
+.entries { padding-left: clamp(0.5rem, 2vw, 1.5rem); }
+.entry { border-bottom: 1px solid var(--border); animation: fadeIn 0.4s ease-out backwards; transition: opacity 0.3s; }
+.entry.hidden { display: none; }
+.entry .entry-head { display: flex; gap: clamp(0.6rem, 1.5vw, 1.2rem); padding: clamp(0.6rem, 1.2vw, 1rem) 0; cursor: pointer; user-select: none; transition: padding-left 0.2s; }
+.entry .entry-head:hover { padding-left: 4px; }
+.entry .bullet { flex-shrink: 0; width: clamp(6px, 0.8vw, 8px); height: clamp(6px, 0.8vw, 8px); border-radius: 50%; margin-top: 0.55em; transition: transform 0.2s; }
+.entry.expanded .bullet { transform: scale(1.5); }
+.entry .info { flex: 1; min-width: 0; }
+.entry .info h3 { font-family: var(--font-body); font-size: clamp(0.8rem, 1.3vw, 1.05rem); font-weight: 500; line-height: 1.45; color: var(--text-primary); margin-bottom: 0.25rem; }
+.entry .info .meta { font-size: clamp(0.6rem, 0.9vw, 0.75rem); color: var(--text-muted); font-style: italic; }
+.entry .info .badge-icon { font-size: 0.85em; margin-right: 0.1em; }
+.entry .expand-icon { flex-shrink: 0; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 12px; transition: transform 0.3s ease; margin-top: 0.3em; }
+.entry.expanded .expand-icon { transform: rotate(180deg); }
+
+.entry .detail-wrap { max-height: 0; overflow: hidden; transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+.entry.expanded .detail-wrap { max-height: 500px; }
+.entry .detail-inner { padding: clamp(0.5rem, 1vw, 0.8rem) 0 clamp(0.5rem, 1vw, 0.8rem) clamp(1.8rem, 3.5vw, 2.8rem); background: var(--expand-bg); border-radius: 6px; margin-bottom: clamp(0.4rem, 0.8vw, 0.6rem); border-left: 3px solid var(--border); }
+.entry .detail-inner p { font-size: clamp(0.72rem, 1.1vw, 0.9rem); line-height: 1.7; color: var(--text-secondary); }
+.entry .detail-inner p strong { color: var(--text-primary); font-weight: 600; }
+.entry .detail-inner .source-link { display: inline-flex; align-items: center; gap: 0.3em; margin-top: clamp(0.4rem, 0.7vw, 0.6rem); font-size: clamp(0.6rem, 0.9vw, 0.75rem); color: var(--text-muted); text-decoration: none; padding: 0.2rem 0.5rem; border: 1px solid var(--border); border-radius: 4px; transition: all 0.2s; }
+.entry .detail-inner .source-link:hover { color: var(--text-primary); border-color: var(--text-primary); background: rgba(0,0,0,0.03); }
+
+.footer { margin-top: clamp(0.8rem, 1.5vw, 1.5rem); padding-top: clamp(0.5rem, 1vw, 1rem); border-top: 1px solid var(--border); font-size: clamp(0.55rem, 0.85vw, 0.7rem); color: var(--text-muted); font-family: var(--font-display); font-style: italic; text-align: center; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+.footer .badge { display: inline-flex; align-items: center; gap: 0.3em; padding: 0.15rem 0.5rem; border: 1px solid var(--border); border-radius: 999px; font-style: normal; font-size: clamp(0.5rem, 0.75vw, 0.6rem); }
+
+@keyframes pageIn { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.1s !important; } }
+</style>
+</head>
+<body>
+  <div class="notebook">
+    <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-cat="all" title="全部">ALL</button>
+      <button class="tab" data-cat="ai" title="AI/大模型">AI</button>
+      <button class="tab" data-cat="dev" title="开发工具">DEV</button>
+      <button class="tab" data-cat="sec" title="安全">SEC</button>
+      <button class="tab" data-cat="biz" title="商业">BIZ</button>
+      <button class="tab" data-cat="auto" title="自动化">AUTO</button>
+      <button class="tab" data-cat="other" title="其他">OTHER</button>
+    </div>
+    <div class="header">
+      <a class="back-link" href="./">← 归档首页</a>
+      <h1>AI 热点日报</h1>
+      <div class="subtitle">
+        <span class="date">2026年12月20日，星期日 · 道法术器解读</span>
+        <div class="controls">
+          <button id="expandAll">展开全部</button>
+          <button id="collapseAll">收起全部</button>
+        </div>
+      </div>
+    </div>
+    <div class="entries" id="entries">
+      <div class="entry" data-cat="ai" style="animation-delay: 0.1s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-1);"></div>
+          <div class="info">
+            <h3>本地推理引擎跨硬件统一</h3>
+            <div class="meta">GitHub Trending · 🔥 53 · 18小时前</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：大模型推理正从云端集中走向端侧分布式，硬件碎片化催生统一推理层，长期看算力供给将去中心化。<strong>法</strong>：以单一引擎抽象多后端（Metal/CUDA/ROCm），用兼容层换取开发者覆盖度，适用于所有跨平台基础设施产品。<strong>术</strong>：优先适配主流消费级显卡与苹果芯片；提供量化权重与一键启动脚本降低门槛；用基准测试对比云端延迟与成本。<strong>器</strong>：ds4 引擎、DeepSeek 4 Flash/PRO 权重、Metal、CUDA、ROCm、llama.cpp 生态。</p>
+<a class="source-link" href="https://github.com/antirez/ds4" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+      <div class="entry" data-cat="ai" style="animation-delay: 0.18s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-1);"></div>
+          <div class="info">
+            <h3>AI 安全审查挤压科研自由</h3>
+            <div class="meta">Hacker News · 🔥 100 · 20小时前</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：模型能力越强，安全护栏越倾向保守，<strong>科研可用性与商业合规的张力</strong>将长期存在，学术访问权成为新博弈点。<strong>法</strong>：把安全策略从模型层下沉到应用层，用分级授权替代一刀切拒绝，适用于所有高风险能力开放场景。<strong>术</strong>：建立科研机构白名单与用途申报；对敏感领域提供可审计的受限接口；保留申诉与人工复核通道。<strong>器</strong>：Anthropic API 策略文档、机构级访问协议、审计日志系统、模型卡与使用政策。</p>
+<a class="source-link" href="https://twitter.com/mark_k/status/2134189805395120497" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+      <div class="entry" data-cat="sec" style="animation-delay: 0.26s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-3);"></div>
+          <div class="info">
+            <h3>模型过度拒答暴露对齐缺陷</h3>
+            <div class="meta">Hacker News · 🔥 80 · 15小时前</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：安全对齐的<strong>误拒率</strong>正成为模型可用性的核心指标，过度防御会系统性削弱专业场景价值，长期看对齐需从拒绝转向可控。<strong>法</strong>：用分类器前置判定意图，把硬拒绝改为分级响应与上下文澄清，适用于所有内容风控系统。<strong>术</strong>：构建误拒样本集做回归测试；对生物等敏感词做意图而非关键词匹配；提供降级回答与人工转接路径。<strong>器</strong>：Opus 5.5、红队测试集、意图分类器、拒答率监控看板、合规审查流程。</p>
+<a class="source-link" href="https://news.ycombinator.com/item?id=50968353" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+      <div class="entry" data-cat="ai" style="animation-delay: 0.33999999999999997s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-1);"></div>
+          <div class="info">
+            <h3>绕开API定价的套利逻辑</h3>
+            <div class="meta">Hacker News · 🔥 66 · 11小时前</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：大模型推理正在商品化，官方API定价与替代方案之间的价差，本质是<strong>算力与路由层的套利空间</strong>，长期看模型调用会像带宽一样被比价和分层。<strong>法</strong>：把模型调用抽象成可替换的路由层，用<strong>成本-质量双维度</strong>做动态选型，而非绑定单一供应商，这套方法适用于所有依赖外部API的产品。<strong>术</strong>：1. 建立基准测试集，量化各模型在自有任务上的质量差异；2. 对非关键路径切换到低价或自托管模型，关键路径保留旗舰；3. 设置成本熔断与降级策略。<strong>器</strong>：OpenRouter、LiteLLM、vLLM、本地量化模型、Cloudflare AI Gateway。</p>
+<a class="source-link" href="https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+      <div class="entry" data-cat="ai" style="animation-delay: 0.42000000000000004s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-1);"></div>
+          <div class="info">
+            <h3>本地优先的隐私AI工具</h3>
+            <div class="meta">GitHub Trending · 🔥 73 · 18小时前</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI应用的价值重心正从模型能力转向<strong>数据主权与信任边界</strong>，本地存储加自带密钥的模式，回应的是企业对会议内容外泄的结构性顾虑。<strong>法</strong>：以<strong>本地优先、数据不出端</strong>作为产品差异化支点，把云服务降级为可选增强而非默认依赖，适用于所有处理敏感信息的工具类产品。<strong>术</strong>：1. 用本地SQLite承载原始记录，云端仅做可选同步；2. 采用BYOK让用户自担密钥与成本；3. 明确无机器人入会，降低合规审查阻力。<strong>器</strong>：SQLite、本地Whisper类转写、BYOK密钥管理、原生桌面客户端。</p>
+<a class="source-link" href="https://github.com/sponsors/fastrepl" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+      <div class="entry" data-cat="dev" style="animation-delay: 0.5s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-2);"></div>
+          <div class="info">
+            <h3>开源智驾的操作系统化</h3>
+            <div class="meta">GitHub Trending · 🔥 64 · 18小时前</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：机器人软件栈正在从封闭的整车配套走向<strong>开源操作系统加硬件解耦</strong>，数据规模与社区迭代速度取代单点算法成为竞争壁垒。<strong>法</strong>：用开源内核聚合开发者与真实路测数据，再通过硬件适配与生态合作变现，这是平台型技术产品的通用路径。<strong>术</strong>：1. 先锁定少数车型做深度适配，形成可复现的安装与验证流程；2. 建立数据回传与安全审计机制，控制开放带来的责任风险；3. 用社区贡献反哺感知与控制模块迭代。<strong>器</strong>：openpilot、comma硬件、ROS生态、车载CAN总线工具链。</p>
+<a class="source-link" href="https://github.com/commaai/openpilot" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+      <div class="entry" data-cat="dev" style="animation-delay: 0.58s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-2);"></div>
+          <div class="info">
+            <h3>参数化人体模型开源生态</h3>
+            <div class="meta">GitHub Trending · 🔥 63 · 18小时前</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI 与图形学的融合正从内容生成走向<strong>可参数化、可复用的数字人体基础设施</strong>，头部厂商以开源抢占标准定义权。<strong>法</strong>：以单一高价值模块（如头部模型）切入，先建立开发者生态与数据反馈，再横向扩展感知栈与全身模型。<strong>术</strong>：1. 优先集成 GNM Head 做表情与头部驱动验证；2. 评估参数化接口与现有 3D 管线的兼容成本；3. 跟踪后续感知栈模块的许可证与商用条款。<strong>器</strong>：google/GNM、GNM Head、Blender/Unity 等 3D 管线工具。</p>
+<a class="source-link" href="https://github.com/google/GNM" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+      <div class="entry" data-cat="dev" style="animation-delay: 0.66s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-2);"></div>
+          <div class="info">
+            <h3>物理仿真框架开源化</h3>
+            <div class="meta">GitHub Trending · 🔥 62 · 18小时前</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：科学计算与 AI 的结合正从论文复现走向<strong>工程化框架</strong>，物理约束成为模型可信度的核心壁垒。<strong>法</strong>：把领域知识封装为可训练、可部署的标准化框架，降低跨团队复用门槛，形成事实标准。<strong>术</strong>：1. 用 PhysicsNeMo 复现一个典型 PDE 或流体案例验证精度；2. 对比自研仿真栈的迁移成本与 GPU 加速收益；3. 关注其与 PyTorch 生态及部署链路的衔接。<strong>器</strong>：NVIDIA/PhysicsNeMo、PyTorch、CUDA、NVIDIA Modulus 系列工具。</p>
+<a class="source-link" href="https://github.com/NVIDIA/physicsnemo" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+      <div class="entry" data-cat="dev" style="animation-delay: 0.74s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-2);"></div>
+          <div class="info">
+            <h3>蓝牙定位框架去中心化</h3>
+            <div class="meta">GitHub Trending · 🔥 55 · 18小时前</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：定位与追踪能力正从厂商封闭服务转向<strong>开源协议栈</strong>，隐私与自主可控成为硬件生态的新竞争维度。<strong>法</strong>：利用公开的众包网络协议，把原本依赖单一厂商的基础设施能力下沉为可自建的通用组件。<strong>术</strong>：1. 用 OpenHaystack 部署自建标签并测试离线查找覆盖率；2. 评估固件烧录与密钥管理的安全边界；3. 明确合规风险，避免用于未经授权的追踪场景。<strong>器</strong>：seemoo-lab/openhaystack、Apple Find My 网络、蓝牙低功耗标签硬件。</p>
+<a class="source-link" href="https://github.com/seemoo-lab/openhaystack" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+      <div class="entry" data-cat="ai" style="animation-delay: 0.82s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-1);"></div>
+          <div class="info">
+            <h3>AI技能库走向标准化复用</h3>
+            <div class="meta">GitHub Trending · 🔥 53 · 18小时前</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI Agent 的竞争重心正从模型能力转向<strong>可复用技能资产</strong>，技能库的标准化与跨工具兼容将成为长期护城河。<strong>法</strong>：把高频工作流沉淀为可移植的技能模块，用<strong>一次编写、多端复用</strong>降低切换成本，适用于所有工具链碎片化的场景。<strong>术</strong>：1. 按任务类型拆分技能，保持单一职责与清晰输入输出；2. 优先选择支持 Claude Code、Codex、Cursor、Gemini CLI 多端兼容的格式；3. 本地缓存与版本锁定并行，避免上游变更导致失效。<strong>器</strong>：GitHub、AAS Core、Claude Code、Codex、Cursor、Gemini CLI。</p>
+<a class="source-link" href="https://github.com/sponsors/sickn33" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+      <div class="entry" data-cat="other" style="animation-delay: 0.9s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-6);"></div>
+          <div class="info">
+            <h3>大模型书库落幕暴露数据依赖</h3>
+            <div class="meta">36kr · 🔥 53 · 2小时前</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：大模型训练与检索对<strong>第三方语料库</strong>的依赖是结构性风险，数据源的合规化与私有化是长期趋势。<strong>法</strong>：把外部数据依赖转为<strong>自有数据资产</strong>，通过授权、抓取合规化与增量归档建立可持续供给，适用于所有依赖外部语料的产品。<strong>术</strong>：1. 梳理当前训练与检索链路中的外部数据源，标注授权状态；2. 对关键语料做本地镜像与增量备份，建立失效预案；3. 与内容方签订授权或分成协议，降低单点断供风险。<strong>器</strong>：安娜档案馆、Common Crawl、Hugging Face Datasets、自建对象存储。</p>
+<a class="source-link" href="https://www.36kr.com/p/4120219809927173" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+      <div class="entry" data-cat="ai" style="animation-delay: 0.98s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-1);"></div>
+          <div class="info">
+            <h3>AI成本沿硬件链向下游传导</h3>
+            <div class="meta">36kr · 🔥 53 · 5小时前</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI 算力与模型成本正沿供应链向<strong>终端硬件</strong>传导，涨价从上游芯片扩散到消费级影像设备，成本转嫁成为常态。<strong>法</strong>：把 AI 能力成本显性化并分层定价，用<strong>硬件溢价加订阅服务</strong>对冲算力账单，适用于所有嵌入 AI 功能的消费硬件。<strong>术</strong>：1. 拆分 AI 功能成本，区分一次性硬件成本与持续性推理成本；2. 对高算力功能设置订阅或按量计费，避免硬件毛利被侵蚀；3. 评估端侧推理替代云端调用，降低长期账单。<strong>器</strong>：大疆、影石、端侧 NPU 芯片、云端推理 API。</p>
+<a class="source-link" href="https://www.36kr.com/p/4120038339497993" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+      <div class="entry" data-cat="ai" style="animation-delay: 1.06s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-1);"></div>
+          <div class="info">
+            <h3>实时多模态进入操作指导层</h3>
+            <div class="meta">36kr · 🔥 82 · 10小时前</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：多模态模型正从“看懂内容”转向“实时指导操作”，交互重心由生成答案迁移到<strong>闭环执行</strong>，长期看AI会嵌入具体动作流程而非停留在对话框。
+<strong>法</strong>：把模型能力封装成<strong>分步可执行的指令流</strong>，用视觉反馈做校验，再按用户能力动态调整粒度，这套方法可复用到维修、教学、康复等场景。
+<strong>术</strong>：
+- 拆解任务为“看—说—做—验”四步，每步给出单一动作
+- 用摄像头回传画面做偏差检测，失败即回退重讲
+- 按用户熟练度切换语音/图示/文字三种提示
+<strong>器</strong>：GPT-Live-1.2、手机摄像头、实时语音通道、屏幕标注叠加工具。</p>
+<a class="source-link" href="https://www.36kr.com/p/4118974742730371" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+      <div class="entry" data-cat="ai" style="animation-delay: 1.1400000000000001s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-1);"></div>
+          <div class="info">
+            <h3>AI攻数学难题转向验证瓶颈</h3>
+            <div class="meta">zhihu · 🔥 53 · 8小时前</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI进入数学证明领域，真正的分水岭不是生成猜想，而是<strong>形式化验证</strong>能否跟上；长期趋势是“人提问题、机搜证明、系统验真”的分工固化。
+<strong>法</strong>：把开放难题拆成可机器检验的子命题，用<strong>证明助手做裁判</strong>而非依赖模型自述，这套流程可迁移到芯片验证、协议形式化等高风险领域。
+<strong>术</strong>：
+- 要求输出可编译的证明脚本，拒绝自然语言结论
+- 先在小规模引理上跑通验证链，再放大到主命题
+- 对“宣称证明”设独立复核窗口，区分新闻与定论
+<strong>器</strong>：Lean、Coq、Isabelle、OpenAI 推理模型、arXiv 预印本平台。</p>
+<a class="source-link" href="https://www.zhihu.com/question/2117915955338687386" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+    </div>
+    <div class="footer">
+      <span>Generated by AI Hot Monitor v2 · DeepSeek · 17:41:27</span>
+      <span class="badge">💡 点击条目展开深度解读</span>
+    </div>
+  </div>
+<script>
+document.querySelectorAll('.entry .entry-head').forEach(h => h.addEventListener('click', () => h.closest('.entry').classList.toggle('expanded')));
+document.getElementById('expandAll').addEventListener('click', () => document.querySelectorAll('.entry:not(.hidden)').forEach(e => e.classList.add('expanded')));
+document.getElementById('collapseAll').addEventListener('click', () => document.querySelectorAll('.entry').forEach(e => e.classList.remove('expanded')));
+document.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  tab.classList.add('active');
+  const cat = tab.dataset.cat;
+  document.querySelectorAll('.entry').forEach(e => {
+    if (cat === 'all' || e.dataset.cat === cat) { e.classList.remove('hidden'); } else { e.classList.add('hidden'); e.classList.remove('expanded'); }
+  });
+}));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.entry').forEach(el => el.classList.remove('expanded')); });
+</script>
+</body>
+</html>
