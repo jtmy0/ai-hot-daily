@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<title>How I Got a Live Feed of Everyone’s Gemini Chat Titles - AI热点快照</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:#f8f9fa;color:#1a1a2e;line-height:1.8;min-height:100vh}
+.top-bar{background:#fff;border-bottom:1px solid #e5e7eb;padding:10px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10}
+.top-bar .logo{font-size:14px;font-weight:700;color:#0d9488}
+.top-bar .sep{color:#d1d5db}
+.top-bar .source{font-size:13px;color:#6b7280}
+.top-bar .back{margin-left:auto;font-size:13px;color:#0d9488;text-decoration:none}
+.top-bar .back:hover{text-decoration:underline}
+.container{max-width:760px;margin:0 auto;padding:40px 24px 80px}
+.article-title{font-size:1.8rem;font-weight:700;line-height:1.35;margin-bottom:16px;color:#1a1a2e}
+.article-meta{display:flex;flex-wrap:wrap;gap:16px;padding-bottom:20px;margin-bottom:28px;border-bottom:1px solid #e5e7eb;font-size:14px;color:#6b7280}
+.article-meta a{color:#0d9488;text-decoration:none}
+.article-meta a:hover{text-decoration:underline}
+.article-body{font-size:16.5px;line-height:1.85;color:#1f2937}
+.article-body p{margin-bottom:1.2em;text-align:justify}
+.article-body h1,.article-body h2,.article-body h3{font-size:1.25em;font-weight:700;margin:1.6em 0 0.6em;color:#1a1a2e}
+.article-body a{color:#0d9488}
+.article-body pre,.article-body code{background:#f1f5f9;border-radius:4px;font-size:0.9em}
+.article-body pre{padding:16px;overflow-x:auto;margin:1em 0}
+.article-body code{padding:2px 6px}
+.article-body blockquote{border-left:3px solid #0d9488;padding-left:16px;color:#4b5563;margin:1em 0}
+.article-body ul,.article-body ol{padding-left:1.6em;margin-bottom:1em}
+.article-body li{margin-bottom:0.4em}
+.article-body figure{margin:1.2em 0}
+.article-body figcaption{font-size:13px;color:#9ca3af;text-align:center;margin-top:6px}
+.footer{margin-top:48px;padding-top:20px;border-top:1px solid #e5e7eb;font-size:13px;color:#9ca3af;text-align:center}
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <a class="back" href="../" style="font-size:13px;color:#6b7280;text-decoration:none">← 日报首页</a>
+  <span class="sep">|</span>
+  <span class="logo">AI热点快照</span>
+  <span class="sep">|</span>
+  <span class="source">Paul Koeck</span>
+  <a class="back" href="https://paul.koeck.dev/writeups/gemini-chat-titles" target="_blank" rel="noopener noreferrer">查看原文 ↗</a>
+</div>
+<div class="container">
+  <h1 class="article-title">How I Got a Live Feed of Everyone’s Gemini Chat Titles</h1>
+  <div class="article-meta">
+    <span>作者: Paul Koeck</span>
+    <span>来源: Paul Koeck</span>
+    <span>快照日期: 2026-12-21</span>
+  </div>
+  <div class="article-body"><div><div>
+  <p><em>Say I know the ID of one of your Gemini chats. Can I do anything with it?</em></p>
+<p>That’s roughly what I was trying to figure out. I was poking around <code>gemini.google.com</code>, Google’s AI chat app, doing some pretty standard IDOR checks.</p>
+<p>Turns out I could skip the whole <em>“say I know the ID”</em> bit.</p>
+<p>Gemini would happily send it to me. And it would throw in the <strong>title of the chat</strong> while the task was still running.</p>
+<h2>Why is my user ID in there?</h2>
+<p>Some things you ask Gemini to do take a while. You can go off and do something else, and when the task finishes, the browser gets an update.</p>
+<p>Google has a service for that called <strong>Punctual</strong>. The browser tells it which changes it’s interested in, and Punctual streams them back. Google calls that subscription a <em>watch</em>.</p>
+<p>What caught my eye was how Gemini described the updates it wanted. Every change has an object path, basically a list of typed values. A watch can match just the beginning of that path. And right there, in the bit my browser was asking for, was my own user ID.</p>
+<p>Which got me wondering. Was I only seeing my own updates because those were the only ones I was <em>allowed</em> to see? Or were they just the only ones my browser had <em>asked</em> for?</p>
+<h2>Well, that worked</h2>
+<p>I left out the filter for my account. I figured I’d get an error.</p>
+<p>The watch opened just fine. Then updates started coming in for chats that weren’t mine.</p>
+<p>Okay, so how much of this was tied to my Google account? I tried the same thing signed out. No cookies, no OAuth token.</p>
+<p><strong>Same feed.</strong></p>
+<figure> <figcaption> <span>   
+        Gemini Web</span> <span>HTTPS / WebChannel</span> </figcaption> <p><span>Browser</span><span>Punctual</span> </p> <ol> <li> <span>Open session</span> <span>Session token</span> </li><li> <span>Open WebChannel</span> <span>Channel ID</span> </li><li> <span>Register watch</span> <span>Accepted</span> </li><li> <span>Read stream</span> <span>Change events</span> </li> </ol> <div> <div>   
+       <p> Register watch <span>Decoded fields</span></p></div>  Client URLhttps://gemini.google.com/ ServicePunctual Endpoint redacted CredentialsNone  <div> <p>Watch body · schematic</p>  TopicGemini task updates OwnerPublic User scopeUnspecified  </div> </div> </figure> 
+<p>There were four HTTP requests in my proof of concept. The first two set up a Punctual session and opened a WebChannel. I got a session token and a channel ID back, which sounds a lot more reassuring than it was. All I’d established at that point was that I was the same client across requests. I was still signed out.</p>
+<p>The interesting bit was the watch registration. That’s where the scope of the subscription changed. The actual chat titles came back on a separate request that read from the channel.</p>
+<p>And that distinction ended up being pretty useful when I went back to check the fix.</p>
+<h2>So where was the access check?</h2>
+<p>It was there. I got to see it work.</p>
+<p>Punctual gives each object an owner. When I asked for private objects while signed out, I got exactly what I’d expected earlier.</p>
+<pre><code><span><span>[16] UNAUTHENTICATED</span></span></code></pre>
+<p>But Gemini’s per-user notifications had their owner set to <code>is_public</code>. My user ID was part of the path Punctual used to match events. It didn’t make those events private.</p>
+<p>I also wanted to rule out the service just echoing something I’d sent it. Here’s how the controls in my report played out.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>What I asked for, signed out</th><th>Watch</th><th>What came back</th></tr></thead><tbody><tr><td>Private objects</td><td>Rejected</td><td>No stream</td></tr><tr><td>A topic with a typo in it</td><td>Accepted</td><td>Nothing</td></tr><tr><td>A made-up user ID</td><td>Accepted</td><td>Nothing</td></tr><tr><td>The affected Gemini feed</td><td>Accepted</td><td>Chat titles and IDs across accounts</td></tr></tbody></table>
+<p>I used a script to count incoming events. I didn’t read through anyone else’s titles or open their chats.</p>
+<h2>Wait, the title is in the path?</h2>
+<p>I’d expect a task update to tell me <em>which</em> chat changed. Maybe a conversation ID, a turn ID and a new status.</p>
+<p>Have a look at <code>objectPath.parts[2].string</code> in the example below. That’s the <strong>actual text of the chat title Gemini generated from the prompt</strong>. It was already there when the task was still marked <code>in_progress</code>.</p>
+<p>Pick a row to see its JSON, or hit <em>Replay</em>. I made up the titles, IDs and timings. The field names, types and order of the path components come from the masked event in my report. The trace is abbreviated, just like it was there.</p>
+<figure> <figcaption> <span>   
+        Change stream</span> <span>Synthetic data</span> </figcaption>  <p><span></span> Watch accepted <span></span> Signed out</p> <div> <p>Decoded event · JSON</p>  <pre><code><span>{
+</span><span>  "objectPath": {
+</span><span>    "parts": [
+</span><span>      { "string": "aaaaaaaaaaaaaaaaaaaaa" },
+</span><span>      { "string": "demo-chat-train" },
+</span><span>      { "string": "Vienna to Zurich by Train" },
+</span><span>      { "string": "in_progress" },
+</span><span>      { "string": "demo-turn-train" }
+</span><span>    ]
+</span><span>  },
+</span><span>  "version": "demo-1",
+</span><span>  "changeTimeMicros": "946684800000000",
+</span><span>  "isDirect": true,
+</span><span>  "isReplay": false,
+</span><span>  "trace": {
+</span><span>    "spannerWriteCommittedMicros": 946684799998000,
+</span><span>    "changeScannedByTailerMicros": 946684799999000
+</span><span>  }
+</span><span>}</span></code></pre>  </div>  <span></span> </figure>  
+<p>Try the two rows about the train. Same conversation ID, same turn ID. One says <code>in_progress</code>, the other says <code>completed</code>. So if you counted every event as a separate chat, you’d already be off.</p>
+<p>There’s quite a bit more in there. <code>changeTimeMicros</code> tells you when the change happened. You get a version, flags for direct delivery and replay, and even timestamps for when Spanner committed a write and a tailer picked it up.</p>
+<p>But the field I’d really like you to look at is <code>parts[0]</code>.</p>
+<h2>The thing about the train ticket</h2>
+<p>If you saw <em>Vienna to Zurich by Train</em> in someone’s Gemini sidebar, you might ask when they’re going on holiday.</p>
+<p>Now scroll back up and click <em>Zurich Salary After Tax</em>. Then <em>Notice Period in Austria</em>. Check the first value in the path each time.</p>
+<p>Same user.</p>
+<p>At this point you might be wondering whether they’re coming back.</p>
+<p>That first value was a stable pseudonymous identifier. It didn’t give me a name, but it did tell me I could leave the basil plant out of the story.</p>
+<p>And <strong>this worked across accounts</strong>. Anyone whose chat generated a title-bearing update on that Gemini feed could show up in the same subscription. I didn’t have to pick someone first or get them to click anything.</p>
+<p>To be clear, the events didn’t contain full prompts or Gemini’s replies. I couldn’t pull up someone’s entire chat history from this feed. But think about why Gemini gives your chats titles in the first place. You’re supposed to be able to tell what you talked about without opening them.</p>
+<h2>The watch still worked after the fix</h2>
+<p>Google marked the bug as fixed on November 19. On November 28, I ran my original test again, still signed out.</p>
+<p>Punctual accepted the watch.</p>
+<p>So far, exactly what I’d seen before the fix. Then I waited. No conversation events came through. The other Gemini topics I’d reported stayed quiet too.</p>
+<p>I don’t know what Google changed internally. If I were writing the regression test for this, though, I’d want one more browser open. The chat owner’s.</p>
+<figure> <figcaption><span>Who gets the event?</span><span>Test model</span></figcaption>  </figure> 
+<p>Try switching from <em>Offline</em> to <em>Owner only</em>. From the signed-out browser, those look exactly the same. You need to see the owner get the update to know you’ve actually tested the access check.</p>
+<p>I went into this wondering who could open a Gemini chat. Next time, I’m checking who gets told it changed.</p>
+<h2>Disclosure timeline</h2>
+<ol> <li> <p> Sep 7, 2026   </p> <p>I reported the leak to Google.</p> </li><li> <p> Sep 10, 2026  <span>3 days later</span> </p> <p>Google accepted the report and filed a bug with the product team.</p> </li><li> <p> Nov 19, 2026  <span>70 days later</span> </p> <p>Google marked the issue as fixed.</p> </li><li> <p> Nov 28, 2026  <span>9 days later</span> </p> <p>I confirmed the fix with my original test.</p> </li><li> <p> Dec 3, 2026  <span>5 days later</span> </p> <p>Google’s Vulnerability Reward Program confirmed the reward.</p> </li><li> <p> Dec 12, 2026  <span>9 days later</span> </p> <p>I let Google know I planned to publish this write-up.</p> </li> </ol> 
+</div></div></div>
+  <div class="footer">
+    本文由 AI热点监控系统自动抓取 · 内容版权归原作者/网站所有<br>
+    快照仅用于学习交流，如需转载请访问原文
+  </div>
+</div>
+</body>
+</html>
