@@ -91,7 +91,7 @@ body { background: var(--bg-outer); font-family: var(--font-body); min-height: 1
       <a class="back-link" href="./">← 归档首页</a>
       <h1>AI 热点日报</h1>
       <div class="subtitle">
-        <span class="date">2026年12月22日，星期二 · 道法术器解读</span>
+        <span class="date">2026年12月22日，星期二· 含新增 · 道法术器解读</span>
         <div class="controls">
           <button id="expandAll">展开全部</button>
           <button id="collapseAll">收起全部</button>
@@ -103,197 +103,248 @@ body { background: var(--bg-outer); font-family: var(--font-body); min-height: 1
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>GPT-Ada与Voyager合作计划</h3>
-            <div class="meta">公众号：数字生命卡兹克 · 🔥 97 · 5小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> 模型降价与抵制并行</h3>
+            <div class="meta">Latent Space（RSS） · 🔥 100 · 9小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：前沿模型竞争已从单点能力比拼转向<strong>生态位争夺</strong>，模型厂商通过合作计划绑定下游应用，把技术优势转化为分发渠道与数据回流。<strong>法</strong>：以旗舰模型为入口，用合作计划换取场景独占与联合开发权，形成<strong>双边锁定</strong>，适用于任何平台型技术产品。<strong>术</strong>：评估自身业务是否落入合作计划的优先场景；在计划窗口期内锁定算力与调用配额；把模型能力封装进自有工作流，降低单点依赖。<strong>器</strong>：GPT-Ada、Voyager 合作计划、OpenAI API 与开发者平台。</p>
-<a class="source-link" href="https://mp.weixin.qq.com/s/1ewlMhqwf72b4p7R6Xh7iw" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：模型能力提升与单位成本下降是长期不可逆趋势，价格战本质是把推理成本优势转化为生态锁定；用户抵制反映的是<strong>议价权从厂商向开发者转移</strong>。
+<strong>法</strong>：以成本下降窗口换取集成深度，同时用多供应商冗余对冲单一厂商的定价与政策风险。
+<strong>术</strong>：
+- 建立模型路由层，按任务复杂度分配 Opus/Sonnet 档位
+- 记录单位任务成本基线，季度复评切换阈值
+- 对关键链路保留第二供应商的可用性验证
+<strong>器</strong>：Claude Opus 5.6、Sonnet 5.6、LiteLLM、OpenRouter、自建评测集。</p>
+<a class="source-link" href="https://latent.space/p/ainews-claude-opus-sonnet-5-6/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.18s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>美出口管制现代化法案落地</h3>
-            <div class="meta">X：Rohan Paul (@rohanpaul_ai) · 🔥 98 · 5小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> AI IDE零点击RCE</h3>
+            <div class="meta">Hacker News：AI 热帖 · 🔥 99 · 21小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：算力正被当作<strong>战略资源</strong>进行国别配置，管制从硬件出口延伸到云端租用，意味着算力获取的合规成本将长期内化进产品设计。<strong>法</strong>：把供应链合规前置为架构约束，通过<strong>多区域部署与算力来源分散</strong>对冲单一司法辖区的政策风险。<strong>术</strong>：梳理模型训练与推理的算力来源清单；对跨境云租用做合规审查并准备替代方案；在合同中加入管制变更条款。<strong>器</strong>：出口管制现代化法案、AWS/Azure/GCP 区域化实例、合规审计工具。</p>
-<a class="source-link" href="https://x.com/rohanpaul_ai/status/2135141246738022910" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI 编程工具把<strong>本地文件系统与执行权限</strong>直接暴露给模型上下文，攻击面从网络边界转移到工作区本身，这是 agent 化带来的结构性代价。
+<strong>法</strong>：对高权限开发工具实行最小权限与隔离运行，把“打开即信任”改为“打开即沙箱”。
+<strong>术</strong>：
+- 在容器或低权限账户中打开来源不明的仓库
+- 关闭工作区自动执行与自动索引，改为手动确认
+- 将 IDE 与生产凭证、SSH 密钥物理隔离
+<strong>器</strong>：Cursor、Pluto Security 报告、Docker/DevContainer、Firejail、1Password CLI。</p>
+<a class="source-link" href="https://pluto.security/blog/ai-ides-zero-click-rce/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
-      <div class="entry" data-cat="sec" style="animation-delay: 0.26s;">
+      <div class="entry" data-cat="ai" style="animation-delay: 0.26s;">
         <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-3);"></div>
+          <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>Opus 5.6与Sonnet 5.6发…</h3>
-            <div class="meta">Hacker News · 🔥 100 · 7小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> NVIDIA开源电脑Agent</h3>
+            <div class="meta">GitHub Trending · 🔥 100 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：模型迭代进入<strong>高频小步</strong>阶段，同一代际内以版本号区分能力档位，竞争焦点从参数规模转向单位成本下的任务完成率。<strong>法</strong>：建立<strong>分层路由</strong>策略，按任务复杂度匹配不同档位模型，用评测数据而非厂商宣传决定默认选型。<strong>术</strong>：用自有任务集对两个版本做 A/B 对比；为高价值任务保留强模型、为批量任务切换轻量模型；记录每次升级的延迟与成本变化。<strong>器</strong>：Opus 5.6、Sonnet 5.6、模型路由层与评测脚本。</p>
-<a class="source-link" href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：计算机使用型 agent 正从演示走向<strong>可复用的基础设施</strong>，桌面、浏览器、终端三类操作被统一抽象，长期看操作系统的交互入口会被 agent 层接管。
+<strong>法</strong>：把重复性 GUI 与终端流程封装为可编排的 agent 任务，先做只读与低风险环节，再逐步放开写操作。
+<strong>术</strong>：
+- 从日志采集、报表导出等只读任务切入验证稳定性
+- 为每类任务设置失败回滚与人工接管点
+- 记录操作轨迹用于回归测试
+<strong>器</strong>：NVIDIA NOCA、Playwright、tmux、GitHub Actions。</p>
+<a class="source-link" href="https://github.com/NVIDIA/NOCA" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.33999999999999997s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>能力提升伴随使用收紧</h3>
-            <div class="meta">Simon Willison 博客 · 🔥 99 · 3小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> 前沿模型转向合作生态</h3>
+            <div class="meta">公众号：数字生命卡兹克 · 🔥 97 · 14小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：模型能力越强，厂商越倾向用配额、速率与场景限制来管理算力成本和滥用风险，<strong>能力提升与访问收紧同步发生</strong>是长期规律。<strong>法</strong>：把模型当作有配额的生产资料来管理，建立多模型路由与降级预案，避免单点依赖。<strong>术</strong>：1）实测记录延迟、上下文上限与限流阈值，形成内部基线；2）按任务难度分级调用，简单任务下沉到小模型；3）保留第二供应商的接口适配层。<strong>器</strong>：Claude Sonnet 5.6、Opus 5.6、多模型路由网关、API 用量监控面板。</p>
-<a class="source-link" href="https://simonwillison.net/2026/Dec/21/claude-5-6/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：前沿模型竞争已从单点能力比拼转向<strong>生态位争夺</strong>，Voyager 计划本质是用合作名额换取行业场景与数据回流，模型厂商正在复制云厂商的伙伴体系。<strong>法</strong>：以稀缺性资源（前沿模型访问权、算力配额）绑定高价值客户，把技术优势转化为<strong>渠道锁定</strong>，适用于任何供给受限的技术平台。<strong>术</strong>：1. 梳理自身业务中可被前沿模型替代的环节，优先申请合作名额；2. 在合作期内沉淀私有数据与评测集，形成迁移壁垒；3. 同步评估第二供应商，避免单一模型依赖。<strong>器</strong>：GPT-Ada、Voyager 合作计划、OpenAI API、内部评测流水线。</p>
+<a class="source-link" href="https://mp.weixin.qq.com/s/1ewlMhqwf72b4p7R6Xh7iw" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.42000000000000004s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>AI在专业科研任务超人类</h3>
-            <div class="meta">X：Rohan Paul (@rohanpaul_ai) · 🔥 97 · 5小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> 智能指数与成本双维度竞争</h3>
+            <div class="meta">Artificial Analysis 完整文章（网页） · 🔥 96 · 昨天</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI 在<strong>有明确评价指标的专业任务</strong>上超越人类专家正从个案变为常态，人类价值向问题定义与验证环节迁移。<strong>法</strong>：把 AI 当作并行探索的候选生成器，用人类专家做筛选与验证，形成<strong>生成—验证分工</strong>。<strong>术</strong>：1）先固化可量化的评价指标，再让模型批量产出候选方案；2）用未公开数据做盲测，避免训练集污染导致的虚高；3）把专家时间集中到方案筛选与实验验证。<strong>器</strong>：Claude Opus 5.6、RNA 设计评测基准、盲测数据集、实验验证流程。</p>
-<a class="source-link" href="https://x.com/rohanpaul_ai/status/2135128172245246350" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：模型竞争的评价标准正从单一能力分数转向<strong>单位任务成本</strong>，智能指数登顶叠加 Cost per Task 减半，说明性价比已成为采购决策的核心变量。<strong>法</strong>：用“能力/成本”双轴做选型，把<strong>任务级成本</strong>而非 token 单价作为基准，可跨场景复用于任何技术采购。<strong>术</strong>：1. 抽取真实业务任务集，实测完成率与单任务花费；2. 对高价值任务保留旗舰模型，低价值任务下沉到廉价模型；3. 建立季度复评机制，跟踪指数与价格变动。<strong>器</strong>：Artificial Analysis 智能指数、Claude Opus 5.6、Fable 5.2、路由层网关。</p>
+<a class="source-link" href="https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
-      <div class="entry" data-cat="ai" style="animation-delay: 0.5s;">
+      <div class="entry" data-cat="sec" style="animation-delay: 0.5s;">
         <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-1);"></div>
+          <div class="bullet" style="background: var(--tab-3);"></div>
           <div class="info">
-            <h3>模型下沉到垂直生产场景</h3>
-            <div class="meta">OpenAI 官网动态 · 🔥 93 · 21小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> 双档模型分层成标配</h3>
+            <div class="meta">Hacker News · 🔥 77 · 16小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：通用模型竞争进入尾声，<strong>模型能力向具体生产场景下沉</strong>，游戏开发这类高迭代、可自动验证的领域成为首批落地场景。<strong>法</strong>：选择反馈闭环短、结果可自动检验的场景切入，用演示案例反推产品能力边界。<strong>术</strong>：1）拆解演示案例的输入输出，复现关键环节验证可迁移性；2）优先接入有自动测试与版本回滚的工程流程；3）记录人工返工比例，作为是否扩大使用的判据。<strong>器</strong>：GPT‑Ada、游戏引擎与自动化测试工具链、版本控制系统。</p>
-<a class="source-link" href="https://openai.com/index/next-generation-game-development" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：同一代模型拆分为旗舰与轻量两档已成行业标配，本质是用<strong>产品分层</strong>覆盖不同价格敏感度的用户，把算力成本差异转化为定价差异。<strong>法</strong>：以能力梯度设计产品矩阵，用<strong>高低搭配</strong>同时守住高端口碑与大众市场，适用于所有边际成本随用量上升的服务。<strong>术</strong>：1. 明确两档模型的适用任务边界并写入内部规范；2. 在应用层做自动路由，按任务复杂度分流；3. 监控两档的实际成本占比，定期调整分流阈值。<strong>器</strong>：Claude Opus 5.6、Sonnet 5.6、模型路由中间件、用量监控看板。</p>
+<a class="source-link" href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.58s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>编码榜单成模型选型新标尺</h3>
-            <div class="meta">X：Cognition (@cognition) · 🔥 99 · 7小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> 芯片管制延伸至云端算力</h3>
+            <div class="meta">X：Rohan Paul (@rohanpaul_ai) · 🔥 97 · 13小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：编码能力正成为大模型竞争的核心战场，第三方基准测试正在取代厂商自评，成为<strong>模型选型的公共标尺</strong>。<strong>法</strong>：以独立基准的实测分数作为采购与集成决策依据，而非依赖厂商宣传口径，这一方法可迁移到任何技术选型场景。<strong>术</strong>：1. 将 FrontierCode 2.0 等榜单分数纳入模型评估清单，与延迟、成本并列；2. 在自有代码库上做小样本复现测试，验证榜单分数与真实任务的偏差；3. 建立季度复评机制，跟踪排名变化。<strong>器</strong>：FrontierCode 2.0 基准、Cognition 评测平台、Claude Opus 5.6。</p>
-<a class="source-link" href="https://x.com/cognition/status/2135099163721240932" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：算力正被当作战略资源纳入国家管制体系，出口管制的边界从硬件实体延伸到云端租用，说明<strong>算力主权化</strong>是不可逆的长期趋势。
+<strong>法</strong>：管制升级会倒逼被限制方加速自研与替代供应链建设，同时推动算力采购从单点硬件转向<strong>多云、多地域的冗余布局</strong>。
+<strong>术</strong>：梳理现有训练与推理负载对高端芯片的依赖度，评估云端租用条款的合规风险，提前准备国产或次优芯片的迁移方案。
+<strong>器</strong>：出口管制清单、云服务商合规条款、国产 AI 芯片、多云调度平台。</p>
+<a class="source-link" href="https://x.com/rohanpaul_ai/status/2135141246738022910" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
-      <div class="entry" data-cat="dev" style="animation-delay: 0.66s;">
+      <div class="entry" data-cat="other" style="animation-delay: 0.66s;">
         <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-2);"></div>
+          <div class="bullet" style="background: var(--tab-6);"></div>
           <div class="info">
-            <h3>参数化人体模型走向开放生态</h3>
-            <div class="meta">GitHub Trending · 🔥 98 · 11小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> 大模型厂商切入国产EDA</h3>
+            <div class="meta">公众号：MiniMax（稀宇科技） · 🔥 100 · 6小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：人体建模与感知栈正从封闭商业 SDK 转向<strong>开放生态</strong>，基础层开源、应用层变现的分工模式在 3D 与具身智能领域持续复制。<strong>法</strong>：以单一高价值模块（如头部模型）作为切入点开源，吸引开发者贡献数据与场景，再向完整栈和商业授权延伸，适用于所有平台型技术产品。<strong>术</strong>：1. 评估 GNM Head 的许可证条款与商用边界；2. 在自有管线中做一次集成验证，测算替换现有闭源方案的成本；3. 关注后续躯干、手部模块的发布节奏，提前规划接口。<strong>器</strong>：google/GNM 开源仓库、GNM Head 模型、配套感知栈。</p>
-<a class="source-link" href="https://github.com/google/GNM" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI 与工业软件的融合正从通用能力走向<strong>垂直工具链</strong>，大模型厂商通过绑定 EDA 这类高壁垒行业获取真实工程数据与场景入口。
+<strong>法</strong>：以战略合作而非自研的方式切入垂直行业，用模型能力换取行业数据与渠道，是技术公司进入重资产领域的<strong>低成本路径</strong>。
+<strong>术</strong>：明确合作中的模型接口与数据归属边界，选择 1-2 个具体设计环节做试点验证，量化设计周期与良率的改善幅度。
+<strong>器</strong>：MiniMax 大模型、华大九天等国产 EDA 工具、芯片设计流程平台。</p>
+<a class="source-link" href="https://mp.weixin.qq.com/s/L3OVsCe4ocYAH7yqVM5isg" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.74s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>模型聚合层成分发主通道</h3>
-            <div class="meta">X：OpenRouter (@OpenRouter) · 🔥 98 · 7小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> 编码基准榜首易主</h3>
+            <div class="meta">X：Cognition (@cognition) · 🔥 99 · 16小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：模型分发正从厂商直连转向<strong>聚合平台统一接入</strong>，OpenRouter 这类中间层正在成为开发者调用多模型的默认入口，议价权向聚合层转移。<strong>法</strong>：通过单一 API 网关接入多厂商模型，用统一计费与路由策略降低切换成本，这一方法适用于所有多供应商依赖的技术栈。<strong>术</strong>：1. 在 OpenRouter 上对比 Opus 5.6 与 Sonnet 5.6 的单价与延迟，按任务复杂度配置路由规则；2. 保留厂商直连作为备份通道，避免单点依赖；3. 监控聚合层的费率与限流政策变化。<strong>器</strong>：OpenRouter、Claude Opus 5.6、Claude Sonnet 5.6。</p>
-<a class="source-link" href="https://x.com/OpenRouter/status/2135106567611822242" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：编码能力正成为大模型竞争的核心标尺，<strong>基准排名</strong>的快速更替说明模型差距在缩小，竞争焦点转向工程可用性与成本效率。
+<strong>法</strong>：用第三方基准做初筛，再用自身真实代码库做<strong>小样本实测</strong>，避免被单一榜单排名误导选型决策。
+<strong>术</strong>：在 FrontierCode 2.0 之外补充内部仓库的通过率与返工率测试，记录单任务 token 成本与延迟，按任务类型分层选模型。
+<strong>器</strong>：Claude Opus 5.6、FrontierCode 2.0 基准、Cognition 评测工具、内部代码评测流水线。</p>
+<a class="source-link" href="https://x.com/cognition/status/2135099163721240932" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.82s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>研究基准成模型新战场</h3>
-            <div class="meta">X：Rohan Paul (@rohanpaul_ai) · 🔥 97 · 6小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> 能力越强，限制越紧</h3>
+            <div class="meta">Simon Willison 博客 · 🔥 98 · 12小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：模型能力评估正从公开刷榜转向<strong>未公开研究问题</strong>，真实科研场景的泛化能力成为新的分水岭。<strong>法</strong>：用封闭基准替代公开测试集，把评估权握在少数机构手中，形成难以被针对性优化的能力信号。<strong>术</strong>：
-- 关注基准的题目来源与污染控制方式，判断分数可信度
-- 将 76.6% 与人类专家基线对照，而非只看绝对值
-- 追踪同一基准的跨版本分数变化，识别真实进步
-<strong>器</strong>：未公开研究问题基准、Artificial Analysis 指数、模型评测平台。</p>
-<a class="source-link" href="https://x.com/rohanpaul_ai/status/2135115005796483278" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：模型能力提升与使用限制收紧同步发生，说明前沿厂商的竞争重心正从单纯堆能力转向<strong>能力与风险控制的平衡</strong>，这是长期趋势而非临时动作。
+<strong>法</strong>：能力越强的产品越需要配套<strong>分级权限与配额管理</strong>，用限制换取合规空间和商业定价权，适用于所有高风险技术产品。
+<strong>术</strong>：
+- 在版本升级前完成配额与限流策略的压测
+- 为关键业务预留多模型备份，避免单点限流
+- 记录调用日志，评估限制对成本与延迟的影响
+<strong>器</strong>：Claude Sonnet 5.6、Opus 5.6、API 配额与限流配置、多模型路由层。</p>
+<a class="source-link" href="https://simonwillison.net/2026/Dec/21/claude-5-6/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.9s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>智能指数与单任务成本双榜</h3>
-            <div class="meta">Artificial Analysis 完整文章（网页） · 🔥 96 · 昨天</div>
+            <h3><span class="badge-icon"> 🔄</span> AI 在专业任务上超越专家</h3>
+            <div class="meta">X：Rohan Paul (@rohanpaul_ai) · 🔥 96 · 14小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：模型竞争进入<strong>智能与成本双维度</strong>阶段，单任务成本成为与能力同等重要的决策变量。<strong>法</strong>：以单位任务成本而非 token 单价衡量性价比，把推理效率纳入采购与架构选型标准。<strong>术</strong>：
-- 用 Cost per Task 而非每百万 token 价格做横向对比
-- 按业务任务类型拆分成本，区分长链推理与短问答
-- 在同等智能指数下优先选成本低于一半的方案
-<strong>器</strong>：Artificial Analysis 智能指数、Cost per Task 指标、Claude Opus 5.6、Fable 5.2。</p>
-<a class="source-link" href="https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：模型在<strong>未公开数据</strong>的专业任务上超过人类专家，说明通用模型正从辅助工具变成专业领域的一线生产力，长期看专家价值会向问题定义与验证环节转移。
+<strong>法</strong>：用<strong>盲测加专家基线</strong>的方式验证模型能力，比公开榜单更能反映真实水平，适用于任何能力评估场景。
+<strong>术</strong>：
+- 建立内部未公开的评测集，避免数据污染
+- 设置人类专家基线，量化模型与专家的差距
+- 把模型输出接入人工复核流程，控制错误成本
+<strong>器</strong>：Claude Opus 5.6、RNA 设计任务评测集、内部盲测平台。</p>
+<a class="source-link" href="https://x.com/rohanpaul_ai/status/2135128172245246350" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.98s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>个人智能体走向互联协作</h3>
-            <div class="meta">Meta：Newsroom · AI（RSS） · 🔥 96 · 7小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> 个人智能体走向互联协作</h3>
+            <div class="meta">Meta：Newsroom · AI（RSS） · 🔥 96 · 16小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：智能体正从单机助手演化为<strong>可互相协作的网络节点</strong>，个人代理之间的协议与身份成为新基础设施。<strong>法</strong>：先建个人智能体的能力边界与授权规则，再接入协作网络，用可控权限换取跨代理任务分发。<strong>术</strong>：
-- 明确 Muse 智能体可共享的数据与可执行动作范围
-- 设计跨代理任务的委托与回执机制，保留审计记录
-- 优先在低风险任务上验证协作收益，再扩展场景
-<strong>器</strong>：Meta Muse Network、个人 Muse 智能体、代理间协作协议。</p>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：个人智能体从单机工具走向<strong>多智能体协作网络</strong>，本质是把用户关系链变成智能体之间的通信层，长期看平台竞争会集中在协议与身份体系上。
+<strong>法</strong>：先建立<strong>智能体间的通信协议与身份授权</strong>，再开放协作场景，用网络效应锁定用户，适用于所有平台型产品。
+<strong>术</strong>：
+- 明确智能体可共享的数据边界与授权粒度
+- 设计跨智能体任务的分工与结果校验机制
+- 优先在低风险场景试点协作，再逐步放开
+<strong>器</strong>：Meta Muse Network、个人 Muse 智能体、身份授权与消息协议。</p>
 <a class="source-link" href="https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 1.06s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>安全模型成AI竞争新战场</h3>
+            <h3><span class="badge-icon"> 🔄</span> 安全模型走向专用化</h3>
             <div class="meta">OpenAI 官网动态 · 🔥 95 · 昨天</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI厂商正从通用能力竞赛转向垂直场景的深度渗透，网络安全因其高价值、强付费意愿成为模型商业化的优先突破口。<strong>法</strong>：以专用模型切入高门槛行业，通过扩大访问权限绑定企业客户，形成数据与场景的双重壁垒。<strong>术</strong>：评估自身安全场景与Cyber模型的适配度；在Daybreak访问窗口期内完成集成测试；建立模型输出的人工复核机制。<strong>器</strong>：GPT-6.2 Cyber、Daybreak平台、企业SIEM与SOAR系统。</p>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI 能力正从通用对话转向<strong>垂直领域专用模型</strong>，安全攻防成为最先被独立产品化的高价值场景，模型即安全基础设施。
+<strong>法</strong>：把通用能力封装成<strong>行业专用模型</strong>，用访问权限分层控制商业化节奏，先锁定高敏感客户再逐步放开。
+<strong>术</strong>：
+- 在受控环境中接入 Daybreak 类访问，先跑红队测试再上生产
+- 建立模型输出审计日志，明确误报与漏报的处置流程
+- 评估自建检测与调用外部模型的成本差
+<strong>器</strong>：GPT-6.2 Cyber、Daybreak 访问通道、SIEM 与漏洞扫描平台。</p>
 <a class="source-link" href="https://openai.com/index/introducing-gpt-6-2-cyber" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
-      <div class="entry" data-cat="sec" style="animation-delay: 1.1400000000000001s;">
-        <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-3);"></div>
-          <div class="info">
-            <h3>模型能力边界暴露工程短板</h3>
-            <div class="meta">Hacker News · 🔥 97 · 3小时前</div>
-          </div>
-          <div class="expand-icon">▼</div>
-        </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：大模型在复杂工程任务上的能力天花板仍然存在，tokenizer这类底层实现暴露的是<strong>训练数据分布与真实工程需求之间的结构性错配</strong>。<strong>法</strong>：将模型定位为辅助工具而非替代方案，对底层系统开发保留人工主导权，用基准测试而非宣传口径评估能力。<strong>术</strong>：在引入模型前用自有任务集做回归测试；对tokenizer、编译器类底层任务设置人工兜底；记录失败案例反哺选型决策。<strong>器</strong>：Opus 5.6、自建评测集、开源tokenizer库（如SentencePiece）。</p>
-<a class="source-link" href="https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
-      </div>
-      <div class="entry" data-cat="ai" style="animation-delay: 1.2200000000000002s;">
+      <div class="entry" data-cat="ai" style="animation-delay: 1.1400000000000001s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>AI IDE零点击漏洞敲响警钟</h3>
-            <div class="meta">Hacker News：AI 热帖 · 🔥 100 · 12小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> 对话直出可打印实物</h3>
+            <div class="meta">Claude：Blog（网页） · 🔥 95 · 昨天</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI工具链的<strong>攻击面随自动化程度同步扩大</strong>，打开文件夹即触发RCE意味着信任边界已从代码执行延伸到文件解析层。<strong>法</strong>：将AI IDE视为不可信输入源，在隔离环境中处理外部项目，对自动化工具实施最小权限原则。<strong>术</strong>：立即核查Cursor等IDE版本并打补丁；在容器或虚拟机中打开未知仓库；禁用自动索引与自动执行功能；对团队开发环境做一次攻击面盘点。<strong>器</strong>：Pluto Security报告、Docker/VM隔离环境、Cursor、VS Code安全策略配置。</p>
-<a class="source-link" href="https://pluto.security/blog/ai-ides-zero-click-rce/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：生成式 AI 的边界正从数字内容扩展到<strong>物理制造</strong>，设计环节的门槛被压缩到一次对话，制造能力成为新的分发入口。
+<strong>法</strong>：把复杂专业软件的操作链压缩为<strong>自然语言到可执行文件</strong>的单步转化，用输出物可验证性建立信任。
+<strong>术</strong>：
+- 先用简单结构件验证尺寸公差与打印适配性
+- 把生成模型导出为 STL/STEP 后做壁厚与支撑检查
+- 记录提示词与成品对应关系，沉淀可复用模板
+<strong>器</strong>：Claude 3D Builds、切片软件、桌面级 3D 打印机。</p>
+<a class="source-link" href="https://claude.com/blog/claude-3d-builds" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+      <div class="entry" data-cat="dev" style="animation-delay: 1.2200000000000002s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-2);"></div>
+          <div class="info">
+            <h3><span class="badge-icon"> 🔄</span> 开源人体模型生态起步</h3>
+            <div class="meta">GitHub Trending · 🔥 85 · 20小时前</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：具身智能与数字人需要<strong>标准化的人体参数模型</strong>作为公共底座，开源生态正在抢占这一层基础设施的定义权。
+<strong>法</strong>：以<strong>开放参数化模型加感知栈</strong>的组合切入，先做单点部件（头部）建立社区，再横向扩展全身与动作。
+<strong>术</strong>：
+- 拉取 GNM Head 跑通参数化变形与渲染管线
+- 评估与现有动捕、人脸重建数据的兼容性
+- 在自有场景中测试感知栈的精度与延迟
+<strong>器</strong>：google/GNM、参数化人体模型库、开源渲染与感知框架。</p>
+<a class="source-link" href="https://github.com/google/GNM" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
     </div>
     <div class="footer">
-      <span>Generated by AI Hot Monitor v2 · DeepSeek · 11:02:11</span>
+      <span>Generated by AI Hot Monitor v2 · DeepSeek · 20:01:55</span>
       <span class="badge">💡 点击条目展开深度解读</span>
     </div>
   </div>
