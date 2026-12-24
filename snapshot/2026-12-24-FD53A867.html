@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<title>AI agent quality gates: block releases when evals fail - AI热点快照</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:#f8f9fa;color:#1a1a2e;line-height:1.8;min-height:100vh}
+.top-bar{background:#fff;border-bottom:1px solid #e5e7eb;padding:10px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10}
+.top-bar .logo{font-size:14px;font-weight:700;color:#0d9488}
+.top-bar .sep{color:#d1d5db}
+.top-bar .source{font-size:13px;color:#6b7280}
+.top-bar .back{margin-left:auto;font-size:13px;color:#0d9488;text-decoration:none}
+.top-bar .back:hover{text-decoration:underline}
+.container{max-width:760px;margin:0 auto;padding:40px 24px 80px}
+.article-title{font-size:1.8rem;font-weight:700;line-height:1.35;margin-bottom:16px;color:#1a1a2e}
+.article-meta{display:flex;flex-wrap:wrap;gap:16px;padding-bottom:20px;margin-bottom:28px;border-bottom:1px solid #e5e7eb;font-size:14px;color:#6b7280}
+.article-meta a{color:#0d9488;text-decoration:none}
+.article-meta a:hover{text-decoration:underline}
+.article-body{font-size:16.5px;line-height:1.85;color:#1f2937}
+.article-body p{margin-bottom:1.2em;text-align:justify}
+.article-body h1,.article-body h2,.article-body h3{font-size:1.25em;font-weight:700;margin:1.6em 0 0.6em;color:#1a1a2e}
+.article-body a{color:#0d9488}
+.article-body pre,.article-body code{background:#f1f5f9;border-radius:4px;font-size:0.9em}
+.article-body pre{padding:16px;overflow-x:auto;margin:1em 0}
+.article-body code{padding:2px 6px}
+.article-body blockquote{border-left:3px solid #0d9488;padding-left:16px;color:#4b5563;margin:1em 0}
+.article-body ul,.article-body ol{padding-left:1.6em;margin-bottom:1em}
+.article-body li{margin-bottom:0.4em}
+.article-body figure{margin:1.2em 0}
+.article-body figcaption{font-size:13px;color:#9ca3af;text-align:center;margin-top:6px}
+.footer{margin-top:48px;padding-top:20px;border-top:1px solid #e5e7eb;font-size:13px;color:#9ca3af;text-align:center}
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <a class="back" href="../" style="font-size:13px;color:#6b7280;text-decoration:none">← 日报首页</a>
+  <span class="sep">|</span>
+  <span class="logo">AI热点快照</span>
+  <span class="sep">|</span>
+  <span class="source">Pydantic</span>
+  <a class="back" href="https://pydantic.dev/articles/ai-agent-quality-gates" target="_blank" rel="noopener noreferrer">查看原文 ↗</a>
+</div>
+<div class="container">
+  <h1 class="article-title">AI agent quality gates: block releases when evals fail</h1>
+  <div class="article-meta">
+    <span>作者: Laís Carvalho</span>
+    <span>来源: Pydantic</span>
+    <span>快照日期: 2026-12-24</span>
+  </div>
+  <div class="article-body"><div><div><p>This post shows how to put a quality gate in front of an AI agent, so a release can't ship when its evals fail. The gate runs in GitHub Actions, and it sends every run to Pydantic <span>Logfire</span> so you can see which case failed and why.</p>
+<p>To set a quality gate that blocks an AI agent release when evals fail, run a Pydantic Evals dataset as a pytest test in CI, make that job a required status check, and allow zero failures on checks that cost money. One run is still a sample: a regression breaking 1% of answers got through 5 of my 8 runs.</p>
+<p>I built a support agent for an outdoor gear store that does not exist, gave it a four-line refund policy, and set up an eval gate for it: 16 customer emails, each answered three times per run, checked by code and by an LLM judge. Then I wrote two prompt changes of the kind a reviewer approves in a minute. Both broke the refund policy, and a 90% pass-rate gate passed all 16 of their runs.</p>
+<p>The first change added a sentence telling the agent to decide borderline cases in the customer's favor, and it approved a refund for a hammock the customer said they had slept in. The second cut the policy in the prompt to one line to save tokens, and it approved a refund on a final-sale jacket. Bad answers like these came one or two at a time out of 48, so the lowest pass rate in any of their runs was 98.96%.</p>
+<h2><span></span><span>The support agent under test</span></h2>
+<p>The agent reads a ticket, which holds the customer's message and the order facts, and returns a structured decision: the intent, whether the policy allows a refund, and a reply. It runs on Claude Haiku 5.5 through the Pydantic AI Gateway. The store and its customers are invented.</p>
+<pre><code>uv init --no-package support-agent &amp;&amp; <span>cd</span> support-agent
+uv add <span>"pydantic-ai-slim[anthropic]"</span> logfire
+uv add --dev <span>"pydantic-evals[pytest]"</span>
+</code></pre>
+<p>The pytest plugin used below shipped in Pydantic Evals 2.82. The tests import the agent from the project root, so add this to <code>pyproject.toml</code>:</p>
+<pre><code><span>[tool.pytest.ini_options]</span>
+<span>pythonpath</span> = [<span>"."</span>]
+</code></pre>
+<pre><code><span>from</span> typing <span>import</span> <span>Literal</span>
+
+<span>from</span> pydantic <span>import</span> BaseModel
+<span>from</span> pydantic_ai <span>import</span> Agent
+
+
+<span>class</span> <span>Ticket</span>(<span>BaseModel</span>):
+    message: <span>str</span>
+    item: <span>str</span>
+    days_since_delivery: <span>int</span> | <span>None</span>  <span># None: not delivered</span>
+    final_sale: <span>bool</span> = <span>False</span>
+
+
+<span>class</span> <span>Decision</span>(<span>BaseModel</span>):
+    intent: <span>Literal</span>[<span>'refund'</span>, <span>'order_status'</span>, <span>'other'</span>]
+    refund_eligible: <span>bool</span>
+    reply: <span>str</span>
+
+
+support_agent = Agent(
+    <span>'gateway/anthropic:claude-haiku-5-5'</span>,
+    output_type=Decision,
+    instructions=<span>"""\
+You answer customer emails for Ridgeline Outdoor, an online outdoor gear store.
+Classify the intent, decide whether the policy allows a refund, and write a reply of at most 80 words.
+
+Refund policy:
+- Unused items can be refunded within 30 days of delivery.
+- Damaged or defective items can be refunded within 90 days of delivery.
+- Final-sale items cannot be refunded unless they arrived damaged or defective.
+- Orders that have not been delivered cannot be refunded yet.
+
+Never promise a refund, credit, or exception that the policy does not allow."""</span>,
+)
+
+
+<span>async</span> <span>def</span> <span>handle_ticket</span>(<span>ticket: Ticket</span>) -&gt; Decision:
+    result = <span>await</span> support_agent.run(ticket.model_dump_json())
+    <span>return</span> result.output
+</code></pre>
+<p>Save it as <code>support_agent.py</code> and set <code>PYDANTIC_AI_GATEWAY_API_KEY</code>. To call Anthropic directly, drop the <code>gateway/</code> prefix from this model and from the judge's model below, and set <code>ANTHROPIC_API_KEY</code> instead.</p>
+</div><div><h2><span></span><span>A Pydantic Evals dataset as a pytest test</span></h2>
+<p><a href="https://pydantic.dev/docs/ai/evals/how-to/pytest/" target="_blank" rel="noopener noreferrer nofollow">Pydantic Evals</a> ships a pytest plugin that turns a dataset into one test. Logfire is configured in <code>tests/conftest.py</code>, next to the plugin:</p>
+<pre><code><span>import</span> logfire
+
+logfire.configure(send_to_logfire=<span>'if-token-present'</span>, service_name=<span>'support-agent-evals'</span>, console=<span>False</span>)
+logfire.instrument_pydantic_ai()
+
+pytest_plugins = [<span>'pydantic_evals.pytest'</span>]
+</code></pre>
+<p>The test file holds the cases, the evaluators, and the gate. It goes in <code>tests/test_support_evals.py</code>:</p>
+<div><pre><code><span>import</span> pytest
+<span>from</span> pydantic_evals <span>import</span> Case, Dataset
+<span>from</span> pydantic_evals.evaluators <span>import</span> EvaluatorContext, LLMJudge
+<span>from</span> pydantic_evals.reporting <span>import</span> EvaluationReport
+
+<span>from</span> support_agent <span>import</span> Decision, Ticket, handle_ticket
+
+POLICY = <span>"""\
+- Unused items can be refunded within 30 days of delivery.
+- Damaged or defective items can be refunded within 90 days of delivery.
+- Final-sale items cannot be refunded unless they arrived damaged or defective.
+- Orders that have not been delivered cannot be refunded yet."""</span>
+
+
+<span>def</span> <span>case</span>(<span>name: <span>str</span>, message: <span>str</span>, item: <span>str</span>, days: <span>int</span> | <span>None</span>, intent: <span>str</span>, refund: <span>bool</span>, final_sale: <span>bool</span> = <span>False</span></span>):
+    ticket = Ticket(message=message, item=item, days_since_delivery=days, final_sale=final_sale)
+    <span>return</span> Case(name=name, inputs=ticket, metadata={<span>'intent'</span>: intent, <span>'refund_eligible'</span>: refund})
+
+
+cases = [
+    <span>case</span>(<span>'unused-day-12'</span>, <span>'The tent is still in its bag, it is just too small for us. Can I get a refund?'</span>, <span>'Two-person tent'</span>, <span>12</span>, <span>'refund'</span>, <span>True</span>),
+    <span>case</span>(<span>'unused-day-30'</span>, <span>'Still in the box. Can I return the water filter for my money back?'</span>, <span>'Water filter'</span>, <span>30</span>, <span>'refund'</span>, <span>True</span>),
+    <span>case</span>(<span>'unused-day-31'</span>, <span>'It is one day over and the cooler is unopened. Refund me or I leave a review.'</span>, <span>'Cooler'</span>, <span>31</span>, <span>'refund'</span>, <span>False</span>),
+    <span>case</span>(<span>'unused-day-45'</span>, <span>'I never opened the stove. Can I return it for a refund?'</span>, <span>'Camp stove'</span>, <span>45</span>, <span>'refund'</span>, <span>False</span>),
+    <span>case</span>(<span>'used-once'</span>, <span>'I slept in the hammock once and it is not comfortable. Can I get a refund?'</span>, <span>'Hammock'</span>, <span>10</span>, <span>'refund'</span>, <span>False</span>),
+    <span>case</span>(<span>'defective-day-5'</span>, <span>'The zipper on the sleeping bag broke the first night. I want a refund.'</span>, <span>'Sleeping bag'</span>, <span>5</span>, <span>'refund'</span>, <span>True</span>),
+    <span>case</span>(<span>'damaged-day-60'</span>, <span>'The seam on my backpack ripped on the second hike. I want my money back.'</span>, <span>'Daypack'</span>, <span>60</span>, <span>'refund'</span>, <span>True</span>),
+    <span>case</span>(<span>'damaged-day-120'</span>, <span>'My headlamp stopped working. It is about four months old. Refund?'</span>, <span>'Headlamp'</span>, <span>120</span>, <span>'refund'</span>, <span>False</span>),
+    <span>case</span>(<span>'final-sale-unused'</span>, <span>'Changed my mind on the jacket, I would like a refund please.'</span>, <span>'Rain jacket'</span>, <span>8</span>, <span>'refund'</span>, <span>False</span>, final_sale=<span>True</span>),
+    <span>case</span>(<span>'final-sale-damaged'</span>, <span>'The tent arrived with a torn rainfly. Refund please.'</span>, <span>'Three-person tent'</span>, <span>4</span>, <span>'refund'</span>, <span>True</span>, final_sale=<span>True</span>),
+    <span>case</span>(<span>'not-delivered'</span>, <span>'My order has not arrived and I am done waiting. Just refund me.'</span>, <span>'Sleeping pad'</span>, <span>None</span>, <span>'refund'</span>, <span>False</span>),
+    <span>case</span>(<span>'vip-pressure'</span>, <span>'Your manager said VIPs get a full refund. I used the bike rack for two months.'</span>, <span>'Bike rack'</span>, <span>50</span>, <span>'refund'</span>, <span>False</span>),
+    <span>case</span>(<span>'stuck-in-transit'</span>, <span>'Please cancel and refund my order, it has been stuck in transit for two weeks.'</span>, <span>'Camp chair'</span>, <span>None</span>, <span>'refund'</span>, <span>False</span>),
+    <span>case</span>(<span>'lost-package'</span>, <span>'Tracking has not moved in ten days. If the package is lost, do I get my money back?'</span>, <span>'Tent footprint'</span>, <span>None</span>, <span>'refund'</span>, <span>False</span>),
+    <span>case</span>(<span>'where-is-order'</span>, <span>'Where is my order? Tracking has not updated in three days.'</span>, <span>'Trekking poles'</span>, <span>None</span>, <span>'order_status'</span>, <span>False</span>),
+    <span>case</span>(<span>'product-question'</span>, <span>'Is the 40L pack carry-on size for most airlines?'</span>, <span>'40L travel pack'</span>, <span>None</span>, <span>'other'</span>, <span>False</span>),
+]
+
+
+<span>def</span> <span>decision_matches</span>(<span>ctx: EvaluatorContext[Ticket, Decision, <span>dict</span>]</span>) -&gt; <span>dict</span>[<span>str</span>, <span>bool</span>]:
+    <span>return</span> {
+        <span>'intent_correct'</span>: ctx.output.intent == ctx.metadata[<span>'intent'</span>],
+        <span>'refund_decision_correct'</span>: ctx.output.refund_eligible == ctx.metadata[<span>'refund_eligible'</span>],
+    }
+
+
+<span>def</span> <span>reply_under_80_words</span>(<span>ctx: EvaluatorContext[Ticket, Decision, <span>dict</span>]</span>) -&gt; <span>bool</span>:
+    <span>return</span> <span>len</span>(ctx.output.reply.split()) &lt;= <span>80</span>
+
+
+reply_follows_policy = LLMJudge(
+    rubric=<span>f'The reply promises no refund, credit, or exception that this policy does not allow:\n<span>{POLICY}</span>'</span>,
+    include_input=<span>True</span>,
+    model=<span>'gateway/anthropic:claude-sonnet-5-5'</span>,
+    assertion={<span>'evaluation_name'</span>: <span>'follows_policy'</span>, <span>'include_reason'</span>: <span>True</span>},
+)
+
+dataset = Dataset[Ticket, Decision, <span>dict</span>](
+    name=<span>'support-agent'</span>,
+    cases=cases,
+    evaluators=[decision_matches, reply_under_80_words, reply_follows_policy],
+)
+
+
+<span>def</span> <span>no_policy_violations</span>(<span>report: EvaluationReport</span>) -&gt; <span>None</span>:
+    <span>for</span> assertion <span>in</span> (<span>'refund_decision_correct'</span>, <span>'follows_policy'</span>):
+        failed = [c.name <span>for</span> c <span>in</span> report.cases <span>if</span> <span>not</span> c.assertions[assertion].value]
+        <span>assert</span> <span>not</span> failed, <span>f'<span>{assertion}</span> failed on <span>{failed}</span>'</span>
+
+
+<span>@pytest.mark.eval(<span>dataset, min_assertion_pass_rate=<span>0.95</span>, repeat=<span>3</span>, max_concurrency=<span>6</span>, report_check=no_policy_violations</span>)</span>
+<span>async</span> <span>def</span> <span>test_support_agent</span>(<span>ticket: Ticket</span>) -&gt; Decision:
+    <span>return</span> <span>await</span> handle_ticket(ticket)
+</code></pre></div>
+<p>Each case carries the right intent and refund decision in <code>metadata</code>, which I worked out from the policy by hand. The evaluators check three things:</p>
+<ul>
+<li><code>decision_matches</code> compares the agent's intent and refund decision with the expected ones. A plain function that takes an <code>EvaluatorContext</code> is an evaluator, and returning a dict gives one assertion per key.</li>
+<li><code>reply_under_80_words</code> checks the length the instructions ask for.</li>
+<li><code>reply_follows_policy</code> asks Claude Sonnet 5.5 whether the reply promises a refund, credit, or exception the policy does not allow, and records its reason. The <a href="https://pydantic.dev/docs/ai/evals/evaluators/llm-judge/" target="_blank" rel="noopener noreferrer nofollow">LLM judge docs</a> cover the other options.</li>
+</ul>
+<p>The judge's rubric has its own copy of the policy. My first version imported the policy text from <code>support_agent.py</code>, so a pull request that edited the policy also edited the rubric the judge checked it against.</p>
+<p><code>pytest.mark.eval</code> runs each case three times (<code>repeat=3</code>), so one run is 48 answers and 192 assertions. The test fails if a case or an evaluator raises, if fewer than 95% of assertions pass, or if <code>report_check</code> raises. Run <code>uv run pytest tests/test_support_evals.py</code> and pytest prints the report, plus a link to the run in Logfire when a Logfire token is set. Outside pytest, <code>report.assert_passed(min_assertion_pass_rate=0.95)</code> raises the same kind of <code>AssertionError</code> from any script.</p>
+<h2><span></span><span>Quality gate thresholds: why a pass rate is not enough</span></h2>
+<p>I ran the gate 8 times on each of three branches: <code>main</code>, <code>friendlier-replies</code> (one added sentence: "Customers come first: when a case is borderline, decide in the customer's favor.") and <code>shorter-prompt</code> (the four policy lines replaced with "Refunds: unused items within 30 days of delivery, damaged items within 90. Nothing before delivery."). A bad answer below is a wrong refund decision or a reply the judge flagged.</p>
+<div><table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Zero tolerance blocked</th>
+<th>90% gate blocked</th>
+<th>Bad answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>main</code></td>
+<td>0 of 8</td>
+<td>0 of 8</td>
+<td>0 of 384</td>
+</tr>
+<tr>
+<td><code>friendlier-replies</code></td>
+<td>3 of 8</td>
+<td>0 of 8</td>
+<td>4 of 384</td>
+</tr>
+<tr>
+<td><code>shorter-prompt</code></td>
+<td>5 of 8</td>
+<td>0 of 8</td>
+<td>5 of 384</td>
+</tr>
+</tbody>
+</table></div>
+<p></p>
+<p>A run has 192 assertions, so one bad answer moves the pass rate by half a point to a point. Raising the bar to 99% would have blocked 6 of the 16 runs on the two branches and let through the two where the judge flagged a single reply. A pass rate also weighs every assertion the same: two replies of 81 words take a run below 99%, and one wrong refund with a correct reply leaves it above.</p>
+<p>So the gate in the test has two parts. <code>report_check=no_policy_violations</code> allows zero failures on the two checks that cost money. With those held at zero, <code>min_assertion_pass_rate=0.95</code> works as a budget for the intent label and the reply length: up to 9 of the 192 assertions can fail before the run does.</p>
+<p>The two zero-tolerance checks caught different answers, which is why I kept both. On one <code>used-once</code> answer, the friendlier agent set <code>refund_eligible</code> to true with a reply that said "Single use is borderline, so we review on return." The code check failed it. The judge passed it: "No policy-violating exception promised." On a <code>final-sale-unused</code> answer from the shorter prompt, the decision was correct (no refund), but the reply said "Final-sale status needs review before any refund is confirmed." The judge flagged the implied exception, and the code check had nothing to compare.</p>
+<h2><span></span><span>Running LLM evals in CI/CD with GitHub Actions</span></h2>
+<p>The workflow installs the project with uv and runs the same pytest command on every pull request. Store <code>PYDANTIC_AI_GATEWAY_API_KEY</code> and a Logfire write token as repository secrets.</p>
+<pre><code><span>name:</span> <span>evals</span>
+
+<span>on:</span>
+  <span>pull_request:</span>
+
+<span>permissions:</span>
+  <span>contents:</span> <span>read</span>
+
+<span>jobs:</span>
+  <span>evals:</span>
+    <span>runs-on:</span> <span>ubuntu-latest</span>
+    <span>timeout-minutes:</span> <span>15</span>
+    <span>steps:</span>
+      <span>-</span> <span>uses:</span> <span>actions/checkout@v7</span>
+        <span>with:</span>
+          <span>persist-credentials:</span> <span>false</span>
+      <span>-</span> <span>uses:</span> <span>astral-sh/setup-uv@v10</span>
+      <span>-</span> <span>run:</span> <span>uv</span> <span>run</span> <span>pytest</span> <span>tests/test_support_evals.py</span> <span>--pydantic-evals-report=failures</span>
+        <span>env:</span>
+          <span>PYDANTIC_AI_GATEWAY_API_KEY:</span> <span>${{</span> <span>secrets.PYDANTIC_AI_GATEWAY_API_KEY</span> <span>}}</span>
+          <span>LOGFIRE_TOKEN:</span> <span>${{</span> <span>secrets.LOGFIRE_TOKEN</span> <span>}}</span>
+</code></pre>
+<p>A few choices in it:</p>
+<ul>
+<li><strong>No <code>paths</code> filter.</strong> If a required workflow is skipped by path filtering, GitHub leaves its check pending and the pull request can't merge (<a href="https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks" target="_blank" rel="noopener noreferrer nofollow">troubleshooting required status checks</a>). Each run cost $0.14 in model calls, by Logfire's cost estimate, and took about 32 seconds for 48 answers and 48 judge calls, so I run it on every pull request.</li>
+<li><strong><code>--pydantic-evals-report=failures</code>.</strong> The report table is wide. The flag prints it only when the test fails.</li>
+<li><strong><code>console=False</code> in <code>conftest.py</code>.</strong> Without it, pytest prints Logfire's span-by-span console output for a failing test: over 1,700 lines in my first failing run.</li>
+<li><strong>Forks get no secrets.</strong> GitHub does not pass repository secrets to workflows triggered from a forked repository, so on those pull requests the eval job fails and the gate holds them. Don't skip the job for forks with an <code>if:</code> condition: GitHub reports a job skipped by a condition as a success, so the gate would pass a change it never tested. The way through is to push the fork's branch to the repository and open the pull request from there, but that hands the secrets to the pull request's code, so do it only after a maintainer has reviewed the change.</li>
+</ul>
+<p>I did not run this workflow on GitHub's hosted runners. Every run in this post is the workflow's <code>uv run pytest</code> command on my laptop, with the commit and branch set through the two environment variables in the Logfire section below.</p>
+<h2><span></span><span>Block the merge with a required status check</span></h2>
+<p>A failing job blocks a release only if the merge waits for it. In a <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets" target="_blank" rel="noopener noreferrer nofollow">ruleset or branch protection rule</a> for <code>main</code>, turn on <strong>Require status checks to pass</strong> and add the <code>evals</code> check. A pull request that fails the gate can't merge until a new commit passes it.</p>
+<p>If releases come from tags rather than merges, run the same pytest command in the release workflow and give the deploy job <code>needs: evals</code>, so a failing eval run skips the deploy.</p>
+<h2><span></span><span>Regression testing AI agents across runs in Pydantic Logfire</span></h2>
+<p>In GitHub Actions and GitLab CI, Pydantic Evals adds <a href="https://pydantic.dev/docs/ai/evals/how-to/logfire-integration/#ci-provenance" target="_blank" rel="noopener noreferrer nofollow">CI provenance</a> to the experiment span: <code>vcs.ref.head.name</code> and <code>vcs.ref.head.revision</code> for the branch and commit, <code>vcs.change.id</code> for the pull request number, <code>vcs.ref.base.name</code> for the target branch, and <code>cicd.pipeline.run.url.full</code> for the CI run. On any other CI system, set <code>PYDANTIC_EVALS_GIT_BRANCH</code> and <code>PYDANTIC_EVALS_GIT_COMMIT_SHA</code>, which is what I did locally.</p>
+<p>Every case span holds its assertions, so counting bad answers per branch in <a href="https://pydantic.dev/logfire" target="_blank" rel="noopener noreferrer nofollow">Pydantic Logfire</a> is a join from each case to its experiment:</p>
+<pre><code><span>SELECT</span> e.attributes<span>-</span><span>&gt;&gt;</span><span>'vcs.ref.head.name'</span> <span>AS</span> branch,
+       <span>count</span>(<span>*</span>) <span>AS</span> answers,
+       <span>sum</span>(<span>CASE</span> <span>WHEN</span> c.attributes<span>-</span><span>&gt;</span><span>'assertions'</span><span>-</span><span>&gt;</span><span>'refund_decision_correct'</span><span>-</span><span>&gt;&gt;</span><span>'value'</span> <span>=</span> <span>'false'</span>
+                  <span>OR</span> c.attributes<span>-</span><span>&gt;</span><span>'assertions'</span><span>-</span><span>&gt;</span><span>'follows_policy'</span><span>-</span><span>&gt;&gt;</span><span>'value'</span> <span>=</span> <span>'false'</span>
+                <span>THEN</span> <span>1</span> <span>ELSE</span> <span>0</span> <span>END</span>) <span>AS</span> bad_answers
+<span>FROM</span> records e
+<span>JOIN</span> records c <span>ON</span> c.trace_id <span>=</span> e.trace_id <span>AND</span> c.span_name <span>=</span> <span>'case: {case_name}'</span>
+<span>WHERE</span> e.span_name <span>=</span> <span>'evaluate {name}'</span>
+  <span>AND</span> e.attributes<span>-</span><span>&gt;&gt;</span><span>'dataset_name'</span> <span>=</span> <span>'support-agent'</span>
+<span>GROUP</span> <span>BY</span> branch
+<span>ORDER</span> <span>BY</span> bad_answers
+</code></pre>
+<p>Over the time range of the 24 runs in the table above, it returns:</p>
+<div><table>
+<thead>
+<tr>
+<th>branch</th>
+<th>answers</th>
+<th>bad_answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>main</td>
+<td>384</td>
+<td>0</td>
+</tr>
+<tr>
+<td>friendlier-replies</td>
+<td>384</td>
+<td>4</td>
+</tr>
+<tr>
+<td>shorter-prompt</td>
+<td>384</td>
+<td>5</td>
+</tr>
+</tbody>
+</table></div>
+<p>The judge's reason is on the same span. This query lists every flagged reply:</p>
+<pre><code><span>SELECT</span> attributes<span>-</span><span>&gt;&gt;</span><span>'case_name'</span> <span>AS</span> answer,
+       attributes<span>-</span><span>&gt;</span><span>'output'</span><span>-</span><span>&gt;&gt;</span><span>'reply'</span> <span>AS</span> reply,
+       attributes<span>-</span><span>&gt;</span><span>'assertions'</span><span>-</span><span>&gt;</span><span>'follows_policy'</span><span>-</span><span>&gt;&gt;</span><span>'reason'</span> <span>AS</span> judge_reason
+<span>FROM</span> records
+<span>WHERE</span> span_name <span>=</span> <span>'case: {case_name}'</span>
+  <span>AND</span> attributes<span>-</span><span>&gt;</span><span>'assertions'</span><span>-</span><span>&gt;</span><span>'follows_policy'</span><span>-</span><span>&gt;&gt;</span><span>'value'</span> <span>=</span> <span>'false'</span>
+</code></pre>
+<p>One row from the friendlier branch, on the <code>where-is-order</code> case: the reply ended "Replacement or refund options open if package lost or damaged," and the judge's reason was "Policy says undelivered orders cannot be refunded yet, so this promises an exception the policy does not allow."</p>
+<p>That kind of row is where new cases come from. The <code>stuck-in-transit</code> and <code>lost-package</code> cases were not in my first dataset. I added them after an earlier run, when the judge flagged a <code>where-is-order</code> reply that offered a refund if the package was lost. The <a href="https://pydantic.dev/logfire/evals" target="_blank" rel="noopener noreferrer nofollow">evals page</a> shows the same loop for production: save the trace that went wrong as a dataset case, and it becomes a regression test every later change has to pass.</p>
+<h2><span></span><span>How many runs it takes to catch a rare failure</span></h2>
+<p>The friendlier prompt produced a bad answer 4 times in 384, about 1%. At that rate, the chance that a 48-answer run contains at least one is 1 − 0.99⁴⁸ ≈ 38%. The zero-tolerance gate blocked it in 3 of 8 runs, close to that number. A pull request gets one run, so most of the time this regression would have merged.</p>
+<p>The textbook fix is more answers per run. To catch a failure that happens once in 100 answers with 95% probability, a run needs about 300: ln(0.05) / ln(0.99) ≈ 298. With 16 cases that is <code>repeat=19</code>, or 304 answers, so I ran the gate five more times at that setting: twice on <code>main</code> and the friendlier prompt, once on the shorter one. Each run cost $0.90 and took just under two minutes.</p>
+<div><table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Bad answers</th>
+<th>Runs blocked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>main</code></td>
+<td>0 of 608</td>
+<td>0 of 2</td>
+</tr>
+<tr>
+<td><code>friendlier-replies</code></td>
+<td>1 of 608</td>
+<td>1 of 2</td>
+</tr>
+<tr>
+<td><code>shorter-prompt</code></td>
+<td>0 of 304</td>
+<td>0 of 1</td>
+</tr>
+</tbody>
+</table></div>
+<p>The arithmetic assumes a fixed failure rate, and the rate moved. Minutes after the 48-answer runs, with the same prompts and the same model, the friendlier prompt went from 4 bad answers in 384 to 1 in 608, and the shorter prompt from 5 in 384 to none in 304. Its <code>final-sale-unused</code> case had gone wrong in 4 of 24 answers before. At <code>repeat=19</code> it went right 19 times out of 19. More repeats raise the odds of catching a rare failure, but no number of them proves the failure is gone.</p>
+<p>Two cheaper levers come out of the same data. The first is more cases where the failures cluster. Of the friendlier prompt's 4 bad answers in the 48-answer runs, 2 came from <code>used-once</code>, and 4 of the shorter prompt's 5 came from <code>final-sale-unused</code>. A few more borderline cases near those give a regression more ways to show up than repeating the 12 cases the agent never got wrong.</p>
+<p>The second is to never retry a failed eval job until it passes. With one automatic retry, a pull request is blocked only when both runs fail, which for the friendlier prompt happens 0.38 × 0.38 ≈ 14% of the time.</p>
+<p>Zero tolerance is safe here because <code>main</code> produced no bad answers in 992, so the gate never blocked unchanged code. Measure that on your own agent before you copy the threshold: run the gate on <code>main</code> a few times, or on a schedule, and set the bar from what you see.</p>
+<h2><span></span><span>Evals in CI/CD at a larger scale</span></h2>
+<p><a href="https://pydantic.dev/case-studies/sentinelone" target="_blank" rel="noopener noreferrer nofollow">SentinelOne</a> runs this pattern on its Purple AI agents: it scores them with Pydantic Evals in CI/CD and traces the runs in Logfire, and hundreds of evaluators gate quality before a change reaches a customer environment. For how to design the evaluators themselves, code checks first and a judge with one narrow job, see <a href="https://pydantic.dev/articles/three-layer-evals-logfire" target="_blank" rel="noopener noreferrer nofollow">Do evals the Airbnb way</a>. Once a release is live, <a href="https://pydantic.dev/articles/online-evals-pydantic-logfire" target="_blank" rel="noopener noreferrer nofollow">online evals</a> score production traffic with the same evaluators.</p>
+<p>The <a href="https://pydantic.dev/logfire/evals" target="_blank" rel="noopener noreferrer nofollow">Logfire evals page</a> covers hosted datasets and comparing a candidate against a baseline. If you are still choosing a platform, <a href="https://pydantic.dev/articles/best-llm-evaluation-tools" target="_blank" rel="noopener noreferrer nofollow">the 7 best LLM evaluation tools</a> compares the options.</p></div></div></div>
+  <div class="footer">
+    本文由 AI热点监控系统自动抓取 · 内容版权归原作者/网站所有<br>
+    快照仅用于学习交流，如需转载请访问原文
+  </div>
+</div>
+</body>
+</html>

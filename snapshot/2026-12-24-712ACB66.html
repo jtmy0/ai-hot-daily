@@ -61,7 +61,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Micr
 <li><strong>Zero-mismatch RL on day 0.</strong> vLLM rollout and Megatron-LM (mLite) training produce bit-identical log-probs on the full MXFP8 model: 0 of 18.6M generated tokens differ over the first 41 RL steps.</li>
 </ul>
 <h2>Quick start</h2>
-<p>On NVIDIA GPUs:</p>
+<p>On NVIDIA Blackwell GPUs (8× B300 / GB300):</p>
 <figure><div><pre><code><span><span>vllm</span><span> serve</span><span> zai-org/GLM-5.4</span><span> \</span></span>
 <span><span>  --tensor-parallel-size</span><span> 8</span><span> \</span></span>
 <span><span>  --attention-backend</span><span> FLASHINFER_MLA_SPARSE</span><span> --kv-cache-dtype</span><span> nvfp4_ds_mla</span><span> \</span></span>
@@ -69,13 +69,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Micr
 <span><span>  --speculative-config</span><span> '{"method":"mtp","num_speculative_tokens":3}'</span><span> \</span></span>
 <span><span>  --additional-config</span><span> '{"decode_backend":"latency_specialized"}'</span><span> \</span></span>
 <span><span>  --tool-call-parser</span><span> glm47</span><span> --enable-auto-tool-choice</span><span> --reasoning-parser</span><span> glm47</span></span></code></pre></div></figure>
-<p>On AMD GPUs (8× MI350X):</p>
-<figure><div><pre><code><span><span>vllm</span><span> serve</span><span> zai-org/GLM-5.4</span><span> \</span></span>
-<span><span>  --data-parallel-size</span><span> 8</span><span> --enable-expert-parallel</span><span> \</span></span>
-<span><span>  --attention-backend</span><span> ROCM_AITER_MLA_SPARSE</span><span> --kv-cache-dtype</span><span> fp8</span><span> \</span></span>
-<span><span>  --speculative-config</span><span> '{"method":"mtp","num_speculative_tokens":3}'</span><span> \</span></span>
-<span><span>  --tool-call-parser</span><span> glm47</span><span> --enable-auto-tool-choice</span><span> --reasoning-parser</span><span> glm47</span></span></code></pre></div></figure>
-<p>For more deployment options, including prefill/decode disaggregation presets, see the <a href="https://recipes.vllm.ai/zai-org/GLM-5.4" target="_blank" rel="noopener noreferrer nofollow">GLM-5.4 vLLM recipe</a>.</p>
+<p>Commands for AMD MI350X, Huawei Ascend and Zhenwu PPUs are in <span>Hardware Adaptation</span>. For complete Docker commands and more deployment options, including prefill/decode disaggregation presets, see the <a href="https://recipes.vllm.ai/zai-org/GLM-5.4" target="_blank" rel="noopener noreferrer nofollow">GLM-5.4 vLLM recipe</a>.</p>
 <h2>Model Architecture</h2>
 
 
@@ -205,6 +199,14 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Micr
 <li><strong>Fused FP8 dual-bank kernel on gfx950.</strong> With an FP8 KV cache and a supported head count (8–128 local heads), both banks are attended in <strong>one</strong> kernel launch instead of two attention calls plus a merge. Later-cycle slots share their cycle-0 layer's quantization scales, which lets the kernel take its fused one-loop path instead of the two-loop fallback. Output stays bit-identical, and per-layer kernel time drops 19.2% in decode (28.6 → 23.1 µs at C=16) and 14.6% in prefill (200.6 → 171.4 µs at C=512).</li>
 <li><strong>Step-scoped caching.</strong> A per-forward-pass cache shares the MRoPE cos/sin gathers and the window/prefix CSRs across all slots that can reuse them, so the 28 later-cycle slots don't rebuild identical index structures every step.</li>
 </ul>
+
+Serve on 8× MI350X
+<figure><div><pre><code><span><span>vllm</span><span> serve</span><span> zai-org/GLM-5.4</span><span> \</span></span>
+<span><span>  --data-parallel-size</span><span> 8</span><span> --enable-expert-parallel</span><span> \</span></span>
+<span><span>  --attention-backend</span><span> ROCM_AITER_MLA_SPARSE</span><span> --kv-cache-dtype</span><span> fp8</span><span> \</span></span>
+<span><span>  --speculative-config</span><span> '{"method":"mtp","num_speculative_tokens":3}'</span><span> \</span></span>
+<span><span>  --tool-call-parser</span><span> glm47</span><span> --enable-auto-tool-choice</span><span> --reasoning-parser</span><span> glm47</span></span></code></pre></div></figure>
+
 <h3>Huawei Ascend</h3>
 <p>The vLLM Ascend plugin supports both text-only and multimodal inference with GLM-5.4, on Ascend 950 and Atlas A3. The parts worth calling out include the looped second pass and the KV it needs, the quantized operators underneath its sparse attention, and the MoE path.</p>
 <ul>
@@ -213,7 +215,73 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Micr
 <li><strong>KV cache format.</strong> GLM-5.4 supports C8 (INT8 and FP8) KV cache quantization. SFA and SWA maintain separate KV caches with independent block tables, but both use the same packed format of 656 bytes per token: a 512-dimensional INT8/FP8 KV latent, a 64-dimensional BF16 RoPE vector, and four FP32 scales (one per group of 128 latent values). The Indexer cache uses per-token quantization and stores 128-dimensional keys and their scales separately, pairing INT8 keys with FP16 scales and FP8 keys with FP32 scales.</li>
 <li><strong>MoE path.</strong> MegaMoE fuses the routed and shared experts into one kernel during prefill. Block-FP8 checkpoints with MXFP8-compatible expert weights can use EPLB.</li>
 </ul>
-<p><strong>TODO:</strong> Further MegaKernel optimizations, pipeline parallelism (PP) support, and EPLB tuning based on Loop 2's own expert load distribution.</p>
+
+Deploy on Ascend 950DT, A3 or A2
+<p>Ascend doesn't support single-node serving of GLM-5.4 yet. The recipe provides 1M-context prefill/decode reference deployments that use Ascend Store (MemCache); each one has a separate proxy host.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div><table><thead><tr><th>Hardware</th><th>Checkpoint</th><th>Image</th><th>Layout</th></tr></thead><tbody><tr><td>950DT</td><td><code>zai-org/GLM-5.4</code> (MXFP8)</td><td><code>quay.io/ascend/vllm-ascend:glm5.4-a5</code></td><td><a href="https://recipes.vllm.ai/zai-org/GLM-5.4?hardware=ascend_950dt&amp;strategy=pd_cluster&amp;preset=ascend_950dt_mxfp8_1m_pd" target="_blank" rel="noopener noreferrer nofollow">2P + 2D, 8 NPUs each</a></td></tr><tr><td>A3</td><td><code>Eco-Tech/GLM-5.4-w8a8c8</code> (W8A8, ModelScope)</td><td><code>quay.io/ascend/vllm-ascend:glm5.4-a3</code></td><td><a href="https://recipes.vllm.ai/zai-org/GLM-5.4?hardware=ascend_910c&amp;variant=ascend_w8a8&amp;strategy=pd_cluster&amp;preset=ascend_a3_w8a8_1m_pd" target="_blank" rel="noopener noreferrer nofollow">2P + 2D, 16 NPUs each</a></td></tr><tr><td>A2</td><td><code>Eco-Tech/GLM-5.4-w8a8c8</code> (W8A8, ModelScope)</td><td><code>quay.io/ascend/vllm-ascend:glm5.4</code></td><td><a href="https://recipes.vllm.ai/zai-org/GLM-5.4?hardware=ascend_910b&amp;variant=ascend_w8a8&amp;strategy=pd_cluster&amp;preset=ascend_a2_w8a8_1m_pd" target="_blank" rel="noopener noreferrer nofollow">4P + 4D, 8 NPUs each, text-only</a></td></tr></tbody></table></div>
+
+<p>Next steps include further MegaKernel optimizations, pipeline parallelism (PP) support, and EPLB tuning based on Loop 2's own expert load distribution.</p>
+<h3>Alibaba T-Head Zhenwu PPUs (M890 / 810E)</h3>
+<p>The <a href="https://github.com/vllm-project/vllm-sail" target="_blank" rel="noopener noreferrer nofollow">vLLM-SAIL</a> plugin in the PPU image serves GLM-5.4 for text generation on a single node. Both configurations use sparse multi-query attention and keep the KV cache in BF16. The native MTP head drafts two tokens per step, reusing the sparse indices from the first draft for the second.</p>
+<ul>
+<li><strong>M890.</strong> The <a href="https://huggingface.co/Inferact/GLM-5.4-MXFP4-FP8" target="_blank" rel="noopener noreferrer nofollow">MXFP4-FP8 checkpoint</a> stores routed experts in MXFP4 and dense projections in FP8. The TP8 preset sets a 65,536-token context limit. For concurrent serving, eight data-parallel workers share the experts through DeepEP (DP8 + EP8).</li>
+<li><strong>810E.</strong> The <a href="https://huggingface.co/Inferact/GLM-5.4-INT8" target="_blank" rel="noopener noreferrer nofollow">INT8 checkpoint</a> uses per-channel weight scales and quantizes activations per token. TP16 spreads the model across 16 PPUs. With <code>--max-model-len auto</code>, vLLM sizes the context to fit the available KV cache. Check <code>max_model_len</code> in <code>/v1/models</code> before sending long requests.</li>
+</ul>
+
+Serve on 8× M890 or 16× 810E
+<p>Pull the GLM-5.4 PPU image and run the command for your node inside the container.</p>
+<figure><div><pre><code><span><span>docker</span><span> pull</span><span> vllm/vllm-ppu:glm54</span></span></code></pre></div></figure>
+<p>For 8× M890, use the MXFP4-FP8 checkpoint with TP8.</p>
+<figure><div><pre><code><span><span>export</span><span> CUDA_VISIBLE_DEVICES</span><span>=</span><span>0,1,2,3,4,5,6,7 OMP_NUM_THREADS</span><span>=</span><span>2</span></span>
+<span><span>export</span><span> VLLM_USE_BREAKABLE_CUDAGRAPH</span><span>=</span><span>1</span><span> VLLM_ENGINE_READY_TIMEOUT_S</span><span>=</span><span>2400</span></span>
+<span><span>vllm</span><span> serve</span><span> Inferact/GLM-5.4-MXFP4-FP8</span><span> \</span></span>
+<span><span>  --tensor-parallel-size</span><span> 8</span><span> --host</span><span> 127.0.0.1</span><span> --safetensors-load-strategy</span><span> lazy</span><span> \</span></span>
+<span><span>  --max-model-len</span><span> 65536</span><span> --max-num-batched-tokens</span><span> 4096</span><span> --max-num-seqs</span><span> 64</span><span> \</span></span>
+<span><span>  --dtype</span><span> bfloat16</span><span> --kv-cache-dtype</span><span> bfloat16</span><span> --no-enable-prefix-caching</span><span> \</span></span>
+<span><span>  --attention-config</span><span> '{"sparse_mla_shard_q":false,"sparse_mla_force_mqa":true}'</span><span> \</span></span>
+<span><span>  --speculative-config</span><span> '{"method":"mtp","num_speculative_tokens":2,"index_share_for_mtp_iteration":true}'</span><span> \</span></span>
+<span><span>  --tool-call-parser</span><span> glm47</span><span> --enable-auto-tool-choice</span><span> --reasoning-parser</span><span> glm45</span></span></code></pre></div></figure>
+<p>For 16× 810E, use the INT8 checkpoint with TP16.</p>
+<figure><div><pre><code><span><span>export</span><span> CUDA_VISIBLE_DEVICES</span><span>=</span><span>0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 OMP_NUM_THREADS</span><span>=</span><span>2</span></span>
+<span><span>export</span><span> VLLM_USE_BREAKABLE_CUDAGRAPH</span><span>=</span><span>1</span><span> VLLM_ENGINE_READY_TIMEOUT_S</span><span>=</span><span>2400</span></span>
+<span><span>vllm</span><span> serve</span><span> Inferact/GLM-5.4-INT8</span><span> \</span></span>
+<span><span>  --tensor-parallel-size</span><span> 16</span><span> --host</span><span> 127.0.0.1</span><span> --gpu-memory-utilization</span><span> 0.90</span><span> \</span></span>
+<span><span>  --safetensors-load-strategy</span><span> prefetch</span><span> --safetensors-prefetch-num-threads</span><span> 1</span><span> \</span></span>
+<span><span>  --max-model-len</span><span> auto</span><span> --max-num-batched-tokens</span><span> 4096</span><span> --max-num-seqs</span><span> 64</span><span> \</span></span>
+<span><span>  --dtype</span><span> bfloat16</span><span> --kv-cache-dtype</span><span> bfloat16</span><span> --no-enable-prefix-caching</span><span> \</span></span>
+<span><span>  --attention-config</span><span> '{"sparse_mla_shard_q":false,"sparse_mla_force_mqa":true}'</span><span> \</span></span>
+<span><span>  --speculative-config</span><span> '{"method":"mtp","num_speculative_tokens":2,"index_share_for_mtp_iteration":true}'</span><span> \</span></span>
+<span><span>  --tool-call-parser</span><span> glm47</span><span> --enable-auto-tool-choice</span><span> --reasoning-parser</span><span> glm45</span></span></code></pre></div></figure>
+
 <h2>Performance</h2>
 <p>We measured GLM-5.4 MXFP8 on GB300 NVL72 with SemiAnalysis's <a href="https://github.com/SemiAnalysisAI/agentx-harness" target="_blank" rel="noopener noreferrer nofollow">AgentX</a>, which replays 393 Claude Code sessions (~300K-token prompts, ~97% prefix-cache hits, ~2K-token outputs). Throughput is input + output tokens per GPU; interactivity is 1 / P90 inter-token latency. All runs use Dynamo + vLLM with DFlash2 (K=5 unless noted).</p>
 <figure><figcaption>Unofficial AgentX runs, 2026-12-13 (GLM-5.4 MXFP8, Dynamo + vLLM) · 26 points, 8 layouts; points with over 1% request errors omitted</figcaption></figure>
