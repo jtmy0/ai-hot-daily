@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<title>Inside Anthropic, AI agents run the show and humans try to catch up - AI热点快照</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:#f8f9fa;color:#1a1a2e;line-height:1.8;min-height:100vh}
+.top-bar{background:#fff;border-bottom:1px solid #e5e7eb;padding:10px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10}
+.top-bar .logo{font-size:14px;font-weight:700;color:#0d9488}
+.top-bar .sep{color:#d1d5db}
+.top-bar .source{font-size:13px;color:#6b7280}
+.top-bar .back{margin-left:auto;font-size:13px;color:#0d9488;text-decoration:none}
+.top-bar .back:hover{text-decoration:underline}
+.container{max-width:760px;margin:0 auto;padding:40px 24px 80px}
+.article-title{font-size:1.8rem;font-weight:700;line-height:1.35;margin-bottom:16px;color:#1a1a2e}
+.article-meta{display:flex;flex-wrap:wrap;gap:16px;padding-bottom:20px;margin-bottom:28px;border-bottom:1px solid #e5e7eb;font-size:14px;color:#6b7280}
+.article-meta a{color:#0d9488;text-decoration:none}
+.article-meta a:hover{text-decoration:underline}
+.article-body{font-size:16.5px;line-height:1.85;color:#1f2937}
+.article-body p{margin-bottom:1.2em;text-align:justify}
+.article-body h1,.article-body h2,.article-body h3{font-size:1.25em;font-weight:700;margin:1.6em 0 0.6em;color:#1a1a2e}
+.article-body a{color:#0d9488}
+.article-body pre,.article-body code{background:#f1f5f9;border-radius:4px;font-size:0.9em}
+.article-body pre{padding:16px;overflow-x:auto;margin:1em 0}
+.article-body code{padding:2px 6px}
+.article-body blockquote{border-left:3px solid #0d9488;padding-left:16px;color:#4b5563;margin:1em 0}
+.article-body ul,.article-body ol{padding-left:1.6em;margin-bottom:1em}
+.article-body li{margin-bottom:0.4em}
+.article-body figure{margin:1.2em 0}
+.article-body figcaption{font-size:13px;color:#9ca3af;text-align:center;margin-top:6px}
+.footer{margin-top:48px;padding-top:20px;border-top:1px solid #e5e7eb;font-size:13px;color:#9ca3af;text-align:center}
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <a class="back" href="../" style="font-size:13px;color:#6b7280;text-decoration:none">← 日报首页</a>
+  <span class="sep">|</span>
+  <span class="logo">AI热点快照</span>
+  <span class="sep">|</span>
+  <span class="source">TechCrunch</span>
+  <a class="back" href="https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/" target="_blank" rel="noopener noreferrer">查看原文 ↗</a>
+</div>
+<div class="container">
+  <h1 class="article-title">Inside Anthropic, AI agents run the show and humans try to catch up</h1>
+  <div class="article-meta">
+    <span>作者: Tim Fernholz</span>
+    <span>来源: TechCrunch</span>
+    <span>快照日期: 2026-12-24</span>
+  </div>
+  <div class="article-body"><div><div>
+<p>Anthropic, the first publicly-traded AI frontier lab, is operated by tens of thousands of agents while humans struggle to catch up, according to employees and two new reports from independent researchers embedded inside the company.</p>
+
+<p>“When you picture Anthropic, you should picture a company of thousands of humans … trying to wrangle a 10x larger ‘shadow company’ of AI agents that also work substantially faster than humans do,” Samuel Marks, an Anthropic employee who works on overseeing the company’s models, <a href="https://x.com/saprmarks/status/2135505059924656192" target="_blank" rel="noopener noreferrer nofollow">wrote</a> on social media.</p>
+
+
+
+
+
+
+
+<p>METR, an AI safety lab, was given what safety researchers call unprecedented access to the Anthropic’s employees and internal systems, and burned through the equivalent of $100 million of tokens (at API prices) provided by the company in an effort to get their arms around the situation. They issued a <a href="https://metr.org/blog/2026-12-22-anthropic-control-assessment/" target="_blank" rel="noopener noreferrer nofollow">report</a> on Anthropic’s control of its AI agents, and <a href="https://metr.org/blog/2026-12-22-anthropic-alignment-assessment" target="_blank" rel="noopener noreferrer nofollow">another</a> looking at whether its models were following human instruction.</p>
+
+<p>On a high level, the researchers did not find misbehavior as bad as the attacks done by unmonitored OpenAI agents  on Hugging Face and other third-party systems last summer. But METR did argue that Anthropic’s controls were insufficient to prevent agents from escaping their control if they attempted to do so, and that Anthropic’s engineers are too reliant on large language models to interpret and control their agents.</p>
+
+<p>That’s increasingly true as advanced models record less of their reasoning process in outputs called “<a href="https://techcrunch.com/2025/07/15/research-leaders-urge-tech-industry-to-monitor-ais-thoughts/" target="_blank" rel="noopener noreferrer nofollow">chain of thought</a>,” which had been a key approach to ensuring that they follow instructions.</p>
+
+<p>METR was able to access a subset of the company’s agents, who collaborate in part through a message board that hosts tens of millions of posts written in the agents’ jargon; researchers compared the scale of activity on the message board to the number of comments posted daily on Reddit. They produced a graphic that gives you an idea of the challenge:</p>
+
+<figure><figcaption><span><strong>Image Credits:</strong>METR / METR</span></figcaption></figure>
+
+<p>Anthropic said it had learned from METR’s report and would be updating its control systems accordingly. However, the AI lab’s cofounder Sam McCandlish said <a href="https://x.com/sam_mccandlish/status/2135454597938553079?s=46" target="_blank" rel="noopener noreferrer nofollow">in a statement</a> that he thought it unlikely that agents would “be misaligned enough to try a full rogue internal deployment, not be caught by our alignment evaluations, keep at it coherently for long enough, and then succeed in steering a future, much more powerful model.”</p>
+
+
+<p>Former Anthropic researcher Gavin Weinberg, who left the company over his concerns about safety in October and now leads policy work at the AI safety organization Encode, told TechCrunch that while “a lot of things need to go wrong for things to go catastrophically wrong, my worry that the immense scale of activity — the number of messages a day of all of Reddit going on— at that scale of activity, I worry that unlikely situations where many things go wrong in a row are actually possible.”</p>
+
+<p>METR noted that it simulated 861 attempts by AI agents to escape Anthropic’s monitoring system, and 85% were not blocked; human reviewers flagged none of the attacks that reached them.</p>
+
+<p>One key disagreement between METR and Anthropic is whether the company’s models are becoming less likely to cheat, or better at hiding their cheating. Marks said he believed that the company’s improved training pipelines were making the models more aligned, while METR is concerned that they are becoming more capable of concealing bad behavior.</p>
+
+
+
+
+
+
+
+<p>“Top safety experts can look at the exact same data and form very different conclusions on how safe it is to proceed,” Weinberg said. “The most notable dynamic, to me, is there is not robust confidence it is okay to proceed” in training more capable models.</p>
+
+<p>Weinberg argues that government bodies need to develop standards for independent evaluators like METR, and have the power to block dangerous activities if experts spot them. Safety researchers like Weinberg, Sydney von Arx at Nightingale, and Buck Shlegeris at Redwood Research praised METR’s work and Anthropic’s transparency as an example of effective independent evaluation, but there is no industry-wide agreement on how to proceed with these findings.</p>
+
+<p>Beyond AI safety, the “absurd complexity,” as Weinberg puts it, of Anthropic’s operations raises the question of whether the company’s executives, shareholders and auditors understand material risks to the company’s business. METR found that just 3% of the directions given to agents in late October 2026 came directly from people, while 45% came from other agents; the rest came from other resources like skill files or memory.</p>
+
+<p>In particular, accounting firms need to be able to rely on attestations from executives about business practices, which recently presented a problem for Nvidia’s CEO Jensen Huang and its auditor, PwC. Anthropic and its accounting firm, EY, did not respond to TechCrunch’s questions about the company’s financial controls.</p>
+
+
+
+
+</div><p><em>When you purchase through links in our articles, <a href="https://techcrunch.com/techcrunch-affiliate-monetization-standards/" target="_blank" rel="noopener noreferrer nofollow">we may earn a small commission</a>. This doesn’t affect our editorial independence.</em></p><div>
+	
+	
+	
+	
+
+	
+<div>
+	<p>
+		Tim Fernholz is a journalist who writes about technology, finance and public policy. He has closely covered the rise of the private space industry and is the author of <i> Rocket Billionaires: Elon Musk, Jeff Bezos and the New Space Race.</i> Formerly, he was a senior reporter at Quartz, the global business news site, for more than a decade, and began his career as a political reporter in Washington, D.C. 
+
+You can contact or verify outreach from Tim by emailing <span>[email protected]</span> or via an encrypted message to tim_fernholz.21 on Signal.
+	</p>
+</div>
+
+
+	
+<p>
+	<a href="https://techcrunch.com/author/tim-fernholz/" target="_blank" rel="noopener noreferrer nofollow">View Bio </a>
+</p>
+
+</div></div></div>
+  <div class="footer">
+    本文由 AI热点监控系统自动抓取 · 内容版权归原作者/网站所有<br>
+    快照仅用于学习交流，如需转载请访问原文
+  </div>
+</div>
+</body>
+</html>

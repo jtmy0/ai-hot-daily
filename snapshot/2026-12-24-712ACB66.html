@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<title>GLM-5.4 on vLLM: Day-0 Support for Large Looped Model - AI热点快照</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:#f8f9fa;color:#1a1a2e;line-height:1.8;min-height:100vh}
+.top-bar{background:#fff;border-bottom:1px solid #e5e7eb;padding:10px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10}
+.top-bar .logo{font-size:14px;font-weight:700;color:#0d9488}
+.top-bar .sep{color:#d1d5db}
+.top-bar .source{font-size:13px;color:#6b7280}
+.top-bar .back{margin-left:auto;font-size:13px;color:#0d9488;text-decoration:none}
+.top-bar .back:hover{text-decoration:underline}
+.container{max-width:760px;margin:0 auto;padding:40px 24px 80px}
+.article-title{font-size:1.8rem;font-weight:700;line-height:1.35;margin-bottom:16px;color:#1a1a2e}
+.article-meta{display:flex;flex-wrap:wrap;gap:16px;padding-bottom:20px;margin-bottom:28px;border-bottom:1px solid #e5e7eb;font-size:14px;color:#6b7280}
+.article-meta a{color:#0d9488;text-decoration:none}
+.article-meta a:hover{text-decoration:underline}
+.article-body{font-size:16.5px;line-height:1.85;color:#1f2937}
+.article-body p{margin-bottom:1.2em;text-align:justify}
+.article-body h1,.article-body h2,.article-body h3{font-size:1.25em;font-weight:700;margin:1.6em 0 0.6em;color:#1a1a2e}
+.article-body a{color:#0d9488}
+.article-body pre,.article-body code{background:#f1f5f9;border-radius:4px;font-size:0.9em}
+.article-body pre{padding:16px;overflow-x:auto;margin:1em 0}
+.article-body code{padding:2px 6px}
+.article-body blockquote{border-left:3px solid #0d9488;padding-left:16px;color:#4b5563;margin:1em 0}
+.article-body ul,.article-body ol{padding-left:1.6em;margin-bottom:1em}
+.article-body li{margin-bottom:0.4em}
+.article-body figure{margin:1.2em 0}
+.article-body figcaption{font-size:13px;color:#9ca3af;text-align:center;margin-top:6px}
+.footer{margin-top:48px;padding-top:20px;border-top:1px solid #e5e7eb;font-size:13px;color:#9ca3af;text-align:center}
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <a class="back" href="../" style="font-size:13px;color:#6b7280;text-decoration:none">← 日报首页</a>
+  <span class="sep">|</span>
+  <span class="logo">AI热点快照</span>
+  <span class="sep">|</span>
+  <span class="source">vLLM</span>
+  <a class="back" href="https://vllm.ai/blog/2026-12-23-glm54-day0" target="_blank" rel="noopener noreferrer">查看原文 ↗</a>
+</div>
+<div class="container">
+  <h1 class="article-title">GLM-5.4 on vLLM: Day-0 Support for Large Looped Model</h1>
+  <div class="article-meta">
+    <span>作者: Inferact and the vLLM Team</span>
+    <span>来源: vLLM</span>
+    <span>快照日期: 2026-12-24</span>
+  </div>
+  <div class="article-body"><div><div><p>vLLM supports GLM-5.4, Z.ai's new multimodal MoE: 754B total parameters, about 32B active, and a 1M-token context. GLM-5.4 runs the 28 layers in the middle of its decoder twice, so each token goes through 106 layers of compute while the checkpoint stores 78. On GB300, vLLM serves the MXFP8 checkpoint at a P90 of 465 tokens/s per user for a single agentic session. At high concurrency it reaches 65K tokens/s per GPU on SemiAnalysis's AgentX workload.</p>
+<h2>TL;DR</h2>
+<ul>
+<li><strong>754B total, ~32B active, 1M context.</strong> A GLM-5-series MoE (256 routed experts plus one shared, 8 active per token), with DSA sparse attention, a vision encoder and an MTP head.</li>
+<li><strong>Looped middle block.</strong> It has 26 prelude layers, then 28 layers that run twice, then 24 coda layers. Learned gates mix each pass into the residual stream. The second pass reuses the first pass's weights and top-k selection, but keeps its own sliding-window KV.</li>
+<li><strong>Serving.</strong> vLLM serves GLM-5.4 with a low-latency TP decode, DeepGEMM MegaMoE for DP+EP, and PCP×DCP prefill for long contexts. Prefill/decode disaggregation uses NIXL over multi-node NVLink, with Mooncake Store offload.</li>
+<li><strong>Speculative decoding.</strong> Use the native MTP head, or a DFlash2 drafter that also works across prefill/decode disaggregation.</li>
+<li><strong>Zero-mismatch RL on day 0.</strong> vLLM rollout and Megatron-LM (mLite) training produce bit-identical log-probs on the full MXFP8 model: 0 of 18.6M generated tokens differ over the first 41 RL steps.</li>
+</ul>
+<h2>Quick start</h2>
+<p>On NVIDIA GPUs:</p>
+<figure><div><pre><code><span><span>vllm</span><span> serve</span><span> zai-org/GLM-5.4</span><span> \</span></span>
+<span><span>  --tensor-parallel-size</span><span> 8</span><span> \</span></span>
+<span><span>  --attention-backend</span><span> FLASHINFER_MLA_SPARSE</span><span> --kv-cache-dtype</span><span> nvfp4_ds_mla</span><span> \</span></span>
+<span><span>  --kernel-config</span><span> '{"sparse_indexer_topk_backend":"flashinfer_gvr2"}'</span><span> \</span></span>
+<span><span>  --speculative-config</span><span> '{"method":"mtp","num_speculative_tokens":3}'</span><span> \</span></span>
+<span><span>  --additional-config</span><span> '{"decode_backend":"latency_specialized"}'</span><span> \</span></span>
+<span><span>  --tool-call-parser</span><span> glm47</span><span> --enable-auto-tool-choice</span><span> --reasoning-parser</span><span> glm47</span></span></code></pre></div></figure>
+<p>On AMD GPUs (8× MI350X):</p>
+<figure><div><pre><code><span><span>vllm</span><span> serve</span><span> zai-org/GLM-5.4</span><span> \</span></span>
+<span><span>  --data-parallel-size</span><span> 8</span><span> --enable-expert-parallel</span><span> \</span></span>
+<span><span>  --attention-backend</span><span> ROCM_AITER_MLA_SPARSE</span><span> --kv-cache-dtype</span><span> fp8</span><span> \</span></span>
+<span><span>  --speculative-config</span><span> '{"method":"mtp","num_speculative_tokens":3}'</span><span> \</span></span>
+<span><span>  --tool-call-parser</span><span> glm47</span><span> --enable-auto-tool-choice</span><span> --reasoning-parser</span><span> glm47</span></span></code></pre></div></figure>
+<p>For more deployment options, including prefill/decode disaggregation presets, see the <a href="https://recipes.vllm.ai/zai-org/GLM-5.4" target="_blank" rel="noopener noreferrer nofollow">GLM-5.4 vLLM recipe</a>.</p>
+<h2>Model Architecture</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div><table><thead><tr><th></th><th>GLM-5.4</th></tr></thead><tbody><tr><td>Total / active parameters</td><td>754B / ~32B</td></tr><tr><td>Stored decoder layers</td><td>78 (3 dense + 75 MoE)</td></tr><tr><td>Executed layers per token</td><td>106 (26 + 2 × 28 + 24)</td></tr><tr><td>Hidden size / experts</td><td>6144 / 256 routed + 1 shared, top-8</td></tr><tr><td>Attention</td><td>MLA + DSA, 64 heads, kv_lora_rank 512, top-k 2048</td></tr><tr><td>Indexer</td><td>one full indexer every four layers; the other three reuse its top-k</td></tr><tr><td>Context</td><td>1M (1,048,576)</td></tr><tr><td>Modalities</td><td>text, image, video (24-layer ViT, MRoPE)</td></tr><tr><td>Speculative decoding</td><td>MTP (1 layer), plus a DFlash2 drafter</td></tr><tr><td>Released weights</td><td>MXFP8 (E4M3, 1×32 UE8M0 scales)</td></tr></tbody></table></div>
+<p><strong>Looped decoder.</strong> The decoder has three regions: a prelude (layers 0–25), a loop block (layers 26–53) and a coda (layers 54–77). The loop block runs twice. Each time the residual stream enters a region, a per-cycle gate computes β = σ(gate(RMSNorm(x))). When the region exits, the output is committed as below, where x_k is the cycle's input and z_k its raw output. Because the second cycle reuses the first cycle's weights, the extra depth costs compute and KV cache but no extra parameters.</p>
+
+<p><strong>Sparse attention across cycles.</strong> GLM-5.4 keeps GLM-5's MLA with DSA. A lightning indexer selects the 2,048 most relevant earlier tokens per query. Here one layer in four runs a full indexer and the next three reuse its top-k (<code>indexer_types</code>). The second cycle doesn't run an indexer at all. Each later-cycle layer attends over two banks of KV in a single softmax:</p>
+<ul>
+<li>a <em>prefix bank</em>: the paired first-cycle layer's KV at the first cycle's top-k positions;</li>
+<li>a <em>window bank</em>: its own KV over the most recent 128 tokens (<code>loop_swa_window</code>).</li>
+</ul>
+<p>So the second pass sees the whole context through the first pass's selection, and only needs to keep 128 tokens of its own KV.</p>
+<p><strong>Multimodal.</strong> The 24-layer vision encoder (patch 14, spatial merge 2, temporal patch 2) projects into the 6,144-wide text stream. Positions use interleaved MRoPE (T/H/W sections 8/12/12). All MLPs, including the experts, MTP, ViT blocks and the patch merger, use plain SwiGLU.</p>
+<figure><figcaption>Figure 1 · GLM-5.4 looped decoder and the later-cycle two-bank attention</figcaption></figure>
+<h2>vLLM Integration &amp; Optimization</h2>
+<p><strong>Loops as a slot schedule.</strong> When vLLM builds the model, it unrolls the 78 stored layers into 106 execution <em>slots</em>. A second-cycle slot points to the same weights as its first-cycle twin, so weights are loaded, quantized and load-balanced (EPLB) only once. Each slot owns just its attention layer and KV cache. At run time the forward pass is still a simple loop over slots; the only addition is a small hook at the start of each region that applies the damp-gate update. Top-k reuse is also set up at build time, so the existing DSA attention code runs unchanged.</p>
+<p><strong>Two-bank sparse attention, in latent space.</strong> A later-cycle layer attends to its two banks with two sparse MLA calls, then merges the results with <code>merge_attn_states</code>. The merge happens in the compact 512-dim latent space, before the <code>W_UV</code> up-projection. The result is identical to one softmax over both banks, and the up-projection runs only once. Since the second cycle only needs the last 128 tokens of its own KV, vLLM manages those layers as sliding-window layers and frees older pages. All other layers keep full KV.</p>
+<p><strong>Specialized TP decode.</strong> At low concurrency, a decode step is dominated by small kernels and the communication between layers. The specialized decode replaces each layer boundary with one fused CuTe DSL kernel. It does the all-reduce, residual add, RMSNorm and quantization for the next layer, and the loop update at cycle boundaries. Small GEMMs, MoE and sparse attention also switch to kernels tuned for a few tokens. It turns on automatically on Blackwell with TP ≥ 2 and no DP, EP or PP (<code>decode_backend: auto</code>). Each kernel runs only at the token counts where it wins, up to 128 tokens per step; above that, vLLM falls back to the stock path.</p>
+<p>On TP8 with DFlash2 (K=5, so 6 tokens per request per step), the specialized decode cuts the step time by 30% for a single session, and still by 14% at 16 concurrent sessions:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div><table><thead><tr><th>Concurrency</th><th>Tokens per step</th><th>Stock decode</th><th>Specialized decode</th><th>Speedup</th></tr></thead><tbody><tr><td>1</td><td>6</td><td>12.80 ms</td><td>8.90 ms</td><td>1.44×</td></tr><tr><td>2</td><td>12</td><td>14.65 ms</td><td>11.00 ms</td><td>1.33×</td></tr><tr><td>4</td><td>24</td><td>18.46 ms</td><td>14.08 ms</td><td>1.31×</td></tr><tr><td>8</td><td>48</td><td>21.83 ms</td><td>18.53 ms</td><td>1.18×</td></tr><tr><td>16</td><td>96</td><td>28.64 ms</td><td>24.69 ms</td><td>1.16×</td></tr></tbody></table></div>
+<p><em>Median decode step time (P50 inter-token latency) on GB300, GLM-5.4 MXFP8, aggregated TP8 across two trays, 32K-token prompts, NVFP4 KV cache.</em></p>
+<p><strong>Long-context prefill with PCP×DCP.</strong> AgentX prompts are long (median ≈ 340K tokens), so each prefill instance spreads a request over a four-GPU tray (TP1 × PCP4 × DCP4, with EP). PCP splits the prompt's tokens across the four GPUs. DCP spreads the KV cache across them in 64-token stripes (<code>--cp-kv-cache-interleave-size 64</code>), so one instance has four GPUs' worth of KV capacity. The layout requires <code>loop_kv_cache_swa: false</code> and works with prefix caching and disaggregation.</p>
+<figure><figcaption>PCP4 × DCP4 prefill on one GB300 tray · 4 GPUs</figcaption></figure>
+<p><strong>DFlash2 for faster Speculative Decoding.</strong> Besides the built-in MTP head, GLM-5.4 can use a DFlash2 drafter that proposes 5 tokens per step. The drafter reads hidden states from five late execution slots (82, 88, 94, 100 and 106); vLLM counts these by slot rather than by stored layer, because looped layers run twice. In disaggregated serving, the prefill instance also builds the drafter's KV cache (<code>prefill_context_kv_only</code>), and NIXL sends it along with the model's KV. The decode instance can then speculate from its very first token.</p>
+<h2>Hardware Adaptation</h2>
+<p>Everything that makes GLM-5.4 — the slot schedule, damp gates, index groups and the dual-bank later-cycle attention — is hardware-independent model logic. What changes per platform is the sparse MLA kernel underneath it, the KV-cache format, the MoE path and the fused communication kernels. This section describes how each platform fills those in.</p>
+<h3>NVIDIA Blackwell (GB300 / B300)</h3>
+<p>This is the configuration behind every number in this post and is described in the previous section: FlashInfer sparse MLA (<code>FLASHINFER_MLA_SPARSE</code>) on an NVFP4 KV cache, the gvr2 top-k kernel for the indexer, MegaMoE (DeepGEMM) under DP+EP, the latency-specialized TP decode path with Lamport-mailbox fused all-reduce + norm + quant (SM100, TP≥2), and PCP×DCP prefill for disaggregated serving.</p>
+<h3>AMD Instinct MI350 (ROCm, gfx950)</h3>
+<p>The ROCm port reuses the hardware-independent GLM-5.4 logic and swaps in ROCm-native attention, built on top of vLLM's existing DeepSeek-V3.2 ROCm path and the AITER sparse MLA backend (<code>ROCM_AITER_MLA_SPARSE</code>). Routed experts run on AITER's FlyDSL MXFP8 grouped GEMM under DP+EP, and both MTP and DFlash2 work.</p>
+<ul>
+<li><strong>Dual-bank attention as sparse banks.</strong> The AITER backend gained a small "bank" abstraction: a bank converts <em>logical</em> top-k token positions into a compacted <em>physical</em> CSR through the block table. A later-cycle slot owns two banks: a <strong>prefix bank</strong> of width 2048 over the cycle-0 source layer's KV at its top-k indices, and a <strong>window bank</strong> of width 128 over the slot's own KV. Without the one-launch kernel below, each bank is attended separately and the two partial results are merged with <code>merge_attn_states</code> in latent space, before multiplying by <code>W_UV</code> — the same math as the CUDA path.</li>
+<li><strong>Fused FP8 dual-bank kernel on gfx950.</strong> With an FP8 KV cache and a supported head count (8–128 local heads), both banks are attended in <strong>one</strong> kernel launch instead of two attention calls plus a merge. Later-cycle slots share their cycle-0 layer's quantization scales, which lets the kernel take its fused one-loop path instead of the two-loop fallback. Output stays bit-identical, and per-layer kernel time drops 19.2% in decode (28.6 → 23.1 µs at C=16) and 14.6% in prefill (200.6 → 171.4 µs at C=512).</li>
+<li><strong>Step-scoped caching.</strong> A per-forward-pass cache shares the MRoPE cos/sin gathers and the window/prefix CSRs across all slots that can reuse them, so the 28 later-cycle slots don't rebuild identical index structures every step.</li>
+</ul>
+<h3>Huawei Ascend</h3>
+<p>The vLLM Ascend plugin supports both text-only and multimodal inference with GLM-5.4, on Ascend 950 and Atlas A3. The parts worth calling out include the looped second pass and the KV it needs, the quantized operators underneath its sparse attention, and the MoE path.</p>
+<ul>
+<li><strong>Loop slots and KV.</strong> Each of the 28 second-pass slots reuses the first pass's weights and top-k indices, and its own KV cache covers only the last 128 tokens. Quantized first-pass layers run a fused MLA Prolog and pass the prepared projection weights to their second-pass twin. HiSparse holds the first pass's main KV in a host pool and the window cache on device, so the second pass reads the selected rows in place.</li>
+<li><strong>Sparse attention on Ascend 950.</strong> The quantized lightning indexer (QLI) scores MXFP8 keys to select up to 2,048 positions per query, and the first pass runs quantized sparse flash attention (QSFA) over those FP8 KV rows. The second pass runs QSMLA, which attends the prefix and window banks in one call and merges their softmax statistics in FP32 into a single joint softmax. On one Ascend 950DT, dynamic core partitioning, pipelining and operator fusion cut QLI by 39.49% and prefill QSMLA by 33.42% over the final 16K-token chunk of a 128K context, and decode QSMLA by 45.50%.</li>
+<li><strong>KV cache format.</strong> GLM-5.4 supports C8 (INT8 and FP8) KV cache quantization. SFA and SWA maintain separate KV caches with independent block tables, but both use the same packed format of 656 bytes per token: a 512-dimensional INT8/FP8 KV latent, a 64-dimensional BF16 RoPE vector, and four FP32 scales (one per group of 128 latent values). The Indexer cache uses per-token quantization and stores 128-dimensional keys and their scales separately, pairing INT8 keys with FP16 scales and FP8 keys with FP32 scales.</li>
+<li><strong>MoE path.</strong> MegaMoE fuses the routed and shared experts into one kernel during prefill. Block-FP8 checkpoints with MXFP8-compatible expert weights can use EPLB.</li>
+</ul>
+<p><strong>TODO:</strong> Further MegaKernel optimizations, pipeline parallelism (PP) support, and EPLB tuning based on Loop 2's own expert load distribution.</p>
+<h2>Performance</h2>
+<p>We measured GLM-5.4 MXFP8 on GB300 NVL72 with SemiAnalysis's <a href="https://github.com/SemiAnalysisAI/agentx-harness" target="_blank" rel="noopener noreferrer nofollow">AgentX</a>, which replays 393 Claude Code sessions (~300K-token prompts, ~97% prefix-cache hits, ~2K-token outputs). Throughput is input + output tokens per GPU; interactivity is 1 / P90 inter-token latency. All runs use Dynamo + vLLM with DFlash2 (K=5 unless noted).</p>
+<figure><figcaption>Unofficial AgentX runs, 2026-12-13 (GLM-5.4 MXFP8, Dynamo + vLLM) · 26 points, 8 layouts; points with over 1% request errors omitted</figcaption></figure>
+<p>For a single session, one PCP4×DCP4 prefill node feeding a TP8 decode group (12 GPUs, DFlash2 K=7) reaches a P90 of 465 tok/s/user, with a P90 TTFT of 1.19 s. At high concurrency, five prefill instances feeding a DEP16 decode instance sustain 65.6K tok/s per GPU at 512 sessions, with P90 interactivity still above 100 tok/s/user.</p>
+<blockquote>
+<p>Acceptance lengths are synthetic (AL 4.34 at K=5, 5.02 at K=7), measured on SPEED-Bench coding per AgentX's convention, not on the replayed traffic.</p>
+</blockquote>
+<h2>Zero-Mismatch RL on Day 0</h2>
+<p>GLM-5.4 also ships with zero-mismatch RL: LoRA RL with <a href="https://github.com/verl-project/verl" target="_blank" rel="noopener noreferrer nofollow">verl</a>, vLLM as the rollout engine and Megatron-LM (mLite) as the trainer. With <code>VLLM_BATCH_INVARIANT=1</code>, the trainer's forward pass reproduces the rollout's log-probs bit for bit.</p>
+<ul>
+<li><strong>The whole looped model.</strong> Both passes of the loop block, the two-bank attention and the DSA top-k match, including on sequences longer than the 2,048-token top-k.</li>
+<li><strong>In the released precision.</strong> Rank-32 LoRA covers the attention projections and the MoE experts. After every step it is merged into the base weights, requantized to MXFP8 and sent to vLLM over CUDA IPC.</li>
+</ul>
+<figure><figcaption>Full-model LoRA RL on 32 GB200 GPUs, first 41 steps · DAPO-Math-17K, 256 responses per step</figcaption></figure>
+<p>Over the first 41 steps, all 18.6M generated tokens have identical log-probs in vLLM and the trainer, and the PPO KL is exactly 0 at every step. The code and recipe will be available in <a href="https://github.com/vllm-project/zero-mismatch-rl" target="_blank" rel="noopener noreferrer nofollow">vllm-project/zero-mismatch-rl</a>.</p>
+<h2>Acknowledgements</h2>
+<p>Z.ai: Yuxuan Zhang</p>
+<p>vLLM Ascend: Xiaohui Guo, Tao Chen, Bonan Wang, Jiahang Li, Rongfan Li</p>
+<p>vLLM: Ming Gao, Zhewen Li, Juntian Liu, Siyu Liu, Ao Shen, Guohong Wen, Taoyu Zhu</p>
+<p>Thanks to Z.ai, vLLM Ascend, vLLM, and SemiAnalysis for AgentX.</p></div></div></div>
+  <div class="footer">
+    本文由 AI热点监控系统自动抓取 · 内容版权归原作者/网站所有<br>
+    快照仅用于学习交流，如需转载请访问原文
+  </div>
+</div>
+</body>
+</html>
