@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<title>Ling-3.3-flash 正式开源，以更高智效比完成复杂智能体任务 - AI热点快照</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:#f8f9fa;color:#1a1a2e;line-height:1.8;min-height:100vh}
+.top-bar{background:#fff;border-bottom:1px solid #e5e7eb;padding:10px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10}
+.top-bar .logo{font-size:14px;font-weight:700;color:#0d9488}
+.top-bar .sep{color:#d1d5db}
+.top-bar .source{font-size:13px;color:#6b7280}
+.top-bar .back{margin-left:auto;font-size:13px;color:#0d9488;text-decoration:none}
+.top-bar .back:hover{text-decoration:underline}
+.container{max-width:760px;margin:0 auto;padding:40px 24px 80px}
+.article-title{font-size:1.8rem;font-weight:700;line-height:1.35;margin-bottom:16px;color:#1a1a2e}
+.article-meta{display:flex;flex-wrap:wrap;gap:16px;padding-bottom:20px;margin-bottom:28px;border-bottom:1px solid #e5e7eb;font-size:14px;color:#6b7280}
+.article-meta a{color:#0d9488;text-decoration:none}
+.article-meta a:hover{text-decoration:underline}
+.article-body{font-size:16.5px;line-height:1.85;color:#1f2937}
+.article-body p{margin-bottom:1.2em;text-align:justify}
+.article-body h1,.article-body h2,.article-body h3{font-size:1.25em;font-weight:700;margin:1.6em 0 0.6em;color:#1a1a2e}
+.article-body a{color:#0d9488}
+.article-body pre,.article-body code{background:#f1f5f9;border-radius:4px;font-size:0.9em}
+.article-body pre{padding:16px;overflow-x:auto;margin:1em 0}
+.article-body code{padding:2px 6px}
+.article-body blockquote{border-left:3px solid #0d9488;padding-left:16px;color:#4b5563;margin:1em 0}
+.article-body ul,.article-body ol{padding-left:1.6em;margin-bottom:1em}
+.article-body li{margin-bottom:0.4em}
+.article-body figure{margin:1.2em 0}
+.article-body figcaption{font-size:13px;color:#9ca3af;text-align:center;margin-top:6px}
+.footer{margin-top:48px;padding-top:20px;border-top:1px solid #e5e7eb;font-size:13px;color:#9ca3af;text-align:center}
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <a class="back" href="../" style="font-size:13px;color:#6b7280;text-decoration:none">← 日报首页</a>
+  <span class="sep">|</span>
+  <span class="logo">AI热点快照</span>
+  <span class="sep">|</span>
+  <span class="source">AIHOT 模型发布</span>
+  <a class="back" href="https://developer.ant-ling.com/zh-CN/blogs/ling-3.3-flash" target="_blank" rel="noopener noreferrer">查看原文 ↗</a>
+</div>
+<div class="container">
+  <h1 class="article-title">Ling-3.3-flash 正式开源，以更高智效比完成复杂智能体任务</h1>
+  <div class="article-meta">
+    
+    <span>来源: AIHOT 模型发布</span>
+    <span>快照日期: 2026-12-26</span>
+  </div>
+  <div class="article-body"><div><div><p><span><span></span></span></p>
+<p><em>上方动效源自 Ling-3.3-flash 生成的可编辑网页。</em></p>
+
+<p>我们相信，Flash 模型能够完成大多数真实世界的生产任务。从跨应用协作、代码修复，到专业文档分析和 3D 交互创作，要让智能体承担更多复杂任务，就需要兼顾任务完成质量、响应速度和服务成本。为此，我们持续迭代 Flash 模型，探索智效比上限，让同样的算力既能支撑更复杂的任务，也能服务更多用户。</p>
+<p>今天，我们正式发布并开源 <strong>Ling-3.3-flash</strong>。这款多模态语言模型支持原生的 1M Token 上下文，并在智效比上更进一步。</p>
+<ul>
+<li><strong>同等参数规模下，智效比较上一代大幅提升。</strong> 从 3.1 到 3.3，百灵的 Flash 模型总参数与激活参数保持在约 560B 和 25B。以 Artificial Analysis 的智能指数为参考，Ling-3.3-flash 从上一代的 <strong>30 分提升至 41 分</strong>，在多项智能体任务上比肩数倍尺寸的前沿模型。同时单任务平均输出 Token 数从 26.7 万降至 19.5 万，<strong>减少约 27%</strong>。</li>
+<li><strong>在相同的硬件配置下，复杂智能体任务推理吞吐量更高。<strong>通过模型架构与推理引擎的协同优化，在时延要求相同、输入长度为 128K 至 256K Token 的代码生成测试中，Ling-3.3-flash 的</strong>最大请求吞吐量达到上一代的 2.75 倍</strong>。</li>
+<li><strong>从创意验证到专业办公，驱动智能体承担更多真实工作。</strong> Ling-3.3-flash 能用代码把创意变成精美的 3D 原型、交互网页和动画短片，也能操作专业软件，协助团队整理素材、修改设计稿、审阅专业文档。</li>
+</ul>
+
+<p>在 <a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking" target="_blank" rel="noopener noreferrer nofollow">Artificial Analysis Intelligence Index v5.1.1 </a> 评测中，Ling-3.3-flash 的智能指数相比上代大幅提升 11 分，同时得益于高效的大规模强化学习策略，每项任务的平均输出 Token 数减少约 27%。</p>
+<p><span><span></span></span></p>
+<p>相比上一代，Ling-3.3-flash 的基础知识更加扎实，对自身知识边界的判断也更加准确。在专业知识问答评测 AA-Omniscience v1.1 中，模型的回答准确率从 31.8% 提升至 34.0%，<strong>幻觉率从 34.7% 降至 20.8%，相对降幅达 40%</strong>。</p>
+<p>在复杂知识工作方面，Ling-3.3-flash 展现出更强的推理与执行能力。在企业工作流自动化评测 <a href="https://artificialanalysis.ai/evaluations/automationbench-aa" target="_blank" rel="noopener noreferrer nofollow">AutomationBench-AA v1.5 </a> 中，模型的平均目标完成度从 <strong>54.5% 提升至 78.7%，提升了 24.2 个百分点</strong>。在高难度多模态推理评测 HLE-Diamond 中，正确率从 18.5% 提升至 37.1%，在科研工作流评测 Terminal-Bench-Science 0.1 中，任务完成率从 19.5% 提升至 39%。</p>
+<p>Ling-3.3-flash 的编程智能体能力同样取得了显著进步。在终端任务评测 Terminal-Bench 4.1 中，任务完成率从 35.4% 提升至 61.1%，在开源仓库维护评测 <a href="https://artificialanalysis.ai/evaluations/frontiercode-2-0" target="_blank" rel="noopener noreferrer nofollow">FrontierCode-AA </a> 中，任务完成率从 <strong>17.4% 提升至 23.9%</strong>。此外，在网络安全、仓库级开发等对长程规划与持续执行能力要求更高的复杂编程任务中，模型的表现也显著优于上一代。</p>
+<p>下图总结了更详细的评测对比。尽管参数规模远小于竞品模型，Ling-3.3-flash 仍能以显著更低的成本，在多项任务上达到甚至超越竞品水平，展现出卓越的智效比。</p>
+<p><span><span></span></span></p>
+
+<p>针对长程智能体任务中预填充（Prefill）和解码（Decode）阶段的序列长度分布特征，我们协同优化了模型架构、预训练策略与推理引擎。<strong>在参数规模不变的情况下，Ling-3.3-flash 进一步提升了复杂任务的完成质量和长上下文推理效率。</strong></p>
+<p>在模型架构上，我们将 Ling-3.2-flash 中的 MLA 升级为压缩稀疏注意力（CSA），采用 <strong>7∶1 的混合注意力架构</strong>，每组由 7 层 KDA 和 1 层 CSA 组成。为提升 1M 超长上下文下的训练与推理效率，我们在索引器（Indexer）中引入 <strong>4∶1 的序列压缩机制</strong>，并设计了高效的稀疏注意力 CUDA 算子。同时，我们重构了中训练流程并扩大了训练规模，同步推进稀疏注意力改造与训练窗口扩展，为后训练阶段进一步激发各类智能体能力奠定基础。</p>
+<p><span><span></span></span></p>
+<p>在推理引擎上，我们优化了稀疏注意力的并行计算、KDA 算子融合与 MoE 专家路由，在后训练中采用 W4A8 精度训练，同时训练了 DSpark 投机解码模块，进一步提升智能体任务中的生成速度。在相同硬件配置与时延约束下，Ling-3.3-flash 在 128K 至 256K Token 的代码生成测试中，最大请求吞吐量达上一代的 2.75 倍。在 8 卡 H20-3E 部署下，覆盖 20K 至 1M Token 的六档测试中，单请求平均生成速度均超过 250 tokens/s。</p>
+
+<p>游戏的新玩法、页面的新交互，往往要亲手试一试，才知道效果如何。Ling-3.3-flash 可以用代码把想法做成能试玩的游戏原型，把设计稿变成可交互的网页，也能让画面跟着音乐的节奏动起来。</p>
+<p>在日常办公中，模型还能结合视觉理解、工具调用与文档推理，在团队熟悉的软件里完成工作。</p>
+<h3>3D Coding｜用代码构建可交互的三维场景<span></span></h3>
+<p>Ling-3.3-flash 能根据自然语言描述，用代码搭建三维场景，还原物体的结构与材质，并让场景实时响应用户操作。开发者可以用它制作可试玩的游戏原型，也可以展示复杂机械的运作过程。</p>
+<h4>01　射击、赛车与跑酷的可玩原型<span></span></h4>
+<p>游戏团队验证玩法时，需要亲手试一试瞄准、过弯和跳跃的手感。Ling-3.3-flash 用代码搭建了码头防守、山地赛车和跑酷三种可试玩的原型，弹药量、车速和得分随操作实时变化。</p>
+
+<h4>02　用代码还原故宫建筑与机械结构<span></span></h4>
+<p>制作 3D 展示时，观众既要看清整体结构，也要能靠近观察细节。Ling-3.3-flash 用代码构建故宫建筑群和机械模型，镜头从建筑线框推进到太和殿的琉璃瓦和匾额，也能展示机甲关节与火箭着陆支腿的运动。</p>
+
+<h3>视觉参考编程能力升级｜从一张参考图到可交互的应用<span></span></h3>
+<p>Ling-3.3-flash 进一步提升了视觉参考编程能力。给定一张海报、设计稿或概念图，模型能够理解画面中的视觉元素、布局和空间关系，用代码还原设计细节，并结合场景实现相应的交互逻辑。无论是网页开发还是创意原型设计，都可以从一张参考图开始。</p>
+<h4>03　海报转交互网页｜把海报变成交互菜单与星图<span></span></h4>
+<p>还原页面的视觉设计，让画面中的元素响应用户操作。Ling-3.3-flash 根据参考图编写交互代码，让用户逐层查看汉堡配料、点选星云，或在《逐潮航记》中选定目的地，观察帆船沿航线驶向岛屿。</p>
+
+<h4>04　参考图转交互原型｜从毛绒小镇到黄昏赛道<span></span></h4>
+<p>还原参考图中的场景与材质，让静态画面变得可探索、可交互。Ling-3.3-flash 用代码将参考图转化为 3D 互动场景。你可以在《毛绒小镇》里沿着毛线小路漫步，在《桃枝风信》中轻点落花，看花瓣随风飘散，还可以轻触水晶蝴蝶让它振翅，或驾驶赛车在黄昏的海岸边漂移过弯。</p>
+
+<h3>Code2Video 能力升级｜用代码编排画面、镜头与音乐<span></span></h3>
+<p>Ling-3.3-flash 进一步提升了用代码生成视频（Code2Video）的能力。它能理解自然语言描述中的动作逻辑、镜头运动和音乐节奏，并用代码控制画面中的每个元素何时出现、如何运动、怎样相互配合。从科普动画、三维场景到音乐动效，下面两个例子展示了这些能力。</p>
+<h4>05　三维动画｜一张纸折出的山谷<span></span></h4>
+<p>用代码构建三维场景，设计连贯的镜头运动。为纸艺展制作开场短片，既要让观众看清一张纸的折痕，也要让人感受到整座山谷的纵深。Ling-3.3-flash 用代码“折”出山峰、树木和房屋，用纸张纹理与柔和的阴影表现层次。镜头沿河推向拱桥，跟随岸边跃起的折纸狐狸，再缓缓拉远，热气球和整座山谷一同进入画面。</p>
+
+<h4>06　音乐动效｜让字母踩准每一个鼓点<span></span></h4>
+<p>将视觉动效与原创配乐按节拍同步编排。在动效设计师 LING 的作品集中，字母本身就是作品。Ling-3.3-flash 用代码生成画面与原创配乐，将 128 BPM 的 8 小节音乐编排成 8 段动效。三层彩色字样叠印成“COLOR”，“RHYTHM”随鼓点跳动，最后 24 条切片从两侧合拢，拼出“LING”的署名。</p>
+
+<h3>Working Agent｜让智能体走进编辑、设计与法务工作<span></span></h3>
+<p>Ling-3.3-flash 能读懂软件界面和业务材料，在不同应用间整理素材，也能根据用户反馈修改设计稿。处理合规初审这类专业任务时，模型可以交叉核对多份文件，逐条列出判断依据，方便法务复核。</p>
+<h4>07　跨应用协作｜为《Wild Places》选片与署名<span></span></h4>
+<p>杂志编辑选片后，还要逐张核对摄影师和图片出处。Ling-3.3-flash 操作 PhotoPrism，为第 14 期相册选入海岸与山景照片，再切换到思源笔记，整理两张照片的作者和来源，供编辑核对。</p>
+
+<h4>08　平面设计｜一张人像，九版音乐节海报<span></span></h4>
+<p>音乐节海报需要适配街边砖墙、商场弧形灯箱和公交站台。Ling-3.3-flash 操作设计软件，基于同一张人像制作 9 版可编辑方案。用户选定后，它按要求替换人像、调整排版，并生成不同投放位置的实景预览。</p>
+
+<h4>09　合规初审｜海外业务合规审查<span></span></h4>
+<p>英国返现活动上线前，法务需要逐一核对活动方案、牌照范围及监管要求。Ling-3.3-flash 通过多份材料的交叉比对，梳理出 7 项合规审查要点，逐项列明条款原文及适用理由，让合规审查更高效，判断依据更清晰。</p>
+<p><em>注：演示中的报告已做脱敏处理。</em></p>
+
+
+<p><strong>代码变更的影响分析与验证。</strong> 我们将进一步探索如何结合跨文件调用关系与数据依赖，识别代码改动可能影响的模块，生成覆盖边界条件的测试用例，并根据回归测试结果修正补丁。</p>
+<p><strong>多模态文档的证据定位与一致性校验。</strong> 我们希望模型在跨页推理中更准确地对齐正文、图表和脚注，将关键结论定位到具体段落或表格单元格，检查引用、计算口径与适用条件是否一致。</p>
+<p><strong>知识问答中的置信度校准。</strong> 我们将探索如何让模型对答案的置信度更准确地反映实际正确率，并在证据不足时触发补充检索与交叉验证。对仍有冲突的信息，明确区分已核实的事实与尚待验证的推断。</p>
+
+<p><a href="https://chat.ant-ling.com/chat" target="_blank" rel="noopener noreferrer nofollow">Ling Studio </a> 已同步提供 Ling-3.3-flash 的在线体验和 API 服务。参照<span>快速开始</span>即可发起首次调用，费用见<span>模型定价</span>。</p>
+<h3>模型下载与部署<span></span></h3>
+<p>Ling-3.3-flash 的最大文本输出长度为 <strong>1M Token</strong>。开发者可以从 <a href="https://huggingface.co/inclusionAI/Ling-3.3-flash" target="_blank" rel="noopener noreferrer nofollow">Hugging Face </a> 或 <a href="https://modelscope.cn/models/inclusionAI/Ling-3.3-flash" target="_blank" rel="noopener noreferrer nofollow">ModelScope </a> 下载模型权重，查看部署指南。</p>
+<p>为方便开发者使用国产算力部署模型，Ling-3.3-flash 已同步适配<strong>平头哥真武系列 AI 芯片</strong>。真武芯片已在蚂蚁阿福、灵光等核心 C 端产品的生产环境中规模化部署，稳定承接海量并发请求。</p>
+<p><a href="https://github.com/inclusionAI/Ling-Harness" target="_blank" rel="noopener noreferrer nofollow">Ling-Harness </a> 也已开源，开发者可以将它接入现有的代码仓库和测试流程。</p>
+<p>欢迎开发者将百灵接入自己的工作流程，和我们一起探索面向真实世界的开放智能。</p></div></div></div>
+  <div class="footer">
+    本文由 AI热点监控系统自动抓取 · 内容版权归原作者/网站所有<br>
+    快照仅用于学习交流，如需转载请访问原文
+  </div>
+</div>
+</body>
+</html>
