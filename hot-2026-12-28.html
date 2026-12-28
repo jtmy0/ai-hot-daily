@@ -91,7 +91,7 @@ body { background: var(--bg-outer); font-family: var(--font-body); min-height: 1
       <a class="back-link" href="./">← 归档首页</a>
       <h1>AI 热点日报</h1>
       <div class="subtitle">
-        <span class="date">2026年12月28日，星期一 · 道法术器解读</span>
+        <span class="date">2026年12月28日，星期一· 含新增 · 道法术器解读</span>
         <div class="controls">
           <button id="expandAll">展开全部</button>
           <button id="collapseAll">收起全部</button>
@@ -103,221 +103,197 @@ body { background: var(--bg-outer); font-family: var(--font-body); min-height: 1
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>语音识别走向基础设施化</h3>
-            <div class="meta">GitHub Trending · 🔥 55 · 11小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> AI繁荣下的结构性断层</h3>
+            <div class="meta">Hacker News · 🔥 50 · 3小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：语音识别正从差异化能力变为通用基础设施，开源模型把边际成本压向零，竞争焦点转向<strong>数据闭环与场景集成</strong>而非模型本身。
-<strong>法</strong>：用大规模弱监督数据换取泛化能力，以开源换取生态采用率，再通过托管服务与垂直场景变现，适用于所有能力型AI产品。
-<strong>术</strong>：
-- 在自有语料上做小样本微调，验证领域词表与口音鲁棒性
-- 评估本地部署与API调用的成本拐点，按调用量分层选型
-- 将识别结果接入下游结构化流程，而非停留在转写
-<strong>器</strong>：Whisper、faster-whisper、WhisperX、Hugging Face 模型库。</p>
-<a class="source-link" href="https://github.com/openai/whisper" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI繁荣的瓶颈正从算力与模型能力转向电力、供应链与组织承载力的<strong>结构性约束</strong>，增长曲线终将撞上物理与制度边界。<strong>法</strong>：任何高速扩张的技术周期都应同步做<strong>瓶颈审计</strong>，识别最慢的一环而非最快的一环，把资源投向约束点。<strong>术</strong>：
+- 梳理从芯片、数据中心到电网的交付周期，标出最长链路
+- 用单位算力成本与能耗做压力测试，评估扩张上限
+- 提前锁定长期电力与产能合约，而非临时采购
+<strong>器</strong>：数据中心能耗监测平台、供应链风险数据库、电网接入排期工具。</p>
+<a class="source-link" href="https://www.innerkore.com/blog/ai-boom-fault-lines/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.18s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>AI客户端供应链信任危机</h3>
-            <div class="meta">Hacker News · 🔥 52 · 刚刚</div>
+            <h3><span class="badge-icon"> 🔄</span> 文档转LLM可读格式成刚需</h3>
+            <div class="meta">GitHub Trending · 🔥 74 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI客户端正在成为新的<strong>信任边界</strong>，模型能力之外，分发渠道与更新链路的安全性将决定企业采用速度，供应链攻击会从服务器端前移到终端。
-<strong>法</strong>：把第三方AI工具按数据敏感度分级，对可执行更新链路做独立校验，用<strong>最小权限与可审计</strong>替代默认信任，适用于所有引入外部AI组件的组织。
-<strong>术</strong>：
-- 对桌面AI客户端做网络出站与文件访问审计，记录异常外联
-- 锁定版本并校验更新包签名，禁用自动静默升级
-- 敏感环境改用隔离账户或容器运行，限制剪贴板与本地文件权限
-<strong>器</strong>：Claude Desktop、Little Snitch、Wireshark、容器沙箱、SBOM 工具。</p>
-<a class="source-link" href="https://twitter.com/addyosmani/status/2137276318526148657" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI应用的价值重心正从模型本身下移到<strong>数据供给管道</strong>，非结构化文档的清洗与结构化是长期刚需，谁掌握入口谁掌握上下文质量。<strong>法</strong>：把脏数据治理做成<strong>标准化中间层</strong>，输出统一格式供下游模型消费，一次建设多场景复用。<strong>术</strong>：
+- 用 MinerU 将 PDF、Office 批量转为 Markdown/JSON，保留表格与公式结构
+- 建立转换质量抽检流程，对复杂版式做人工校验
+- 将输出接入 RAG 或 Agent 管线，按需切分与索引
+<strong>器</strong>：MinerU、LangChain、向量数据库、OCR 辅助工具。</p>
+<a class="source-link" href="https://github.com/opendatalab/MinerU" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.26s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>文档解析成Agent前置基建</h3>
-            <div class="meta">GitHub Trending · 🔥 75 · 11小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> AI介入数学证明的加速效应</h3>
+            <div class="meta">IT之家·人工智能 · 🔥 100 · 21小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：Agent 落地的瓶颈不在推理而在<strong>非结构化数据的可用性</strong>，文档解析正从辅助工具升级为数据入口层，谁掌握高质量结构化管线，谁就掌握下游Agent的上下文质量。
-<strong>法</strong>：把复杂文档统一转为机器可读的中间格式，保留版面与表格结构，再按任务切分检索，适用于所有知识密集型自动化场景。
-<strong>术</strong>：
-- 先做版面与表格识别，再转 Markdown/JSON，避免纯文本丢失结构
-- 对公式、扫描件单独设校验环节，抽样比对原文
-- 输出按语义块切分并附来源定位，便于检索与溯源
-<strong>器</strong>：MinerU、PyMuPDF、Docling、Unstructured、向量数据库。</p>
-<a class="source-link" href="https://github.com/opendatalab/MinerU" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI 正从辅助工具进入<strong>原创性知识生产</strong>环节，数学证明这类可验证领域将成为最先被系统性攻克的阵地，验证成本低使其成为AI能力的试金石。<strong>法</strong>：选择<strong>可自动验证</strong>的领域作为突破口，用形式化验证闭环替代人工评审，形成快速迭代的证明流水线。<strong>术</strong>：
+- 将猜想拆解为可形式化的子命题，交由模型生成候选证明
+- 用 Lean 等证明助手做机器校验，过滤无效路径
+- 记录从弱形式到强形式的推进节奏，评估模型贡献边界
+<strong>器</strong>：Lean、Coq、GitHub 预印本仓库、形式化数学库。</p>
+<a class="source-link" href="https://www.ithome.com/1/048/260.htm" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.33999999999999997s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>单卡推理优化成新战场</h3>
-            <div class="meta">Hacker News · 🔥 51 · 4小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> 英伟达吃掉全球EUV产能近一成</h3>
+            <div class="meta">Hacker News · 🔥 63 · 23小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：大模型推理正从云端集群向单卡极致优化下沉，<strong>单位算力成本</strong>而非模型规模成为竞争焦点。<strong>法</strong>：在硬件约束下做算子融合、量化与内存复用，把推理成本压到可规模化部署的阈值，适用于所有边缘与私有化场景。<strong>术</strong>：先做显存占用剖析定位瓶颈，再叠加低比特量化与KV缓存压缩，最后用批处理调度提升吞吐。<strong>器</strong>：DeepSeek-v4.1-Flash、GB10单卡、vLLM、llama.cpp、TensorRT-LLM。</p>
-<a class="source-link" href="https://runtimenotes.com/blog/optimizing-deepseek-v4-1-flash-1214-inference-on-a-single-gb10/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI算力扩张已从芯片设计竞争转为对全球稀缺制造资源的争夺，先进制程产能正成为比算法更硬的约束。<strong>法</strong>：把上游关键设备产能当作战略指标来跟踪，用产能占用率预判供给瓶颈和议价权转移，适用于任何重资产供应链行业。<strong>术</strong>：1. 建立EUV/先进封装产能占用率月度跟踪表，区分训练卡与推理卡需求；2. 评估代工与设备端的排产优先级变化对交付周期的影响；3. 对依赖单一制程的供应商做产能替代预案。<strong>器</strong>：ASML EUV光刻机、台积电先进制程产线、CoWoS先进封装、H100/B200系列GPU。</p>
+<a class="source-link" href="https://epoch.ai/data-insights/nvidia-euv-capacity-share" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
-      <div class="entry" data-cat="ai" style="animation-delay: 0.42000000000000004s;">
+      <div class="entry" data-cat="other" style="animation-delay: 0.42000000000000004s;">
         <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-1);"></div>
+          <div class="bullet" style="background: var(--tab-6);"></div>
           <div class="info">
-            <h3>AI债务保险创纪录的警示</h3>
-            <div class="meta">Hacker News · 🔥 59 · 8小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> 人工智能法草案进入人大初审</h3>
+            <div class="meta">IT之家·人工智能 · 🔥 100 · 9小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI资本开支正从股权融资转向<strong>债务杠杆</strong>，信用风险开始被金融体系定价，行业进入成本约束期。<strong>法</strong>：用保险与对冲工具把技术不确定性转化为可定价的财务风险，适用于任何重资产扩张周期。<strong>术</strong>：核查供应商的债务结构与现金流覆盖倍数，对长周期算力合同做违约条款压力测试，把融资成本纳入项目回报模型。<strong>器</strong>：信用违约互换、债券利差数据、企业财报与评级报告。</p>
-<a class="source-link" href="https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI监管正从部门规章上升为法律层级，合规成本将内化为行业准入门槛，先合规者获得结构性优势。<strong>法</strong>：在立法窗口期把监管要求前置为产品设计约束，用合规能力换取市场准入和客户信任，适用于所有强监管行业。<strong>术</strong>：1. 对照草案梳理训练数据来源、生成内容标识、安全评估三类高风险条款；2. 建立模型上线前的合规检查清单与留痕机制；3. 指定合规责任人并预留备案与审计预算。<strong>器</strong>：生成式AI服务备案系统、内容标识水印工具、数据来源审计日志、第三方安全评估机构。</p>
+<a class="source-link" href="https://www.ithome.com/1/048/329.htm" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.5s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>平台治理权与透明度博弈</h3>
-            <div class="meta">Hacker News · 🔥 57 · 刚刚</div>
+            <h3><span class="badge-icon"> 🔄</span> AI黑客攻击50余家支付机构</h3>
+            <div class="meta">36kr · 🔥 54 · 12小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI能力越强，<strong>平台治理权</strong>与公共监督的张力越突出，内容审核规则本身成为信任基础设施。<strong>法</strong>：把治理决策过程透明化并保留可审计记录，用程序正义换取长期信任，适用于所有平台型组织。<strong>术</strong>：公开删帖与限流规则及申诉路径，保留操作日志供第三方复核，对争议内容做独立披露而非静默处理。<strong>器</strong>：Hacker News、公开审计日志、内容申诉系统、第三方监督机制。</p>
-<a class="source-link" href="https://news.ycombinator.com/item?id=51080871" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：攻击成本因AI大幅下降，防御方必须从人工响应转向自动化对抗，安全投入的边际收益正在重新定价。<strong>法</strong>：把身份验证与交易风控做成实时自适应系统，用行为基线替代静态规则，适用于所有高频资金流转场景。<strong>术</strong>：1. 对高权限账户强制多因素认证并缩短会话有效期；2. 建立转账行为的实时异常评分，对偏离基线的大额操作触发人工复核；3. 定期用AI模拟攻击做红队演练，验证风控规则有效性。<strong>器</strong>：行为风控引擎、多因素认证、SIEM日志平台、AI红队测试工具、交易反欺诈系统。</p>
+<a class="source-link" href="https://www.36kr.com/p/4131093897570053" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
-      <div class="entry" data-cat="ai" style="animation-delay: 0.58s;">
+      <div class="entry" data-cat="other" style="animation-delay: 0.58s;">
         <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-1);"></div>
+          <div class="bullet" style="background: var(--tab-6);"></div>
           <div class="info">
-            <h3>Agent接入全网数据成标配</h3>
-            <div class="meta">GitHub Trending · 🔥 100 · 11小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> 小参数OCR模型走向端侧</h3>
+            <div class="meta">蚂蚁 inclusionAI：HuggingFace 新模型 · 🔥 100 · 6小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI Agent 的竞争焦点正从模型能力转向<strong>数据接入广度</strong>，能读取并检索社交与视频平台的能力正在成为基础配置而非差异化优势。<strong>法</strong>：把封闭平台的数据通过统一接口暴露给 Agent，用<strong>数据可达性</strong>换取 Agent 的实用价值，适用于任何需要外部信息输入的智能体产品。<strong>术</strong>：优先接入高频信息源（Twitter、Reddit、YouTube），抽象出统一的读取与搜索接口，再按平台限流做缓存与降级。<strong>器</strong>：Agent-Reach、Twitter/Reddit/YouTube API、GitHub Trending。</p>
-<a class="source-link" href="https://github.com/Panniantong/Agent-Reach" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：模型能力正从参数规模竞赛转向单位成本与部署位置的竞争，0.8B 级专用模型说明垂直任务已能在端侧或私有环境闭环。<strong>法</strong>：用<strong>任务专用小模型替代通用大模型调用</strong>，把推理成本、延迟和数据合规一次性压到最低，适用于所有高频重复的识别与抽取场景。<strong>术</strong>：1. 先统计文档类型分布，锁定票据、合同、表单等高频子集；2. 用自有样本做小样本微调并对比通用模型的准确率与单页成本；3. 在本地或私有云部署，验证吞吐与离线可用性。<strong>器</strong>：DT-OCR-1.0、PaddleOCR、ONNX Runtime、vLLM 或 llama.cpp 端侧推理框架。</p>
+<a class="source-link" href="https://huggingface.co/inclusionAI/DT-OCR-1.0" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.66s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>个人AI情报雷达走向自建</h3>
-            <div class="meta">GitHub Trending · 🔥 91 · 11小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> Agent接入全网数据成标配</h3>
+            <div class="meta">GitHub Trending · 🔥 100 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：信息过载下，<strong>个性化情报聚合</strong>正从媒体机构的产品变成个人可自建的基础设施，AI 摘要与双语输出降低了自建门槛。<strong>法</strong>：用定时抓取加模型摘要构建<strong>个人情报流水线</strong>，把信息筛选成本从人工阅读转移到自动化管线，适用于任何高频信息监控场景。<strong>术</strong>：配置固定信源清单与抓取频率，用模型生成中英双语简报，设置去重与优先级排序规则。<strong>器</strong>：Horizon、RSS 源、LLM 摘要接口、GitHub Trending。</p>
-<a class="source-link" href="https://github.com/Thysrael/Horizon" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：智能体的瓶颈已从推理能力转移到<strong>实时外部数据获取</strong>，谁能低成本接入社交与视频平台，谁就掌握上下文优势。<strong>法</strong>：把分散平台封装为统一检索接口，让智能体以<strong>工具调用</strong>方式按需取数，而非预训练或全量爬取，可复用于任何多源信息聚合产品。<strong>术</strong>：1. 梳理目标平台清单，优先接入有公开 API 或稳定解析路径的源；2. 统一返回结构并加缓存与限流，控制调用成本；3. 对抓取内容做去重、时间戳标注与来源溯源，降低幻觉。<strong>器</strong>：Agent-Reach、Twitter/Reddit/YouTube API、Playwright、向量数据库与 MCP 类工具协议。</p>
+<a class="source-link" href="https://github.com/Panniantong/Agent-Reach" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.74s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>Agent技能包切入2D美术生产</h3>
-            <div class="meta">GitHub Trending · 🔥 70 · 11小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> 自主攻击Agent进入红队</h3>
+            <div class="meta">GitHub Trending · 🔥 85 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：Agent 能力正以<strong>可复用技能包</strong>的形式模块化分发，垂直生产环节（如 2D 美术）成为技能封装的首批落地场景。<strong>法</strong>：把单一生产任务拆成标准化技能，用<strong>请求到产出</strong>的端到端封装降低使用门槛，适用于任何可被流程化的创意生产环节。<strong>术</strong>：将角色、动作、地图拆为独立技能分别验证，用固定提示模板保证风格一致，保留人工审核节点控制质量。<strong>器</strong>：agent-sprite-forge、2D 游戏美术生成模型、GitHub Trending。</p>
-<a class="source-link" href="https://github.com/0x0funky/agent-sprite-forge" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：安全攻防正从人工经验驱动转向<strong>智能体自主执行</strong>，攻击面探测与利用链编排的成本被大幅压缩，防守方的时间窗口同步缩短。<strong>法</strong>：把渗透测试拆成侦察、验证、报告三段，由智能体承担<strong>可重复的侦察与验证</strong>，人类保留授权与最终判定，适用于所有高风险自动化场景。<strong>术</strong>：1. 仅在隔离靶场或书面授权范围内运行，配置明确的目标白名单；2. 记录完整操作日志与工具调用链，便于复盘与合规审计；3. 将发现的漏洞自动映射到 CVE 与修复建议，形成可交付报告。<strong>器</strong>：Decepticon、Nmap、Burp Suite、Metasploit、容器化靶场与审计日志系统。</p>
+<a class="source-link" href="https://github.com/BitterSecurity/Decepticon" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.82s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>模型厂商开源演示资产</h3>
-            <div class="meta">GitHub Trending · 🔥 63 · 11小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> 微信客户端开源化与Agent接入</h3>
+            <div class="meta">GitHub Trending · 🔥 77 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：模型能力竞争正从参数规模转向<strong>可复现的工程资产</strong>，官方开源 demo 代码本质是把技术优势转化为开发者生态锁定。
-<strong>法</strong>：把内部验证用的脚本、提示词和流程打包公开，用<strong>低门槛复现</strong>换取社区贡献和调用量，适用于所有平台型技术产品。
-<strong>术</strong>：
-- 拉取仓库跑通官方 demo，记录依赖版本与失败点
-- 抽取提示词模板和脚本结构，改造成自有业务的最小可运行样例
-- 对比官方实现与自研方案的输出差异，定位能力边界
-<strong>器</strong>：google-gemini/demolab、Gemini API、GitHub Actions。</p>
-<a class="source-link" href="https://github.com/google-gemini/demolab" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：超级App的封闭生态正被开源客户端与Agent接口逐步撬开，入口控制权从平台向开发者转移是长期趋势。<strong>法</strong>：以开源替代客户端切入高频场景，先建立开发者使用习惯，再通过API与Agent集成形成生态依赖，适用于所有封闭平台型产品。<strong>术</strong>：1. 评估协议合规与账号封禁风险，明确可承受的灰度范围；2. 优先接入消息收发与群管理两类高频API；3. 用Agent封装成可编排工具，验证自动化场景的稳定性。<strong>器</strong>：agent-wechat、OpenClaw、桌面CLI与本地API网关。</p>
+<a class="source-link" href="https://github.com/thisnick/agent-wechat" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.9s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>云端真机集群承载智能体</h3>
-            <div class="meta">GitHub Trending · 🔥 52 · 11小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> 云端真机集群承载移动Agent</h3>
+            <div class="meta">GitHub Trending · 🔥 71 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：智能体的落地瓶颈不在推理而在<strong>真实设备环境</strong>，移动端真机云化是 agent 从演示走向生产的基础设施层。
-<strong>法</strong>：把稀缺的物理终端抽象为可编排的云资源，按需分配、按量计费，用<strong>环境即服务</strong>降低自动化测试与运营的边际成本。
-<strong>术</strong>：
-- 梳理业务所需的机型、系统版本与网络条件，形成设备矩阵清单
-- 将关键操作脚本化，接入云端真机做回归与稳定性验证
-- 评估并发规模与单次任务成本，确定自建还是租用
-<strong>器</strong>：lusor-ai/lusor、Android/iOS 真机云、Appium、ADB。</p>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：Agent落地瓶颈已从模型能力转向<strong>真实设备执行环境</strong>，云端真机集群成为移动自动化的基础设施层。<strong>法</strong>：把稀缺物理资源（真机、账号、网络）池化并按需调度，用规模化供给换取Agent开发者的迁移成本，适用于所有重资产测试与执行场景。<strong>术</strong>：1. 先跑通单机远程控制与状态回传链路；2. 建立设备池调度与并发隔离机制，避免账号关联；3. 提供标准化SDK，把设备能力抽象为Agent可调用接口。<strong>器</strong>：lusor-ai/lusor、iOS与Android真机云、ADB与WebDriverAgent。</p>
 <a class="source-link" href="https://github.com/lusor-ai/lusor" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
-      <div class="entry" data-cat="ai" style="animation-delay: 0.98s;">
+      <div class="entry" data-cat="dev" style="animation-delay: 0.98s;">
         <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-1);"></div>
+          <div class="bullet" style="background: var(--tab-2);"></div>
           <div class="info">
-            <h3>AI黑客攻击支付机构</h3>
-            <div class="meta">36kr · 🔥 57 · 3小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> 长代码生成推动3D交互落地</h3>
+            <div class="meta">36kr · 🔥 63 · 9小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：攻击成本因 AI 大幅下降，<strong>防御方必须假设对手已具备规模化自动化能力</strong>，安全投入从人力巡检转向机器对抗。
-<strong>法</strong>：用攻击者视角做持续验证，把身份认证、交易风控、异常检测三层做成可自动响应的闭环，而非依赖单点规则。
-<strong>术</strong>：
-- 排查企业账户的登录、转账、改绑等高风险动作是否具备多因子与行为校验
-- 建立异常交易实时拦截与人工复核通道，缩短响应时间
-- 定期用自动化工具做红队演练，验证风控规则有效性
-<strong>器</strong>：多因子认证、交易风控引擎、SIEM 日志平台、红队自动化工具。</p>
-<a class="source-link" href="https://www.36kr.com/p/4131093897570053" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：模型单次生成万行级可运行代码，标志AI从片段补全进入<strong>完整工程交付</strong>阶段，3D与实时交互成为新的验证场。<strong>法</strong>：用高复杂度、强视觉反馈的Demo作为能力标尺，把技术突破转化为可传播的案例，再反向拉动开发者采用，适用于所有模型能力发布。<strong>术</strong>：1. 选取渲染、物理、交互三类硬指标作为评测基准；2. 复现时拆分为模块化生成再拼接，控制上下文长度；3. 记录失败点与人工修复比例，量化真实可用度。<strong>器</strong>：Opus 5.6、Three.js与WebGL、浏览器实时渲染环境。</p>
+<a class="source-link" href="https://www.36kr.com/p/4131280095028999" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 1.06s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>AI逼近顶级数学证明</h3>
-            <div class="meta">IT之家·人工智能 · 🔥 100 · 12小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> OpenAI办学：人才入口前移</h3>
+            <div class="meta">36kr · 🔥 58 · 7小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI正从辅助工具转为数学研究的直接生产者，证明周期从数年压缩到数天，<strong>知识生产的边际成本趋近于零</strong>。<strong>法</strong>：以公开仓库和预印本替代期刊流程，用<strong>可验证的形式化证明</strong>建立可信度，先发布再接受同行检验。<strong>术</strong>：①将猜想拆解为可机器验证的子命题，逐层提交；②用形式化证明助手交叉校验关键引理；③在GitHub保留完整推理链与版本记录，供社区复现。<strong>器</strong>：GitHub、Lean/Coq形式化证明助手、arXiv预印本平台、OpenAI math仓库。</p>
-<a class="source-link" href="https://www.ithome.com/1/048/260.htm" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI 竞争正从模型能力转向人才与数据入口，办学本质是把<strong>人才供给链</strong>前移到教育端，长期看科技公司会像办研究院一样办学校。<strong>法</strong>：用高薪标杆岗位定义标准，再以教育体系批量复制人才，适用于任何<strong>供给稀缺</strong>的行业。<strong>术</strong>：1. 先设一个高薪示范岗，明确能力画像；2. 把岗位能力拆成课程与认证；3. 用实习与项目制锁定早期人才。<strong>器</strong>：OpenAI 招聘渠道、内部课程平台、项目制实习体系。</p>
+<a class="source-link" href="https://www.36kr.com/p/4128509677922056" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 1.1400000000000001s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>AI芯片吞噬EUV产能</h3>
-            <div class="meta">Hacker News · 🔥 66 · 14小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> AI视频独角兽转向B端交付</h3>
+            <div class="meta">36kr · 🔥 56 · 11小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：先进制程的瓶颈已从设计转向<strong>光刻产能的物理约束</strong>，AI算力扩张直接挤占全球最稀缺的制造资源，算力竞争实质是产能竞争。<strong>法</strong>：把稀缺上游产能当作战略资产提前锁定，用<strong>长期协议与产能预留</strong>替代现货采购，适用于所有重资产供应链。<strong>术</strong>：①测算自身需求占全球EUV产能比例，识别单点依赖；②与代工厂签订多年产能预留协议；③评估替代架构与成熟制程的降级方案。<strong>器</strong>：ASML EUV光刻机、台积电先进制程产线、Nvidia GPU供应链、产能预留协议。</p>
-<a class="source-link" href="https://epoch.ai/data-insights/nvidia-euv-capacity-share" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：通用模型能力被平台方快速商品化，<strong>应用层护城河</strong>不在模型本身，而在垂直场景的交付与数据闭环，独角兽转向 B 端是必然收敛。<strong>法</strong>：当底层能力被巨头平权，差异化只能来自<strong>场景深度</strong>与交付确定性，适用于所有被平台挤压的应用层公司。<strong>术</strong>：1. 放弃通用生成，锁定 1-2 个高付费垂直场景；2. 把交付从工具改为结果承诺；3. 用客户数据反哺模型微调形成壁垒。<strong>器</strong>：Seedance 等视频生成平台、垂直行业工作流系统、私有化部署方案。</p>
+<a class="source-link" href="https://www.36kr.com/p/4131088802096643" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 1.2200000000000002s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>数学证明进入AI协作时代</h3>
-            <div class="meta">X：Greg Brockman (@gdb) · 🔥 100 · 18小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> AI数学证明：从辅助到产出</h3>
+            <div class="meta">X：Greg Brockman (@gdb) · 🔥 100 · 昨天</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：顶级数学成果的产出主体正从个人转向<strong>人机协作团队</strong>，公开仓库成为新的学术基础设施，验证权从期刊下放到社区。<strong>法</strong>：以<strong>开源协作加快速迭代</strong>替代封闭研究，用公开更新换取优先权和信任，适用于任何高门槛知识生产领域。<strong>术</strong>：①在公开仓库分阶段提交证明草稿，保留提交历史；②邀请领域专家并行审阅关键步骤；③用形式化工具对核心定理做机器验证，降低争议成本。<strong>器</strong>：GitHub、OpenAI math仓库、Lean证明助手、X/Twitter学术传播渠道。</p>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI 正从语言生成走向<strong>形式化推理</strong>，数学证明是检验长链条推理能力的硬标准，长期看 AI 会进入科研生产环节而非仅做辅助。<strong>法</strong>：用可验证的硬任务作为能力标尺，再向工程场景迁移，适用于评估任何<strong>推理型</strong>模型。<strong>术</strong>：1. 用 Lean 等证明助手做形式化校验；2. 拆解长证明为可检查子目标；3. 建立人机协作的复核流程。<strong>器</strong>：OpenAI math 仓库、Lean 证明助手、形式化验证工具链。</p>
 <a class="source-link" href="https://x.com/gdb/status/2137109245749575957" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
     </div>
     <div class="footer">
-      <span>Generated by AI Hot Monitor v2 · DeepSeek · 11:01:32</span>
+      <span>Generated by AI Hot Monitor v2 · DeepSeek · 20:01:24</span>
       <span class="badge">💡 点击条目展开深度解读</span>
     </div>
   </div>
