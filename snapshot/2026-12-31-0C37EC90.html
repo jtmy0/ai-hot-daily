@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<title>inclusionAI/LLaDA3.0-Live-GUFF · Hugging Face - AI热点快照</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:#f8f9fa;color:#1a1a2e;line-height:1.8;min-height:100vh}
+.top-bar{background:#fff;border-bottom:1px solid #e5e7eb;padding:10px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10}
+.top-bar .logo{font-size:14px;font-weight:700;color:#0d9488}
+.top-bar .sep{color:#d1d5db}
+.top-bar .source{font-size:13px;color:#6b7280}
+.top-bar .back{margin-left:auto;font-size:13px;color:#0d9488;text-decoration:none}
+.top-bar .back:hover{text-decoration:underline}
+.container{max-width:760px;margin:0 auto;padding:40px 24px 80px}
+.article-title{font-size:1.8rem;font-weight:700;line-height:1.35;margin-bottom:16px;color:#1a1a2e}
+.article-meta{display:flex;flex-wrap:wrap;gap:16px;padding-bottom:20px;margin-bottom:28px;border-bottom:1px solid #e5e7eb;font-size:14px;color:#6b7280}
+.article-meta a{color:#0d9488;text-decoration:none}
+.article-meta a:hover{text-decoration:underline}
+.article-body{font-size:16.5px;line-height:1.85;color:#1f2937}
+.article-body p{margin-bottom:1.2em;text-align:justify}
+.article-body h1,.article-body h2,.article-body h3{font-size:1.25em;font-weight:700;margin:1.6em 0 0.6em;color:#1a1a2e}
+.article-body a{color:#0d9488}
+.article-body pre,.article-body code{background:#f1f5f9;border-radius:4px;font-size:0.9em}
+.article-body pre{padding:16px;overflow-x:auto;margin:1em 0}
+.article-body code{padding:2px 6px}
+.article-body blockquote{border-left:3px solid #0d9488;padding-left:16px;color:#4b5563;margin:1em 0}
+.article-body ul,.article-body ol{padding-left:1.6em;margin-bottom:1em}
+.article-body li{margin-bottom:0.4em}
+.article-body figure{margin:1.2em 0}
+.article-body figcaption{font-size:13px;color:#9ca3af;text-align:center;margin-top:6px}
+.footer{margin-top:48px;padding-top:20px;border-top:1px solid #e5e7eb;font-size:13px;color:#9ca3af;text-align:center}
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <a class="back" href="../" style="font-size:13px;color:#6b7280;text-decoration:none">← 日报首页</a>
+  <span class="sep">|</span>
+  <span class="logo">AI热点快照</span>
+  <span class="sep">|</span>
+  <span class="source">AIHOT AI产品</span>
+  <a class="back" href="https://huggingface.co/inclusionAI/LLaDA3.0-Live-GUFF" target="_blank" rel="noopener noreferrer">查看原文 ↗</a>
+</div>
+<div class="container">
+  <h1 class="article-title">inclusionAI/LLaDA3.0-Live-GUFF · Hugging Face</h1>
+  <div class="article-meta">
+    
+    <span>来源: AIHOT AI产品</span>
+    <span>快照日期: 2026-12-31</span>
+  </div>
+  <div class="article-body"><div><div> 
+<p><a href="https://huggingface.co/inclusionAI/LLaDA3.0-Live" target="_blank" rel="noopener noreferrer nofollow">Original model</a> · <a href="https://github.com/inclusionAI/LLaDA3.0-Live" target="_blank" rel="noopener noreferrer nofollow">Inference code</a> · <a href="https://arxiv.org/abs/2612.44721" target="_blank" rel="noopener noreferrer nofollow">Technical report</a></p>
+<p>LLaDA3.0-Live listens while speaking. Try asking for a story, then say
+“Wait, make it about a rabbit” during playback. The model can distinguish
+a short acknowledgment from a change of request and adjust its reply.</p>
+<p>This is the <strong>GGUF weight repository</strong> for local, single-caller inference.
+The Live runner uses llama.cpp for <strong>AR greedy</strong> decoding and native GGML
+for both speech components. Use a source revision containing <code>gguf/run.py</code>
+and <code>docs/cookbook/llada_live_gguf.md</code>. A standalone text runner cannot
+start a voice conversation from the Thinker file alone.</p>
+<h2>
+	<span>
+		
+	</span>
+	<span>
+		How a voice call works
+	</span>
+</h2>
+<div>
+	<table>
+		<thead><tr>
+<th>Component</th>
+<th>What runs during a call</th>
+</tr>
+
+		</thead><tbody><tr>
+<td>Audio encoder</td>
+<td>Reads 16 kHz mono input in 400 ms chunks, uses up to eight previous chunks and produces five embeddings per step.</td>
+</tr>
+<tr>
+<td>Thinker</td>
+<td>A mixture of experts with 7.9B parameters and 1.3B active per token decides when to listen or speak and emits up to five content tokens per step.</td>
+</tr>
+<tr>
+<td>Talker</td>
+<td>Starts synthesizing partial replies while the Thinker keeps listening. The Web demo streams 80 ms packets of 24 kHz mono audio.</td>
+</tr>
+</tbody>
+	</table>
+</div>
+<p>The Web demo supports English and Chinese controls, prompt presets and
+custom prompts. A request such as “Check tomorrow’s weather in Hangzhou”
+can produce a spoken acknowledgment and a separate task preview. The
+local demo does not browse the web or execute that task. For an agent
+service or SelfSpec, use the original snapshot with the SGLang cookbook.</p>
+<h2>
+	<span>
+		
+	</span>
+	<span>
+		Quick start
+	</span>
+</h2>
+<p>Choose one row. File sizes are approximate decimal GB on disk. Runtime
+memory also includes working buffers, context and model caches.</p>
+<div>
+	<table>
+		<thead><tr>
+<th>Use</th>
+<th>Thinker</th>
+<th>Encoder</th>
+<th>Talker</th>
+<th>Total</th>
+</tr>
+
+		</thead><tbody><tr>
+<td>First voice call</td>
+<td>Q4_K_M</td>
+<td>original</td>
+<td>Q5_0</td>
+<td>9.4 GB</td>
+</tr>
+<tr>
+<td>Smaller download, experimental</td>
+<td>Q4_K_M</td>
+<td>Q8_0</td>
+<td>Q4_0_MTP</td>
+<td>8.1 GB</td>
+</tr>
+</tbody>
+	</table>
+</div>
+<h3>
+	<span>
+		
+	</span>
+	<span>
+		Download only the selected files
+	</span>
+</h3>
+<p>Install the Hugging Face CLI and set <code>REPO_ID</code> to the identifier of this
+GGUF repository. Keep the directory layout. Skip this step if your
+snapshot is already local.</p>
+<pre><code><span>export</span> GGUF_ROOT=<span>"<span>$HOME</span>/models/LLaDA3.0-Live-GGUF"</span>
+hf download <span>"<span>$REPO_ID</span>"</span> --local-dir <span>"<span>$GGUF_ROOT</span>"</span> \
+  --include <span>"LLaDA3.0-Live-Thinker-Q4_K_M.gguf"</span> \
+  <span>"thinker/audio.gguf"</span> <span>"thinker/*.json"</span> <span>"thinker/*.jinja"</span> \
+  <span>"talker/talker-Q5_0.gguf"</span> <span>"talker/*.json"</span>
+</code></pre>
+<p>For the smaller download, use <code>thinker/audio-Q8_0.gguf</code> and
+<code>talker/talker-Q4_0_MTP.gguf</code> in the same command. Keep the tokenizer,
+configuration and template files from the same revision.</p>
+<h3>
+	<span>
+		
+	</span>
+	<span>
+		Start a call or replay a recording
+	</span>
+</h3>
+<p>Build the native library following <code>docs/cookbook/llada_live_gguf.md</code> in
+the source repository. Use the pinned llama.cpp revision and Python
+environment from that guide. Run the following commands at the source
+root, with <code>GGUF_ROOT</code> pointing to the files above.</p>
+<pre><code><span><span>live</span></span>() {
+  python gguf/run.py --model-root <span>"<span>$GGUF_ROOT</span>"</span> --profile Q4_K_M \
+    --audio-profile original --talker-profile Q5_0 <span>"<span>$@</span>"</span>
+}
+
+live --self-check
+live --web
+</code></pre>
+<p>Open <a href="http://127.0.0.1:18884/" target="_blank" rel="noopener noreferrer nofollow">the call page</a> on the same machine.
+For the smaller combination, replace the profile arguments in <code>live</code>
+with <code>--audio-profile Q8_0 --talker-profile Q4_0_MTP</code>. The runner defaults
+to the full-size Talker if <code>--talker-profile</code> is omitted.</p>
+<p>To test a recorded question, stop the Web server and run the following
+in the same shell. Pick a new filename for each reply.</p>
+<pre><code>live --audio question.wav --<span>tail</span> 12 --output answer.wav
+</code></pre>
+<h3>
+	<span>
+		
+	</span>
+	<span>
+		Hardware and timing
+	</span>
+</h3>
+<p>Build for CPU, CUDA, Metal or Vulkan. The runtime estimates device
+placement from available memory. Backend support and speed vary by
+device, driver and available RAM. Use <code>--device cpu</code> for a compatibility
+check or <code>--audio-device cpu</code> to keep speech on the CPU.</p>
+<p>The Web demo runs a short timing probe on startup. After warmup, each of
+five synthetic cycles has a 400 ms budget for one Thinker step and five
+speech packets. Check <code>cycles_over_budget</code> and try a real recording before
+relying on the device for a live call. A successful probe does not measure
+network delays, microphone capture or long-session behavior.</p>
+<h2>
+	<span>
+		
+	</span>
+	<span>
+		Files and quantization
+	</span>
+</h2>
+<h3>
+	<span>
+		
+	</span>
+	<span>
+		Choose one Thinker
+	</span>
+</h3>
+<p>These recommendations draw on a small set of synthetic conversations.
+Higher precision generally brought token predictions closer to the HF
+reference. Check dates and task details at every precision. Speed depends
+on which layers fit on your device.</p>
+<div>
+	<table>
+		<thead><tr>
+<th>Filename</th>
+<th>Size (decimal GB)</th>
+<th>What to expect</th>
+</tr>
+
+		</thead><tbody><tr>
+<td><code>LLaDA3.0-Live-Thinker-Q3_K_M.gguf</code></td>
+<td>4.53</td>
+<td>Smallest, with the most prediction drift in our sample. Use when memory is tight and check turn decisions.</td>
+</tr>
+<tr>
+<td><code>LLaDA3.0-Live-Thinker-Q4_K_S.gguf</code></td>
+<td>4.96</td>
+<td>Saves a little space over Q4_K_M. A turn-format error appeared in a development replay.</td>
+</tr>
+<tr>
+<td><code>LLaDA3.0-Live-Thinker-Q4_K_M.gguf</code></td>
+<td>5.22</td>
+<td><strong>Recommended starting point.</strong> Good balance of size and response fidelity for everyday calls.</td>
+</tr>
+<tr>
+<td><code>LLaDA3.0-Live-Thinker-Q5_K_S.gguf</code></td>
+<td>5.80</td>
+<td>Compact upgrade from four bits. Predictions tracked the reference more closely in our sample.</td>
+</tr>
+<tr>
+<td><code>LLaDA3.0-Live-Thinker-Q5_K_M.gguf</code></td>
+<td>5.98</td>
+<td>A little larger than Q5_K_S, with a small improvement in how closely token probabilities matched.</td>
+</tr>
+<tr>
+<td><code>LLaDA3.0-Live-Thinker-Q6_K.gguf</code></td>
+<td>6.73</td>
+<td>Close to Q8_0 in our short tests. A good choice when fidelity matters and Q8_0 is too large.</td>
+</tr>
+<tr>
+<td><code>LLaDA3.0-Live-Thinker-Q8_0.gguf</code></td>
+<td>8.41</td>
+<td>Lowest divergence from the reference token probabilities in our sample. Needs more memory than Q6_K.</td>
+</tr>
+<tr>
+<td><code>LLaDA3.0-Live-Thinker-BF16.gguf</code></td>
+<td>15.80</td>
+<td>Full-size AR reference for comparing outputs, preparing MLX caches and requantizing.</td>
+</tr>
+</tbody>
+	</table>
+</div>
+<p>The Thinker profile name describes the base quantizer. The compact Thinkers protect
+attention and shared projections at Q8_0, with extra Q6_K expert down
+projections at the edges of Q3_K_M and Q5_K_M. Some profiles use
+activation-weighted fitting. The Q8_0 baseline is unchanged. Different
+precisions can change task arguments even when state tokens agree.</p>
+<h3>
+	<span>
+		
+	</span>
+	<span>
+		Choose one audio encoder
+	</span>
+</h3>
+<p>Download the configuration, tokenizer and chat template in <code>thinker/</code>
+alongside the encoder. Both encoders work with every Thinker profile.
+Q8_0 packs 192 transformer projections while retaining the original
+convolutional front end and multimodal projector.</p>
+<div>
+	<table>
+		<thead><tr>
+<th>File</th>
+<th>Size (GB)</th>
+<th><code>--audio-profile</code></th>
+<th>What to expect</th>
+</tr>
+
+		</thead><tbody><tr>
+<td><code>thinker/audio.gguf</code></td>
+<td>1.29</td>
+<td>original</td>
+<td><strong>Default.</strong> Keep this for the reference turn decisions and delegation behavior.</td>
+</tr>
+<tr>
+<td><code>thinker/audio-Q8_0.gguf</code></td>
+<td>0.705</td>
+<td>Q8_0</td>
+<td>Frees memory for more GPU layers. Some replies and task arguments changed in replay. Encoding alone was slightly slower on our test GPU.</td>
+</tr>
+</tbody>
+	</table>
+</div>
+<h3>
+	<span>
+		
+	</span>
+	<span>
+		Choose one Talker for voice output
+	</span>
+</h3>
+<p>Download <code>talker/*.json</code> and one of the following files. Thinker and Talker
+profiles can be selected independently. The descriptions below refer to
+speech-code predictions and memory use. We have not ranked the voices
+in a listening test.</p>
+<div>
+	<table>
+		<thead><tr>
+<th>File</th>
+<th>Size (GB)</th>
+<th><code>--talker-profile</code></th>
+<th>What to expect</th>
+</tr>
+
+		</thead><tbody><tr>
+<td><code>talker/talker-Q4_0_MTP.gguf</code></td>
+<td>2.14</td>
+<td>Q4_0_MTP</td>
+<td>Smallest and experimental. Also compresses the temporal predictor. Check pronunciation on your own phrases.</td>
+</tr>
+<tr>
+<td><code>talker/talker-Q4_0.gguf</code></td>
+<td>2.66</td>
+<td>Q4_0</td>
+<td>Smallest option that keeps the original predictor. Speech-code predictions drifted more than Q5_0.</td>
+</tr>
+<tr>
+<td><code>talker/talker-Q5_0.gguf</code></td>
+<td>2.83</td>
+<td>Q5_0</td>
+<td><strong>Recommended starting point.</strong> Closer to the original predictions than Q4_0 for a small increase in size.</td>
+</tr>
+<tr>
+<td><code>talker/talker-Q8_0.gguf</code></td>
+<td>3.36</td>
+<td>Q8_0</td>
+<td>Closest to the original first-code probabilities among the tested standard quantized profiles.</td>
+</tr>
+<tr>
+<td><code>talker/talker.gguf</code></td>
+<td>4.97</td>
+<td>original (default)</td>
+<td>Full-size reference for comparing pronunciation, pacing and voice quality.</td>
+</tr>
+</tbody>
+	</table>
+</div>
+<p>The compact Talkers use activation-weighted block scales at the selected
+precision for 196 attention and MLP matrices and Q8_0 for the text table.
+The Q4_0_MTP variant also quantizes the temporal predictor, using Q8_0 for
+58 sensitive matrices and Q4_0 for the remaining 73. Other profiles retain
+the original predictor. The codec output, feedback and waveform decoder
+keep their original precision.</p>
+<p>For native MLX replay on Apple silicon, see <code>docs/cookbook/llada_live_mlx.md</code>
+in the source distribution. The recommended MLX conversion source is the
+BF16 Thinker.</p>
+<h2>
+	<span>
+		
+	</span>
+	<span>
+		Compatibility and limitations
+	</span>
+</h2>
+<p>The root files use the upstream llama.cpp <code>bailingmoe3</code> graph. They contain
+the causal language backbone, its tokenizer and Live metadata. The runtime
+filters vocabulary padding and the mask token. Bidirectional draft convolutions
+are omitted. Use the original Transformers snapshot for SelfSpec.</p>
+<p>The speech components use Live-specific GGUF architectures
+<code>llada3_live_audio</code> and <code>llada3_live_talker</code>. The Live runtime reads their
+tensors into native GGML graphs. Inference requires no PyTorch installation. The <code>llada_live.keys</code> field maps compact
+tensor names to their original keys. These files require the Live speech
+graphs. A generic text chat UI cannot process the duplex audio protocol or
+synthesize speech by opening the root file alone.</p>
+<p>Quantization and backend arithmetic can change speech decisions, wording
+and task arguments. Check dates and generated actions before using them.
+The source repository includes tools for comparing profiles on your own
+recordings. Try a brief acknowledgment, a mid-sentence interruption and a
+question containing a date before choosing a smaller profile.</p>
+<h2>
+	<span>
+		
+	</span>
+	<span>
+		Reference measurements
+	</span>
+</h2>
+<p>The table shows one startup check per configuration on an NVIDIA H20-3e
+with CUDA and a Q4_K_M Thinker. Each row covers five timed cycles after
+one warmup cycle. Times include both models and exclude model loading,
+microphone input, network and playback.</p>
+<div>
+	<table>
+		<thead><tr>
+<th>Encoder</th>
+<th>Talker</th>
+<th>Median cycle</th>
+<th>Slowest cycle</th>
+<th>Over 400 ms</th>
+</tr>
+
+		</thead><tbody><tr>
+<td>original</td>
+<td>Q5_0</td>
+<td>83.3 ms</td>
+<td>92.7 ms</td>
+<td>0 / 5</td>
+</tr>
+<tr>
+<td>Q8_0</td>
+<td>Q4_0_MTP</td>
+<td>79.1 ms</td>
+<td>84.8 ms</td>
+<td>0 / 5</td>
+</tr>
+</tbody>
+	</table>
+</div>
+<p>Both combinations also produced speech for a short arithmetic question,
+stopped playback on manual interruption and emitted a weather task preview
+in separate WebSocket replays. These examples check the integration.
+Measure response quality and timing on your own target hardware.</p>
+</div></div></div>
+  <div class="footer">
+    本文由 AI热点监控系统自动抓取 · 内容版权归原作者/网站所有<br>
+    快照仅用于学习交流，如需转载请访问原文
+  </div>
+</div>
+</body>
+</html>

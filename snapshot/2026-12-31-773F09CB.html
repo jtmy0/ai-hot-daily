@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<title>inclusionAI/LLaDA3.0-Air-Preview · Hugging Face - AI热点快照</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:#f8f9fa;color:#1a1a2e;line-height:1.8;min-height:100vh}
+.top-bar{background:#fff;border-bottom:1px solid #e5e7eb;padding:10px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10}
+.top-bar .logo{font-size:14px;font-weight:700;color:#0d9488}
+.top-bar .sep{color:#d1d5db}
+.top-bar .source{font-size:13px;color:#6b7280}
+.top-bar .back{margin-left:auto;font-size:13px;color:#0d9488;text-decoration:none}
+.top-bar .back:hover{text-decoration:underline}
+.container{max-width:760px;margin:0 auto;padding:40px 24px 80px}
+.article-title{font-size:1.8rem;font-weight:700;line-height:1.35;margin-bottom:16px;color:#1a1a2e}
+.article-meta{display:flex;flex-wrap:wrap;gap:16px;padding-bottom:20px;margin-bottom:28px;border-bottom:1px solid #e5e7eb;font-size:14px;color:#6b7280}
+.article-meta a{color:#0d9488;text-decoration:none}
+.article-meta a:hover{text-decoration:underline}
+.article-body{font-size:16.5px;line-height:1.85;color:#1f2937}
+.article-body p{margin-bottom:1.2em;text-align:justify}
+.article-body h1,.article-body h2,.article-body h3{font-size:1.25em;font-weight:700;margin:1.6em 0 0.6em;color:#1a1a2e}
+.article-body a{color:#0d9488}
+.article-body pre,.article-body code{background:#f1f5f9;border-radius:4px;font-size:0.9em}
+.article-body pre{padding:16px;overflow-x:auto;margin:1em 0}
+.article-body code{padding:2px 6px}
+.article-body blockquote{border-left:3px solid #0d9488;padding-left:16px;color:#4b5563;margin:1em 0}
+.article-body ul,.article-body ol{padding-left:1.6em;margin-bottom:1em}
+.article-body li{margin-bottom:0.4em}
+.article-body figure{margin:1.2em 0}
+.article-body figcaption{font-size:13px;color:#9ca3af;text-align:center;margin-top:6px}
+.footer{margin-top:48px;padding-top:20px;border-top:1px solid #e5e7eb;font-size:13px;color:#9ca3af;text-align:center}
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <a class="back" href="../" style="font-size:13px;color:#6b7280;text-decoration:none">← 日报首页</a>
+  <span class="sep">|</span>
+  <span class="logo">AI热点快照</span>
+  <span class="sep">|</span>
+  <span class="source">AIHOT 模型发布</span>
+  <a class="back" href="https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview" target="_blank" rel="noopener noreferrer">查看原文 ↗</a>
+</div>
+<div class="container">
+  <h1 class="article-title">inclusionAI/LLaDA3.0-Air-Preview · Hugging Face</h1>
+  <div class="article-meta">
+    
+    <span>来源: AIHOT 模型发布</span>
+    <span>快照日期: 2026-12-31</span>
+  </div>
+  <div class="article-body"><div><div> <p>
+  
+</p>
+
+
+
+<p>
+  <a href="https://www.inclusion-ai.org/LLaDA3.0/" target="_blank" rel="noopener noreferrer nofollow"></a>
+  <span></span>
+  <span></span>
+  <br />
+  <span>Architecture</span> ·
+  <span>Evaluation</span> ·
+  <a href="https://huggingface.co/collections/inclusionAI/llada30" target="_blank" rel="noopener noreferrer nofollow">LLaDA3.0 family</a> ·
+  <a href="https://huggingface.co/inclusionAI/LLaDA3.0-Live" target="_blank" rel="noopener noreferrer nofollow">LLaDA3.0-Live</a>
+</p>
+
+<p><strong>LLaDA3.0-Air-Preview</strong> is a vision-language model with over 100 billion parameters. Its <strong>self-speculative decoding (Self-Spec)</strong> uses block diffusion (BD) to draft tokens in parallel and a single autoregressive (AR) pass to verify them. No separate draft model is required.</p>
+<ul>
+<li><strong>Speed</strong> — Compared with AR on the same model, Self-Spec delivered <span>end-to-end speedups</span> of <strong>3.27×</strong> on general tasks, <strong>2.44×</strong> per model step on agentic tasks, and <strong>2.58×</strong> on vision-language tasks.</li>
+<li><strong>Reasoning</strong> — 93.33 on AIME 2026 and 86.11 on GPQA Diamond.</li>
+<li><strong>Vision and tool use</strong> — 90.82 on OmniDocBench 1.5 and 73.03 on Terminal-Bench 2.1.</li>
+</ul>
+<h2>
+	<span>
+		
+	</span>
+	<span>
+		Architecture
+	</span>
+</h2>
+<p>LLaDA3.0-Air-Preview is built on <a href="https://huggingface.co/inclusionAI/Ling-3.2-air" target="_blank" rel="noopener noreferrer nofollow">Ling-3.2-Air</a>, a <strong>124B-A5.5B MoE model with hybrid attention (KDA + Gated MLA)</strong>. We continued training the model by jointly optimizing next-token prediction and masked block reconstruction.</p>
+<p><span></span></p>
+<p>The diagram shows top-1 verification. The sampling preset uses rejection sampling.</p>
+<ul>
+<li><strong>BiKDA</strong> lets tokens use context in both directions within a block while preserving causal order across blocks.</li>
+<li><strong>SOLDIFF</strong> learns which masked tokens to reveal first during training.</li>
+<li>The <strong>correction head</strong> uses earlier draft tokens to rescore later candidates without another backbone pass.</li>
+</ul>
+<h2>
+	<span>
+		
+	</span>
+	<span>
+		Evaluation
+	</span>
+</h2>
+<h3>
+	<span>
+		
+	</span>
+	<span>
+		Benchmark results
+	</span>
+</h3>
+<p>We evaluated LLaDA3.0-Air-Preview on 19 benchmarks across reasoning, coding, tool use and vision.</p>
+<p><span></span></p>
+<p>We used step-level scoring for SciCode, the Claude Code harness for SWE-bench Pro and AA-partial scoring for AutomationBench v1.0.6. GDPval-AA v2.1 uses its own scale. Settings vary across models.</p>
+
+<strong>LLaDA3.0-Air-Preview scores in text form</strong>
+
+<div>
+	<table>
+		<thead><tr>
+<th>Workload</th>
+<th>Benchmark</th>
+<th>Score</th>
+</tr>
+
+		</thead><tbody><tr>
+<td>General</td>
+<td>LiveCodeBench v6</td>
+<td>79.52</td>
+</tr>
+<tr>
+<td>General</td>
+<td>GPQA Diamond</td>
+<td>86.11</td>
+</tr>
+<tr>
+<td>General</td>
+<td>AIME 2026</td>
+<td>93.33</td>
+</tr>
+<tr>
+<td>General</td>
+<td>OlympiadBench</td>
+<td>87.41</td>
+</tr>
+<tr>
+<td>General</td>
+<td>Multi-IF</td>
+<td>81.32</td>
+</tr>
+<tr>
+<td>General</td>
+<td>HLE (text only)</td>
+<td>27.34</td>
+</tr>
+<tr>
+<td>General</td>
+<td>AA-LCR 1.1</td>
+<td>78.40</td>
+</tr>
+<tr>
+<td>General</td>
+<td>SciCode</td>
+<td>50.35</td>
+</tr>
+<tr>
+<td>Agentic</td>
+<td>Terminal-Bench 2.1</td>
+<td>73.03</td>
+</tr>
+<tr>
+<td>Agentic</td>
+<td>SWE-bench Pro</td>
+<td>51.98</td>
+</tr>
+<tr>
+<td>Agentic</td>
+<td>TAU3-Banking</td>
+<td>47.84</td>
+</tr>
+<tr>
+<td>Agentic</td>
+<td>AutomationBench v1.0.6</td>
+<td>68.76</td>
+</tr>
+<tr>
+<td>Agentic</td>
+<td>BrowseComp</td>
+<td>82.57</td>
+</tr>
+<tr>
+<td>Agentic</td>
+<td>BFCL v4</td>
+<td>71.81</td>
+</tr>
+<tr>
+<td>Vision-language</td>
+<td>MMMU-Pro Vision</td>
+<td>75.66</td>
+</tr>
+<tr>
+<td>Vision-language</td>
+<td>MMSearch</td>
+<td>79.33</td>
+</tr>
+<tr>
+<td>Vision-language</td>
+<td>CharXiv-RQ</td>
+<td>83.60</td>
+</tr>
+<tr>
+<td>Vision-language</td>
+<td>OmniDocBench 1.5</td>
+<td>90.82</td>
+</tr>
+<tr>
+<td>Vision-language</td>
+<td>GDPval-AA v2.1</td>
+<td>1496.90</td>
+</tr>
+</tbody>
+	</table>
+</div>
+
+
+<h3>
+	<span>
+		
+	</span>
+	<span>
+		Self-Spec speedups
+	</span>
+</h3>
+<p>We compared Self-Spec with AR decoding on the same BF16 model (1×) across samples from 16 benchmarks. Agentic results average speedups over model steps. Tool latency also affects total task time.</p>
+<div>
+	<table>
+		<thead><tr>
+<th>Workload</th>
+<th>Benchmarks</th>
+<th>Decoding</th>
+<th>End to end</th>
+</tr>
+
+		</thead><tbody><tr>
+<td>General</td>
+<td>6</td>
+<td>3.38×</td>
+<td><strong>3.27×</strong></td>
+</tr>
+<tr>
+<td>Agentic</td>
+<td>6</td>
+<td>3.35×</td>
+<td><strong>2.44×</strong></td>
+</tr>
+<tr>
+<td>Vision-language</td>
+<td>4</td>
+<td>2.65×</td>
+<td><strong>2.58×</strong></td>
+</tr>
+</tbody>
+	</table>
+</div>
+
+<strong>Speedups by benchmark</strong>
+
+<div>
+	<table>
+		<thead><tr>
+<th>Workload</th>
+<th>Benchmark</th>
+<th>Decoding</th>
+<th>End to end</th>
+</tr>
+
+		</thead><tbody><tr>
+<td>General</td>
+<td>KOR-Bench</td>
+<td>3.42×</td>
+<td>3.25×</td>
+</tr>
+<tr>
+<td>General</td>
+<td>AIME 2026</td>
+<td>3.84×</td>
+<td>3.78×</td>
+</tr>
+<tr>
+<td>General</td>
+<td>OlympiadBench</td>
+<td>3.90×</td>
+<td>3.86×</td>
+</tr>
+<tr>
+<td>General</td>
+<td>HLE (text only)</td>
+<td>2.63×</td>
+<td>2.61×</td>
+</tr>
+<tr>
+<td>General</td>
+<td>IFBench</td>
+<td>3.60×</td>
+<td>3.27×</td>
+</tr>
+<tr>
+<td>General</td>
+<td>SciCode</td>
+<td>3.06×</td>
+<td>3.03×</td>
+</tr>
+<tr>
+<td>Agentic</td>
+<td>Terminal-Bench 2.1</td>
+<td>2.61×</td>
+<td>2.41×</td>
+</tr>
+<tr>
+<td>Agentic</td>
+<td>SWE-bench Pro</td>
+<td>3.67×</td>
+<td>2.32×</td>
+</tr>
+<tr>
+<td>Agentic</td>
+<td>TAU3-Banking</td>
+<td>3.54×</td>
+<td>2.24×</td>
+</tr>
+<tr>
+<td>Agentic</td>
+<td>AutomationBench v1.5</td>
+<td>3.94×</td>
+<td>3.13×</td>
+</tr>
+<tr>
+<td>Agentic</td>
+<td>BrowseComp</td>
+<td>3.02×</td>
+<td>2.35×</td>
+</tr>
+<tr>
+<td>Agentic</td>
+<td>BFCL v4</td>
+<td>3.34×</td>
+<td>2.18×</td>
+</tr>
+<tr>
+<td>Vision-language</td>
+<td>MMMU-Pro Vision</td>
+<td>2.50×</td>
+<td>2.45×</td>
+</tr>
+<tr>
+<td>Vision-language</td>
+<td>BabyVision</td>
+<td>2.48×</td>
+<td>2.45×</td>
+</tr>
+<tr>
+<td>Vision-language</td>
+<td>CharXiv-RQ</td>
+<td>2.53×</td>
+<td>2.38×</td>
+</tr>
+<tr>
+<td>Vision-language</td>
+<td>OmniDocBench 1.5</td>
+<td>3.17×</td>
+<td>3.09×</td>
+</tr>
+</tbody>
+	</table>
+</div>
+<p>We used AutomationBench v1.5 for timing and v1.0.6 for quality. In a separate single-request test on six math and coding benchmarks, end-to-end speedups ranged from 2.29× (LiveCodeBench v6) to 4.05× (MATH-500).</p>
+
+
+<h2>
+	<span>
+		
+	</span>
+	<span>
+		Quick start
+	</span>
+</h2>
+<h3>
+	<span>
+		
+	</span>
+	<span>
+		Serve LLaDA3.0-Air-Preview with SGLang
+	</span>
+</h3>
+<p>Use the <a href="https://github.com/AsaHIXx/sglang/tree/asahi/llada3_moe" target="_blank" rel="noopener noreferrer nofollow"><code>asahi/llada3_moe</code> branch of SGLang</a> on Linux with four GPUs that support BF16 and FlashAttention-3.</p>
+<p>Set <code>REPO_ID</code> to this model’s Hugging Face ID and <a href="https://huggingface.co/docs/huggingface_hub/guides/download#download-from-the-cli" target="_blank" rel="noopener noreferrer nofollow">download the full snapshot</a> (about 233 GiB). If you already have it, set <code>MODEL</code> to its local directory and skip the download.</p>
+<pre><code>MODEL=<span>"<span>$PWD</span>/LLaDA3.0-Air-Preview"</span>
+hf download <span>"<span>$REPO_ID</span>"</span> --local-dir <span>"<span>$MODEL</span>"</span>
+</code></pre>
+<p>Start the server in the same shell. The <a href="https://github.com/AsaHIXx/sglang/blob/d3506c46fcf6362205f06a840058de0072a613b7/examples/llada3/README.md" target="_blank" rel="noopener noreferrer nofollow">SGLang preset</a> loads the bundled vision encoder and correction head. It runs Self-Spec with four-way tensor parallelism and one active request.</p>
+<pre><code>python -m sglang.launch_server \
+  --model-path <span>"<span>$MODEL</span>"</span> \
+  --served-model-name llada3 \
+  --tp-size 4 \
+  --attention-backend fa3 \
+  --max-running-requests 1 \
+  --llada3-fast self-spec \
+  --host 127.0.0.1 \
+  --port 30000
+</code></pre>
+
+<strong>Try a vision request</strong>
+
+<p><strong>How much more data could a lunar orbiter send with one extra watt-hour?</strong> Pick three consecutive slots with a total energy budget of 12 Wh, then try 13 Wh. The fastest slot falls in a blackout.</p>
+<p><span></span></p>
+<p><strong>Send the chart and question with Python 3</strong></p>
+<p>Once the server is ready, open a second terminal in the <strong>downloaded snapshot directory</strong>. The example uses only the Python standard library.</p>
+<pre><code><span>import</span> base64
+<span>import</span> json
+<span>from</span> pathlib <span>import</span> Path
+<span>from</span> urllib.request <span>import</span> Request, urlopen
+
+image = base64.b64encode(Path(<span>"assets/downlink.png"</span>).read_bytes()).decode(<span>"ascii"</span>)
+prompt = (
+    <span>"Our lunar orbiter has one chance to downlink science data. "</span>
+    <span>"Pick exactly three consecutive 10-minute slots. A blackout invalidates "</span>
+    <span>"the entire window, and the transmitter can spend at most 12 Wh. "</span>
+    <span>"Rates stay constant within each slot. Which window returns the most data? "</span>
+    <span>"Would one extra Wh change your choice? Use 1 GB = 1,000 MB. "</span>
+    <span>"For each budget, give the slot letters, energy used and GB returned. "</span>
+    <span>"State the gain in GB. Keep the answer under 65 words."</span>
+)
+content = [
+    {<span>"type"</span>: <span>"image_url"</span>, <span>"image_url"</span>: {<span>"url"</span>: <span>f"data:image/png;base64,<span>{image}</span>"</span>}},
+    {<span>"type"</span>: <span>"text"</span>, <span>"text"</span>: prompt},
+]
+payload = {
+    <span>"model"</span>: <span>"llada3"</span>,
+    <span>"messages"</span>: [{<span>"role"</span>: <span>"user"</span>, <span>"content"</span>: content}],
+    <span>"temperature"</span>: <span>0.6</span>,
+    <span>"top_k"</span>: <span>20</span>,
+    <span>"top_p"</span>: <span>0.95</span>,
+    <span>"max_completion_tokens"</span>: <span>4096</span>,
+    <span>"stream"</span>: <span>False</span>,
+}
+request = Request(
+    <span>"http://127.0.0.1:30000/v1/chat/completions"</span>,
+    data=json.dumps(payload).encode(),
+    headers={<span>"Content-Type"</span>: <span>"application/json"</span>},
+)
+<span>with</span> urlopen(request) <span>as</span> response:
+    result = json.load(response)
+<span>print</span>(result[<span>"choices"</span>][<span>0</span>][<span>"message"</span>][<span>"content"</span>])
+</code></pre>
+<p><strong>Check the answer</strong></p>
+<div>
+	<table>
+		<thead><tr>
+<th>Budget</th>
+<th>Best slots</th>
+<th>Energy used</th>
+<th>Data returned</th>
+</tr>
+
+		</thead><tbody><tr>
+<td>12 Wh</td>
+<td>F–H</td>
+<td>11 Wh</td>
+<td>15 GB</td>
+</tr>
+<tr>
+<td>13 Wh</td>
+<td>E–G</td>
+<td>13 Wh</td>
+<td>18 GB</td>
+</tr>
+</tbody>
+	</table>
+</div>
+<p>The extra watt-hour makes E–G feasible. Replacing H with E adds 5 MB/s for 600 seconds, a gain of <strong>3 GB</strong>. Every window containing D is invalid.</p>
+
+
+
+<strong>Inference options</strong>
+
+<p>The chat template enables thinking by default. The chart example uses <code>temperature=0.6</code>.</p>
+<div>
+	<table>
+		<thead><tr>
+<th>Option</th>
+<th>Set in</th>
+<th>Parameters or flags</th>
+</tr>
+
+		</thead><tbody><tr>
+<td>Thinking (recommended)</td>
+<td>Request</td>
+<td><code>temperature=1.0</code>, <code>top_p=0.95</code>, <code>top_k=20</code></td>
+</tr>
+<tr>
+<td>Greedy decoding</td>
+<td>Request</td>
+<td><code>temperature=0</code> or <code>top_k=1</code></td>
+</tr>
+<tr>
+<td>Text only</td>
+<td>Server</td>
+<td><code>--disable-llada3-vision</code></td>
+</tr>
+<tr>
+<td>AR or standalone BD</td>
+<td>Server</td>
+<td><code>--llada3-fast ar</code> or <code>--llada3-fast bd</code></td>
+</tr>
+</tbody>
+	</table>
+</div>
+<p>With one active request, Self-Spec uses the correction head when <code>temperature &gt; 0</code> and <code>top_k=20</code>. Greedy decoding, AR and standalone BD bypass it.</p>
+<p>When available, <code>usage.tpf</code> reports generated tokens per forward pass, counting both drafting and verification.</p>
+
+
+
+<strong>Optional 1M context with YaRN</strong>
+
+<p>LLaDA3.0-Air-Preview supports 262,144 tokens natively. The default command serves up to 73,728 tokens with YaRN off. To enable 4× YaRN and keep image input available, restart the server with the following command.</p>
+<pre><code>python -m sglang.launch_server \
+  --model-path <span>"<span>$MODEL</span>"</span> \
+  --served-model-name llada3 \
+  --tp-size 4 \
+  --attention-backend fa3 \
+  --max-running-requests 1 \
+  --llada3-fast self-spec \
+  --host 127.0.0.1 \
+  --port 30000 \
+  --context-length 1048576 \
+  --json-model-override-args <span>'{</span>
+<span>    "max_position_embeddings": 1048576,</span>
+<span>    "rope_scaling": {</span>
+<span>      "rope_type": "yarn",</span>
+<span>      "factor": 4.0,</span>
+<span>      "original_max_position_embeddings": 262144,</span>
+<span>      "rope_theta": 6000000</span>
+<span>    }</span>
+<span>  }'</span>
+</code></pre>
+<p>The 1,048,576-token limit covers input and output combined. Check your KV cache capacity before serving long prompts.</p>
+<p>We verified the short <span>chart example</span> with this setting. This SGLang version uses <a href="https://github.com/AsaHIXx/sglang/blob/d3506c46fcf6362205f06a840058de0072a613b7/python/sglang/srt/models/llada3_image.py#L89-L99" target="_blank" rel="noopener noreferrer nofollow">native rotary frequencies for prefill chunks containing the image</a>. Multimodal accuracy near 1M tokens remains unverified.</p>
+
+
+<h2>
+	<span>
+		
+	</span>
+	<span>
+		Limitations
+	</span>
+</h2>
+<ul>
+<li>Double-check small labels, units and calculations in visual tasks.</li>
+<li>Applications execute tool calls. Validate arguments, limit permissions and require approval for consequential actions.</li>
+<li>Speedups vary with workload, hardware and serving settings. We measured speed and quality separately.</li>
+</ul>
+<h2>
+	<span>
+		
+	</span>
+	<span>
+		Citation
+	</span>
+</h2>
+<pre><code>@misc{llada30airpreview2026,
+  title  = {{LLaDA3.0-Air-Preview}},
+  url    = {https://www.inclusion-ai.org/LLaDA3.0/},
+  author = {{Ant Group InclusionAI Team}},
+  month  = {Dec},
+  year   = {2026}
+}
+</code></pre>
+<h2>
+	<span>
+		
+	</span>
+	<span>
+		License
+	</span>
+</h2>
+<p>The model weights are released under the <span>MIT License</span>. See <span>third-party notices</span> for the base model and the licenses of the accompanying code.</p>
+</div></div></div>
+  <div class="footer">
+    本文由 AI热点监控系统自动抓取 · 内容版权归原作者/网站所有<br>
+    快照仅用于学习交流，如需转载请访问原文
+  </div>
+</div>
+</body>
+</html>
