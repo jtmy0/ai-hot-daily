@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<title>A Unified 3D Generation Model for the Agent Era - AI热点快照</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:#f8f9fa;color:#1a1a2e;line-height:1.8;min-height:100vh}
+.top-bar{background:#fff;border-bottom:1px solid #e5e7eb;padding:10px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10}
+.top-bar .logo{font-size:14px;font-weight:700;color:#0d9488}
+.top-bar .sep{color:#d1d5db}
+.top-bar .source{font-size:13px;color:#6b7280}
+.top-bar .back{margin-left:auto;font-size:13px;color:#0d9488;text-decoration:none}
+.top-bar .back:hover{text-decoration:underline}
+.container{max-width:760px;margin:0 auto;padding:40px 24px 80px}
+.article-title{font-size:1.8rem;font-weight:700;line-height:1.35;margin-bottom:16px;color:#1a1a2e}
+.article-meta{display:flex;flex-wrap:wrap;gap:16px;padding-bottom:20px;margin-bottom:28px;border-bottom:1px solid #e5e7eb;font-size:14px;color:#6b7280}
+.article-meta a{color:#0d9488;text-decoration:none}
+.article-meta a:hover{text-decoration:underline}
+.article-body{font-size:16.5px;line-height:1.85;color:#1f2937}
+.article-body p{margin-bottom:1.2em;text-align:justify}
+.article-body h1,.article-body h2,.article-body h3{font-size:1.25em;font-weight:700;margin:1.6em 0 0.6em;color:#1a1a2e}
+.article-body a{color:#0d9488}
+.article-body pre,.article-body code{background:#f1f5f9;border-radius:4px;font-size:0.9em}
+.article-body pre{padding:16px;overflow-x:auto;margin:1em 0}
+.article-body code{padding:2px 6px}
+.article-body blockquote{border-left:3px solid #0d9488;padding-left:16px;color:#4b5563;margin:1em 0}
+.article-body ul,.article-body ol{padding-left:1.6em;margin-bottom:1em}
+.article-body li{margin-bottom:0.4em}
+.article-body figure{margin:1.2em 0}
+.article-body figcaption{font-size:13px;color:#9ca3af;text-align:center;margin-top:6px}
+.footer{margin-top:48px;padding-top:20px;border-top:1px solid #e5e7eb;font-size:13px;color:#9ca3af;text-align:center}
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <a class="back" href="../" style="font-size:13px;color:#6b7280;text-decoration:none">← 日报首页</a>
+  <span class="sep">|</span>
+  <span class="logo">AI热点快照</span>
+  <span class="sep">|</span>
+  <span class="source">Hacker News</span>
+  <a class="back" href="https://microsoft.github.io/TRELLIS.3/" target="_blank" rel="noopener noreferrer">查看原文 ↗</a>
+</div>
+<div class="container">
+  <h1 class="article-title">A Unified 3D Generation Model for the Agent Era</h1>
+  <div class="article-meta">
+    <span>作者: Jianfeng Xiang
+          Tsinghua University, Microsoft Research</span>
+    <span>来源: Hacker News</span>
+    <span>快照日期: 2027-01-02</span>
+  </div>
+  <div class="article-body"><div><div>
+
+        
+        
+
+        
+        <h2><span><span>Composing 3D Workflows with Agents</span></span></h2>
+        <p>An agent inspects the current geometry, decides what to change, and invokes TRELLIS.3 to generate or modify the selected region. Each result becomes the starting point for the next operation.</p>
+
+        
+
+        <h2><span><span>Flexible Conditioning Interface</span></span></h2>
+        <p>Start with the same image. Add clay renders, close-ups, or other views to see how each changes the shape and surface details.</p>
+        
+
+        <h2><span><span>Composable 3D Operations</span></span></h2>
+        <p>Change the target region and its conditions to edit local geometry, create standalone parts, or generate a whole object with the same model.</p>
+
+        
+
+        
+        
+        <h2><span><span>Method</span></span></h2>
+        <p>TRELLIS.3 <strong>decouples model training from workflow design</strong>. The model learns to generate geometry within a specified region. At inference time, creators or agents can inspect each result before choosing where to work next, which references to use, and what to keep.</p>
+
+        <h3><span>Unified Target-Domain Generation</span></h3>
+        <p>Generating a whole shape, editing a region, refining details, and creating a separate part all reduce to one problem: <strong>generate geometry within a specified 3D region given a set of conditions.</strong></p>
+
+        
+        <figure>
+          <p>
+              
+              
+              <span>Whole shape</span>
+            
+            
+              
+              
+              <span>Local edit</span>
+            
+            
+              
+              
+              <span>Refinement</span>
+            
+            
+              
+              
+              <span>Separate part</span>
+            
+          </p>
+          <figcaption>
+            <span>Light green marks target blocks Ω, dark green marks context, and gray marks the remaining existing blocks.</span>
+          </figcaption>
+          <div>
+            <p><span>Start with an empty grid. Use a reference image to generate the cup and handle across the full volume.</span></p>
+            <p><span>Select the handle and its joints. The adjacent cup wall provides geometric context so the new handle joins the cup.</span></p>
+            <p><span>Use the coarse shape to locate the surface. Generate details only in a thin shell around it on a finer grid.</span></p>
+            <p><span>A mask identifies the handle and the cup’s point cloud guides placement. Without having to continue the cup wall, the model can complete the hidden contact faces.</span></p>
+          </div>
+        </figure>
+        <p>We divide a 3D grid into blocks of 16³ voxels each. The blocks selected for generation form the <strong>target domain Ω</strong>. Given this domain and the input conditions, the full sampling process 𝒢θ produces the geometry field GΩout within Ω:</p>
+        <p>
+            GΩout
+            =
+            𝒢θ
+            (Ω,
+            𝒞sem,
+            𝒞spat,
+            𝒞geom).
+          
+        </p>
+        <p>Ω determines <strong>where the model can write</strong>. Three optional conditions describe what to generate, how to align it in space, and which existing surfaces to continue.</p>
+        <div>
+          <p>
+            
+            Ω <span>Target domain</span>
+          </p><div>
+            <div>
+              <div>
+                
+                <p><span>Full volume</span>
+              </p></div>
+              <div>
+                
+                <p><span>Surface shell</span>
+              </p></div>
+              <div>
+                
+                <p><span>Edit / part region</span>
+              </p></div>
+              <div>
+                
+                <p><span>Outpainting region</span>
+              </p></div>
+            </div>
+            <p><strong>Where can the model write?</strong> The light green blocks form a 3D mask that can cover the full volume, follow a surface, isolate an edit or a part, or extend beyond the scene boundary.</p>
+          </div>
+          <p>
+            
+            𝒞sem <span>Semantic references</span>
+          </p><div>
+            <div>
+              <div>
+                
+                <p><span>Front RGB</span>
+              </p></div>
+              <div>
+                
+                <p><span>Side RGB</span>
+              </p></div>
+              <div>
+                
+                <p><span>Clay render</span>
+              </p></div>
+              <div>
+                
+                <p><span>Close-up</span>
+              </p></div>
+              <div>
+                
+                <p><span>Part mask</span>
+              </p></div>
+              <div>
+                
+                <p><span>Part crop</span>
+              </p></div>
+            </div>
+            <p><strong>What should the model generate?</strong> Combine text with views and part crops. For “Generate the handle as a separate part,” use several views of the cup, a 2D mask selecting the handle, and a close-up.</p>
+          </div>
+          <p>
+            
+            𝒞spat <span>Spatial cues</span>
+          </p><div>
+            <div>
+              <div>
+                
+                <p><span>3D-anchored patches</span>
+              </p></div>
+              <div>
+                
+                <p><span>Full point cloud</span>
+              </p></div>
+              <div>
+                
+                <p><span>Partial point cloud</span>
+              </p></div>
+            </div>
+            <p><strong>Where does it go, and how big is it?</strong> Image features anchored in 3D and surface point clouds can guide alignment separately or together. The generated surface need not pass through every reference point.</p>
+          </div>
+          <p>
+            
+            𝒞geom <span>Geometric context</span>
+          </p><div>
+            <div>
+              <div>
+                
+                <p><span>Separate part · None</span>
+              </p></div>
+              <div>
+                
+                <p><span>Edit · Surrounding halo</span>
+              </p></div>
+              <div>
+                
+                <p><span>Outpaint · Shared face</span>
+              </p></div>
+            </div>
+            <p><strong>Which surfaces should continue?</strong> The model reads the dark green neighboring blocks and leaves the gray blocks untouched. Context surrounds the light green patch on the cup or follows the shared boundary across the roof and walls.</p>
+          </div>
+        </div>
+
+        <p>Changing the domain and conditions lets <strong>the same model weights</strong> serve different tasks and scales. For instance, the model can draft a whole shape on a coarse grid, then refine only the blocks near its surface on a finer grid.</p>
+
+        <h3><span>VAE-Free Explicit Geometry Modeling</span></h3>
+        <p>Composing operations requires each step to read the previous result directly. TRELLIS.3 uses the same <strong>explicit surface displacement field</strong> for generated geometry and existing context.</p>
+        <p>Each voxel stores the displacement from its center to the nearest surface. No inside–outside labels are needed, so the field can represent open surfaces and non-manifold geometry. TRELLIS.3 encodes each displacement as a four-dimensional vector on the unit sphere 𝕊³ and applies flow matching directly to this field.</p>
+        <figure>
+          <div>
+            <div>
+              
+              <p><span>Select the handle</span>
+            </p></div>
+            <div>
+              
+              <p><span>Predict the field</span>
+            </p></div>
+            <div>
+              
+              <p><span>Write back &amp; reuse</span>
+            </p></div>
+          </div>
+          <figcaption>On a fixed grid, only target blocks are updated. All other field values stay unchanged and can be reused without a VAE round trip.</figcaption>
+        </figure>
+
+        <h3><span>Model Architecture</span></h3>
+        <p>A 3.88B-parameter sparse Transformer processes noisy target blocks alongside clean geometric context. Separate branches supply semantic and spatial cues. Hierarchical packing reduces the number of tokens in the backbone, while local skip connections preserve fine detail for the decoder.</p>
+
+        <figure>
+
+
+Semantic Cond. (Sem)
+Qwen3-VLfrozen · VLM
+DINOv3frozen · ViT
+Semantic encoderNoPE · gated attn · SwiGLU
+
+
+Spatial Cond. (Spat)
+3D-positioned DINOv3 tokens
+inner-block PointNet (points)
+Spatial encoderwindowed 3D RoPE · gated attn
+
+
+Single-stream Sparse DiT (3.88B)
+Gated Self-Attn3D RoPE · Clean Ctx (t=0) + Target
+CrossAttn · Sem (NoPE)
+CrossAttn · Spat (3D RoPE)
+parallel dual cross-attention
+SwiGLU FFN
+Internal Guidance (IG) Headlayer-4 velocity head for sharp detail
+discard Ctx tokens · decode target only
+
+
+
+
+
+Sparse voxel geometry blocksclean Ctx (t=0) + noisy target
+2-stage local packingretains sub-block skip features
+2nd pack → global block token
+Unpacking decoder (main / IG)fuses local skips &amp; unpacks
+Predicted clean target field
+
+
+
+target
+
+
+retainedlocal bypass
+
+        </figure>
+        <h3><span>Composing Workflows at Inference Time</span></h3>
+        <p>TRELLIS.3 learns individual geometric operations. At inference time, creators or agents can use each result to select the next region, extract a point cloud, render a reference view, or supply geometric context. Arrows labeled TRELLIS.3 indicate calls to the same model.</p>
+
+        <div>
+          <p><span>Coarse-to-fine</span></p><div>
+            <div>
+              <div>
+                
+                <p><span>Full volume</span>
+              </p></div>
+              <p><span>TRELLIS.3</span></p><div>
+                
+                <p><span>Surface shell</span>
+              </p></div>
+              <p><span>TRELLIS.3</span></p><div>
+                
+                <p><span>Refined shape</span>
+              </p></div>
+            </div>
+            <p>Draft the whole shape, then select finer blocks along its surface. Repeat until the shape has the desired level of detail.</p>
+          </div>
+
+          <p><span>Local refinement</span></p><div>
+            <div>
+              <div>
+                
+                <p><span>Existing shape</span>
+              </p></div>
+              <div>
+                
+                <p><span>Selected patch</span>
+              </p></div>
+              <p><span>TRELLIS.3</span></p><div>
+                
+                <p><span>Surface relief</span>
+              </p></div>
+            </div>
+            <p>Use a close-up to sculpt a leaf on the cup. The surrounding wall guides the relief while the rim and handle stay unchanged.</p>
+          </div>
+
+          <p><span>Iterative repair</span></p><div>
+            <div>
+              <div>
+                
+                <p><span>Inspect the gap</span>
+              </p></div>
+              <div>
+                
+                <p><span>Select handle</span>
+              </p></div>
+              <p><span>TRELLIS.3</span></p><div>
+                
+                <p><span>Regenerate</span>
+              </p></div>
+            </div>
+            
+            <p>Regenerate the broken handle and inspect it from several angles. If a gap remains, target just that area on the next pass.</p>
+          </div>
+
+          <p><span>Outpainting</span></p><div>
+            <div>
+              <div>
+                
+                <p><span>Existing scene</span>
+              </p></div>
+              <div>
+                
+                <p><span>Adjacent region</span>
+              </p></div>
+              <p><span>TRELLIS.3</span></p><div>
+                
+                <p><span>Extended scene</span>
+              </p></div>
+            </div>
+            <p>Extend the roof and walls from the existing boundary. Each new edge can serve as the starting point for another extension.</p>
+          </div>
+
+          <p><span>Part assembly</span></p><div>
+            <div>
+              <div>
+                
+                <p><span>Host point cloud</span>
+              </p></div>
+              <p><span>TRELLIS.3</span></p><div>
+                
+                <p><span>Generate in parallel</span>
+              </p></div>
+              <div>
+                
+                <p><span>Assemble in place</span>
+              </p></div>
+            </div>
+            <p>Select the body and handle with separate masks. Both calls use the same point cloud, so the parts can be generated in parallel and assembled in place.</p>
+          </div>
+        </div>
+        <p>The same geometric operations can be composed into many workflows. In the <span>opening demonstrations</span>, the agent spots fused fingers on the statue and re-carves only the central shrine. For the marketplace, it drafts several blocks together to keep the streets connected, then refines individual storefronts.</p>
+        
+
+        
+        <h2><span><span>210-Case 2048³ Generation Gallery</span></span></h2>
+        <p>210 single-image 2048³ geometry generations across 14 domains; click any card to inspect the RGB reference and 4-view clay renders.</p>
+
+        
+          
+          <div>
+            
+            <p><span>Click any card for RGB reference &amp; 4-view mesh renders</span>
+          </p></div>
+          <p>Loading results…</p>
+          
+          
+        
+
+        
+        <h2><span><span>Baseline Visual Comparison</span></span></h2>
+        <p>Side-by-side silhouette-aligned clay comparison against TRELLIS.2, Pixal3D, Hi3D 1.0, and UltraShape across all 210 cases.</p>
+
+        <div>
+              <p><span>Visible methods:</span></p>
+            </div>
+
+      </div></div></div>
+  <div class="footer">
+    本文由 AI热点监控系统自动抓取 · 内容版权归原作者/网站所有<br>
+    快照仅用于学习交流，如需转载请访问原文
+  </div>
+</div>
+</body>
+</html>

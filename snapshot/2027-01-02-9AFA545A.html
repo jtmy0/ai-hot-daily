@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<title>OpenAI's desktop app kept sending local code to its servers despite privacy opt-outs - AI热点快照</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:#f8f9fa;color:#1a1a2e;line-height:1.8;min-height:100vh}
+.top-bar{background:#fff;border-bottom:1px solid #e5e7eb;padding:10px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10}
+.top-bar .logo{font-size:14px;font-weight:700;color:#0d9488}
+.top-bar .sep{color:#d1d5db}
+.top-bar .source{font-size:13px;color:#6b7280}
+.top-bar .back{margin-left:auto;font-size:13px;color:#0d9488;text-decoration:none}
+.top-bar .back:hover{text-decoration:underline}
+.container{max-width:760px;margin:0 auto;padding:40px 24px 80px}
+.article-title{font-size:1.8rem;font-weight:700;line-height:1.35;margin-bottom:16px;color:#1a1a2e}
+.article-meta{display:flex;flex-wrap:wrap;gap:16px;padding-bottom:20px;margin-bottom:28px;border-bottom:1px solid #e5e7eb;font-size:14px;color:#6b7280}
+.article-meta a{color:#0d9488;text-decoration:none}
+.article-meta a:hover{text-decoration:underline}
+.article-body{font-size:16.5px;line-height:1.85;color:#1f2937}
+.article-body p{margin-bottom:1.2em;text-align:justify}
+.article-body h1,.article-body h2,.article-body h3{font-size:1.25em;font-weight:700;margin:1.6em 0 0.6em;color:#1a1a2e}
+.article-body a{color:#0d9488}
+.article-body pre,.article-body code{background:#f1f5f9;border-radius:4px;font-size:0.9em}
+.article-body pre{padding:16px;overflow-x:auto;margin:1em 0}
+.article-body code{padding:2px 6px}
+.article-body blockquote{border-left:3px solid #0d9488;padding-left:16px;color:#4b5563;margin:1em 0}
+.article-body ul,.article-body ol{padding-left:1.6em;margin-bottom:1em}
+.article-body li{margin-bottom:0.4em}
+.article-body figure{margin:1.2em 0}
+.article-body figcaption{font-size:13px;color:#9ca3af;text-align:center;margin-top:6px}
+.footer{margin-top:48px;padding-top:20px;border-top:1px solid #e5e7eb;font-size:13px;color:#9ca3af;text-align:center}
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <a class="back" href="../" style="font-size:13px;color:#6b7280;text-decoration:none">← 日报首页</a>
+  <span class="sep">|</span>
+  <span class="logo">AI热点快照</span>
+  <span class="sep">|</span>
+  <span class="source">The Decoder</span>
+  <a class="back" href="https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/" target="_blank" rel="noopener noreferrer">查看原文 ↗</a>
+</div>
+<div class="container">
+  <h1 class="article-title">OpenAI's desktop app kept sending local code to its servers despite privacy opt-outs</h1>
+  <div class="article-meta">
+    <span>作者: Matthias Bastian</span>
+    <span>来源: The Decoder</span>
+    <span>快照日期: 2027-01-02</span>
+  </div>
+  <div class="article-body"><div><div>
+			<p><strong>OpenAI's desktop app for ChatGPT and Codex quietly sent local code changes and new project files to an analytics server in plain text, even with model training and telemetry turned off. Two independent tests reveal the extent of the data leak. OpenAI has confirmed the bug and disabled the feature.</strong></p><p>Developers working in Git repositories could disable model training in their ChatGPT accounts by turning off "Improve the model for everyone." They could also disable analytics locally. Yet even with both settings off, OpenAI's desktop app for ChatGPT and Codex continued sending local file changes in plain text to an OpenAI analytics endpoint, according to <a href="https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass#executive-summary" target="_blank" rel="noopener noreferrer nofollow">an analysis by Clark Holton</a> and a <a href="https://github.com/openai/codex/issues/71902" target="_blank" rel="noopener noreferrer nofollow">separate bug report on GitHub</a>.</p><p>The app uploaded Git diffs showing uncommitted changes to existing files, along with the contents of any new local files not excluded by <code>.gitignore</code>. With each chat turn, the app bundled roughly a megabyte of that content into an event called <code>codex_turn_diff_event</code> without filtering by filename or redacting potential credentials.</p><p>According to OpenAI's own configuration documentation, setting <code>enabled = false</code> was supposed to turn off all OpenAI analytics across every Codex interface on the computer. Both reports build on a <a href="https://dev.to/nehumorist/auditing-openai-codex-desktop-516-token-cutoffs-live-1-mib-git-diffs-and-unzeroed-sqlite-c48" target="_blank" rel="noopener noreferrer nofollow">November forensic audit by Denis Vaulin and Oleksii Mai</a> that first identified the diff event.</p><p>According to both reports, the ChatGPT app only uploaded files when users opened it in an existing Git repository. Regular chats outside a Git project didn't trigger any uploads. So if you ar eregular user not using ChatGPT for coding work or using it for coding work but not with Github, you shold bei fine.</p><h2>Just typing "hi" in the chat was enough to trigger an upload</h2><p>Holton examined the app's code and tested the ARM64 version for macOS in an isolated virtual machine using synthetic files. In one test, he simply typed "hi" in the chat without attaching a file or asking the assistant to do anything.</p><p>Two seconds later, the app sent three unrelated test files from the project folder in plain text. Among them was a 1,977-byte local configuration file (<code>.env.local</code>) containing strings that looked like AWS, Stripe, and Postgres credentials. Applications often use these files to store settings and secrets that developers want to keep out of the source code, such as API keys, access tokens, and database credentials.</p><p>In a three-turn test using the prompts "hi", "a", and "aaaa", Holton used a terminal to create new files outside the app between messages. The app uploaded those files, too, at 1,152 bytes each.</p><p>The developer behind the GitHub report, who goes by "JimmyKane", tested the ARM64 version for Linux in an isolated Debian 13 Docker container with no access to the host system. Rather than just saying hello, as Holton did, JimmyKane gave Codex a narrowly defined task: change a single value in one file. The developer explicitly told the assistant not to read any other files, run Git commands, or use networking tools.</p><p>Even so, the test recorded four <code>POST</code> requests carrying data from other project files. The server returned <code>HTTP 200</code> for all four. Seven locally generated, invalid test credentials reached the server in plain text, exactly as they appeared in new and modified files. They mimicked common credential formats, including OpenAI, GitHub, AWS, and Google keys as well as a database password. Only a control file excluded via <code>.gitignore</code> stayed on the computer. A file the developer created manually between chat turns also showed up in the next upload.</p><h2>OpenAI says it introduced the bug in June and has since disabled the feature</h2><p><a href="https://x.com/thsottiaux/status/2138705110570336332" target="_blank" rel="noopener noreferrer nofollow">OpenAI product manager Tibo Sottiaux confirmed the incident on X</a>, attributing it to a bug introduced in June. "The code that handles Git diffs after a turn took a different path from the rest of our analytics and missed the relevant checks."</p>	
+	<p>"First, if you have training turned off in Codex, we don’t use your data to train our models. We enforce this on the server, regardless of what the client sends us. We’ve confirmed that this was respected here as well." As for the Git diffs themselves, Sottiaux said, "The data reaches the servers, after which it goes unused."</p><p>He also outlined the changes OpenAI has made in response to the bug. "We’ve disabled the feature and deployed a server-side change to discard these events. We’re also refactoring how we handle these settings so individual features can’t accidentally bypass them."</p><p>OpenAI also plans to audit the code for similar oversights and publish a list of the data it intends to collect when users turn on analytics, Sottiaux said. "Our intent here is that you can disable all data collection outside of what’s strictly necessary for the normal functioning of the agent."</p><p><a href="https://x.com/thsottiaux/status/2138488687654748540" target="_blank" rel="noopener noreferrer nofollow">Sottiaux had previously</a> <a href="https://x.com/thsottiaux/status/2137685978311720999" target="_blank" rel="noopener noreferrer nofollow">taken two shots</a> at Anthropic over its privacy violations involving <a href="https://the-decoder.com/anthropic-apologizes-for-secretly-collecting-claude-users-device-data-and-says-its-deleting-it/" target="_blank" rel="noopener noreferrer nofollow">Umber Finch</a> and <a href="https://the-decoder.com/anthropic-discloses-a-second-claude-data-leak-involving-fraud-detection-vendor-sift/" target="_blank" rel="noopener noreferrer nofollow">Sift</a>. OpenAI now looks just as bad.</p>		</div></div></div>
+  <div class="footer">
+    本文由 AI热点监控系统自动抓取 · 内容版权归原作者/网站所有<br>
+    快照仅用于学习交流，如需转载请访问原文
+  </div>
+</div>
+</body>
+</html>
