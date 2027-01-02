@@ -91,7 +91,7 @@ body { background: var(--bg-outer); font-family: var(--font-body); min-height: 1
       <a class="back-link" href="./">← 归档首页</a>
       <h1>AI 热点日报</h1>
       <div class="subtitle">
-        <span class="date">2027年1月2日，星期六 · 道法术器解读</span>
+        <span class="date">2027年1月2日，星期六· 含新增 · 道法术器解读</span>
         <div class="controls">
           <button id="expandAll">展开全部</button>
           <button id="collapseAll">收起全部</button>
@@ -99,198 +99,207 @@ body { background: var(--bg-outer); font-family: var(--font-body); min-height: 1
       </div>
     </div>
     <div class="entries" id="entries">
-      <div class="entry" data-cat="ai" style="animation-delay: 0.1s;">
+      <div class="entry" data-cat="sec" style="animation-delay: 0.1s;">
         <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-1);"></div>
+          <div class="bullet" style="background: var(--tab-3);"></div>
           <div class="info">
-            <h3>后台任务编排成AI基建</h3>
-            <div class="meta">GitHub Trending · 🔥 65 · 11小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> LLM竞争转向工具循环</h3>
+            <div class="meta">Hacker News · 🔥 63 · 11小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI 应用正从单次推理转向长时程、可恢复的<strong>持久化工作流</strong>，编排引擎成为智能体落地的底层基础设施。<strong>法</strong>：把任务拆成可重试、可观测的持久化步骤，用状态机替代一次性脚本，适用于所有需要容错的自动化场景。<strong>术</strong>：1. 将 Agent 调用封装为带幂等键的持久化步骤；2. 配置失败重试与断点续跑，避免长任务中断重来；3. 接入事件队列做并发限流与可观测追踪。<strong>器</strong>：Hatchet、Temporal、Redis 队列、OpenTelemetry。</p>
-<a class="source-link" href="https://github.com/hatchet-dev/hatchet" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：大模型能力差距收窄后，竞争重心从模型本身转向<strong>工具调用与循环执行</strong>，智能体从演示走向可交付的生产力。<strong>法</strong>：把模型当作调度器而非答案生成器，用<strong>工具循环</strong>把任务拆成可验证步骤，失败即重试，适用于所有自动化场景。<strong>术</strong>：1. 为每个任务定义工具清单与成功判据；2. 设置最大循环次数与失败回退；3. 记录每轮调用日志用于归因。<strong>器</strong>：函数调用接口、ReAct 类循环框架、LangGraph、OpenAI/Anthropic 工具调用 API。</p>
+<a class="source-link" href="https://simonwillison.net/2027/Jan/1/2026-in-llms/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.18s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>本地训练推理工具链崛起</h3>
-            <div class="meta">GitHub Trending · 🔥 60 · 11小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> 智能体知识基建成新入口</h3>
+            <div class="meta">GitHub Trending · 🔥 87 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：模型能力下沉到端侧，<strong>本地运行与微调</strong>从极客玩法变成数据合规与成本控制的刚需路径。<strong>法</strong>：用统一工具链覆盖量化、格式转换与微调，把模型部署成本压到最低，适用于对隐私敏感或算力受限的场景。<strong>术</strong>：1. 先用 GGUF/MLX 量化版本验证本地推理效果；2. 用 LoRA 在小样本上微调，对比基线再决定是否全量训练；3. 建立显存与吞吐基准表，按硬件选模型规格。<strong>器</strong>：Unsloth、llama.cpp、MLX、Hugging Face Hub。</p>
-<a class="source-link" href="https://github.com/sponsors/unslothai" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：智能体的瓶颈不在推理而在<strong>外部知识获取</strong>，抓取与结构化能力正成为智能体基础设施的必争入口。<strong>法</strong>：把非结构化网页转为<strong>可检索、可引用</strong>的结构化数据，再喂给智能体，适用于所有依赖实时信息的应用。<strong>术</strong>：1. 用抓取工具批量获取目标站点并转 Markdown；2. 建立增量更新与去重机制；3. 为返回结果附来源链接以便核验。<strong>器</strong>：Firecrawl、Playwright、向量数据库、RAG 检索管线。</p>
+<a class="source-link" href="https://github.com/firecrawl/firecrawl" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.26s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>开源语音智能体栈成型</h3>
-            <div class="meta">GitHub Trending · 🔥 59 · 11小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> 本地训练推理走向平民化</h3>
+            <div class="meta">GitHub Trending · 🔥 65 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：语音交互正从单点 ASR/TTS 拼接走向<strong>端到端开源语音智能体</strong>，实时性与可控性成为差异化关键。<strong>法</strong>：用模块化开源组件搭建可替换的语音链路，先跑通延迟指标再优化模型质量，适用于客服、陪伴等实时对话场景。<strong>术</strong>：1. 串联 VAD、ASR、LLM、TTS 四段并测量端到端延迟；2. 用流式输出与打断机制降低感知等待；3. 保留各模块替换接口，便于按场景换模型。<strong>器</strong>：Hugging Face speech-to-speech、Whisper、Kokoro TTS、WebRTC。</p>
-<a class="source-link" href="https://github.com/huggingface/speech-to-speech" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：算力成本与数据合规压力推动<strong>本地化推理与微调</strong>常态化，模型能力从云端集中转向端侧分布。<strong>法</strong>：用<strong>量化加轻量微调</strong>在消费级硬件上跑通闭环，先验证效果再决定是否上云，适用于数据敏感与成本受限场景。<strong>术</strong>：1. 选 GGUF/MLX 量化版本做本地推理基线；2. 用 LoRA 在小样本上微调并对比基线；3. 记录显存占用与吞吐，评估迁移成本。<strong>器</strong>：Unsloth、GGUF、MLX、Qwen/DeepSeek/Gemma 系列模型。</p>
+<a class="source-link" href="https://github.com/sponsors/unslothai" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.33999999999999997s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>模型对齐让位于商业默认</h3>
-            <div class="meta">Hacker News · 🔥 62 · 10小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> 后台任务编排引擎成AI基础设施</h3>
+            <div class="meta">GitHub Trending · 🔥 63 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：模型行为正从“能力上限”转向“商业默认值”，用户追踪的松紧取决于厂商收入结构而非技术能力，<strong>对齐目标与商业目标的分歧会长期存在</strong>。
-<strong>法</strong>：把模型当作可配置的策略层而非固定产品，用<strong>可审计的默认值</strong>替代对厂商承诺的信任，任何依赖模型行为的系统都应保留替换与回退路径。
-<strong>术</strong>：在提示词与系统层显式声明隐私约束并做回归测试；对输出做埋点与遥测差异比对，识别版本升级后的行为漂移；关键链路保留本地或自托管模型作为降级方案。
-<strong>器</strong>：Claude 系列模型、系统提示词模板、自建评测集、本地推理框架（llama.cpp、vLLM）。</p>
-<a class="source-link" href="https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI应用正从单次对话转向长时运行的多步骤任务，<strong>可靠执行与状态持久化</strong>成为比模型能力更稀缺的基础设施层。<strong>法</strong>：把不确定的模型调用封装进可重试、可恢复的确定性工作流，用工程手段隔离AI的不稳定性，适用于所有Agent类产品。<strong>术</strong>：1. 将Agent的每个工具调用拆为独立可重试步骤并落盘状态；2. 为长任务设置幂等键与超时回滚；3. 用事件日志做故障重放而非全量重跑。<strong>器</strong>：Hatchet、Temporal、Airflow、Redis队列、PostgreSQL。</p>
+<a class="source-link" href="https://github.com/hatchet-dev/hatchet" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
-      <div class="entry" data-cat="ai" style="animation-delay: 0.42000000000000004s;">
+      <div class="entry" data-cat="dev" style="animation-delay: 0.42000000000000004s;">
         <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-1);"></div>
+          <div class="bullet" style="background: var(--tab-2);"></div>
           <div class="info">
-            <h3>18KiB语音检测的极致压缩</h3>
-            <div class="meta">Hacker News · 🔥 57 · 6小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> 从提示词工程转向程序化编排</h3>
+            <div class="meta">GitHub Trending · 🔥 52 · 20小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：边缘智能的竞争焦点正从“模型多大”转向“<strong>每字节能换多少能力</strong>”，在算力与带宽受限的设备上，极致压缩的专用算法比通用大模型更具长期价值。
-<strong>法</strong>：用<strong>约束驱动设计</strong>替代规模驱动设计，先锁定内存、功耗与延迟预算，再倒推算法与数据结构，适用于所有嵌入式与端侧场景。
-<strong>术</strong>：用定点运算与查表替代浮点与神经网络推理；把特征提取与判决逻辑合并为单一状态机；以 18KiB 级体积做基准，逐字节审计栈与静态内存占用。
-<strong>器</strong>：C 语言、定点 DSP 指令、静态内存分析工具、嵌入式交叉编译链。</p>
-<a class="source-link" href="https://arxiv.org/abs/2612.49265" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：提示词调优是手工且不可复现的，<strong>模型能力提升会持续压缩提示技巧的价值</strong>，长期趋势是把LLM调用当作可编译、可评估的程序模块。<strong>法</strong>：用声明式签名定义输入输出契约，让优化器自动搜索提示与示例，把调参从人工试错转为可度量的编译过程，适用于任何需要稳定输出的LLM流水线。<strong>术</strong>：1. 先定义任务签名与评估集，再写提示；2. 用少量标注样本驱动自动优化；3. 将优化后的模块固化进版本控制并回归测试。<strong>器</strong>：DSPy、LangChain、OpenAI/Anthropic API、pytest评估框架。</p>
+<a class="source-link" href="https://github.com/stanfordnlp/dspy" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="sec" style="animation-delay: 0.5s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-3);"></div>
           <div class="info">
-            <h3>内核可选：驱动迁入用户空间</h3>
-            <div class="meta">Hacker News · 🔥 53 · 10小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> 开源权重模型规模竞赛再升级</h3>
+            <div class="meta">Hacker News · 🔥 100 · 昨天</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：系统架构正从“内核垄断硬件”走向“<strong>内核最小化、驱动用户态化</strong>”，稳定性与安全边界由隔离而非特权集中来保障，这一趋势在微内核与容器化路径上持续强化。
-<strong>法</strong>：用<strong>故障隔离换取可维护性</strong>，把高风险组件移出特权域，以进程级重启替代整机崩溃，适用于任何高可用系统的模块划分。
-<strong>术</strong>：将 Wi-Fi 驱动拆为独立用户态进程并通过 IPC 与内核通信；为驱动进程配置最小权限与资源配额；建立驱动崩溃后的自动重启与状态恢复流程。
-<strong>器</strong>：Linux 用户态驱动框架、VFIO、IPC 机制（Unix socket、共享内存）、systemd 进程管理。</p>
-<a class="source-link" href="https://media.ccc.de/v/40c3-2663-the-kernel-is-optional-running-wi-fi-drivers-in-userspace" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：<strong>开放权重模型正以参数规模追赶闭源前沿</strong>，模型能力逐渐商品化，竞争焦点从训练转向推理成本、部署自主权与数据主权。<strong>法</strong>：在开源权重与闭源API之间做分层路由，用开源模型承接高频、敏感、可批处理的任务，闭源模型只保留给最难的长尾请求，适用于所有成本敏感型AI产品。<strong>术</strong>：1. 按任务难度与数据敏感度划分路由规则；2. 测算自托管推理的单位token成本与延迟；3. 保留可切换的模型抽象层避免供应商锁定。<strong>器</strong>：River-1-Base、vLLM、SGLang、Hugging Face、量化推理框架。</p>
+<a class="source-link" href="https://river.ai/river-1-base" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.58s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>Agent知识基建成新入口</h3>
-            <div class="meta">GitHub Trending · 🔥 93 · 11小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> AI锁定风险催生可替换架构</h3>
+            <div class="meta">Hacker News · 🔥 76 · 22小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：Agent 能力上限正从模型本身转向外部知识供给，<strong>数据接入层</strong>成为新的基础设施入口。<strong>法</strong>：把非结构化网页与文档转成可检索、可调用的结构化上下文，用统一接口屏蔽数据源差异，让上层 Agent 只关心调用而不关心采集。<strong>术</strong>：先用爬取加清洗管线把目标站点转成 Markdown 或 JSON；再接入向量库与检索层做召回；最后用缓存与增量更新控制成本与时效。<strong>器</strong>：Firecrawl、向量数据库、RAG 框架、无头浏览器。</p>
-<a class="source-link" href="https://github.com/firecrawl/firecrawl" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：模型能力趋同后，竞争焦点从“选哪个模型”转向“能否随时换模型”，<strong>供应商锁定</strong>成为企业级AI落地的核心成本项。<strong>法</strong>：把模型调用抽象为可替换的接口层，用统一网关隔离业务与具体供应商，使切换成本接近零。<strong>术</strong>：1. 所有模型调用走自建代理层，记录请求与响应；2. 用提示词与评测集做跨模型回归测试；3. 关键路径保留至少两家供应商的可用配置。<strong>器</strong>：LiteLLM、OpenRouter、LangChain、自建API网关、本地模型（Ollama/vLLM）。</p>
+<a class="source-link" href="https://news.ycombinator.com/item?id=51147014" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.66s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>AI渗透测试走向自动化</h3>
-            <div class="meta">GitHub Trending · 🔥 71 · 11小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> 模型默认行为需独立审计</h3>
+            <div class="meta">Hacker News · 🔥 64 · 19小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：安全测试正从人工经验驱动转向<strong>代码理解加自动验证</strong>，渗透测试的边际成本被显著压低。<strong>法</strong>：以源码静态分析定位攻击面，再由 Agent 生成并执行验证用例，形成发现、验证、复现的闭环，替代纯黑盒扫描。<strong>术</strong>：先接入代码仓库做依赖与入口点识别；再按 OWASP 类别生成针对性测试用例；最后输出可复现的漏洞报告并接入 CI 做回归。<strong>器</strong>：Shannon、SAST 工具、API 测试框架、CI/CD 流水线。</p>
-<a class="source-link" href="https://github.com/KeygraphHQ/shannon" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：模型厂商的商业目标与用户隐私诉求天然存在张力，<strong>默认行为</strong>会随版本迭代漂移，不能依赖厂商自律。<strong>法</strong>：把第三方模型的输出与行为当作不可信输入，建立独立的观测与审计层，用数据而非承诺判断风险。<strong>术</strong>：1. 对同一提示词做版本对比测试，记录行为差异；2. 在代理层抓取请求体，检查是否夹带追踪字段；3. 敏感场景改用本地模型或关闭遥测的部署方式。<strong>器</strong>：mitmproxy、自建LLM代理、本地部署（vLLM/Ollama）、版本对比评测脚本。</p>
+<a class="source-link" href="https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.74s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>Agent技能评测进入标准化</h3>
-            <div class="meta">GitHub Trending · 🔥 58 · 11小时前</div>
+            <h3><span class="badge-icon"> 🔄</span> 极小体积端侧推理回归工程</h3>
+            <div class="meta">Hacker News · 🔥 61 · 15小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：Agent 生态竞争焦点从功能数量转向<strong>质量与安全治理</strong>，技能与插件的准入评估正在标准化。<strong>法</strong>：用分层质量门禁把技能评测拆成功能、安全、合规多档，先过基础门槛再逐级放行，避免低质插件污染生态。<strong>术</strong>：先定义技能清单与评分维度；再对插件做权限与数据访问的安全扫描；最后用自动化评测集做回归并设置发布阈值。<strong>器</strong>：SkillEvaluator、静态扫描工具、沙箱环境、评测基准集。</p>
-<a class="source-link" href="https://github.com/NVIDIA/SkillEvaluator" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI能力正从云端集中走向<strong>端侧下沉</strong>，18 KiB的语音检测说明大量任务无需大模型，<strong>资源约束</strong>反而催生更高效的工程方案。<strong>法</strong>：先判断任务是否真需要生成式模型，能用确定性算法解决的就不引入模型，把体积、延迟、成本作为架构选型的一等约束。<strong>术</strong>：1. 拆解任务，区分检测/分类与生成两类需求；2. 对检测类任务优先尝试信号处理与轻量模型；3. 在目标硬件上实测体积与延迟后再决定是否上云。<strong>器</strong>：C语言轻量实现、嵌入式DSP、TinyML工具链、WebAssembly端侧部署。</p>
+<a class="source-link" href="https://arxiv.org/abs/2612.49265" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
-      <div class="entry" data-cat="ai" style="animation-delay: 0.82s;">
+      <div class="entry" data-cat="sec" style="animation-delay: 0.82s;">
         <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-1);"></div>
+          <div class="bullet" style="background: var(--tab-3);"></div>
           <div class="info">
-            <h3>运维工具走向AI一体化</h3>
-            <div class="meta">GitHub Trending · 🔥 56 · 11小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> Grok条款索取作品永久授权</h3>
+            <div class="meta">Hacker News · 🔥 59 · 14小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：运维工具正从单点功能走向<strong>多协议聚合与AI助手内嵌</strong>，桌面端原生应用重新获得竞争力，因为远程操作对延迟和本地权限的敏感度高于云端。<strong>法</strong>：把高频分散的工作流收敛到单一入口，用AI降低操作门槛，再以本地原生体验建立切换成本，适用于所有工具型产品。<strong>术</strong>：优先整合SSH、端口转发、VNC/RDP等高频协议；将AI助手定位为命令生成与故障诊断入口而非聊天窗口；用MCP对接外部模型保持可替换。<strong>器</strong>：motty、Go桌面框架、MCP协议、SSH/SFTP客户端。</p>
-<a class="source-link" href="https://github.com/t8y2/motty" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI训练数据的授权边界正从模糊走向显性，平台以服务条款一次性获取永久、不可撤销的使用权，本质是把数据成本转嫁给用户。<strong>法</strong>：用格式条款锁定数据资产，再以模型能力反哺产品，适用于所有依赖用户内容训练的平台。<strong>术</strong>：逐条比对服务条款中的授权范围与期限；对可商用作品保留原始版本与时间戳；评估迁移成本后再决定是否继续使用。<strong>器</strong>：Grok、X平台条款存档工具、Wayback Machine、版权登记与时间戳服务。</p>
+<a class="source-link" href="https://spacexsi.com/legal/terms-of-service" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="sec" style="animation-delay: 0.9s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-3);"></div>
           <div class="info">
-            <h3>开源权重模型逼近闭源</h3>
-            <div class="meta">Hacker News · 🔥 100 · 昨天</div>
+            <h3><span class="badge-icon"> 🔄</span> Wi-Fi驱动移入用户态</h3>
+            <div class="meta">Hacker News · 🔥 54 · 19小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：<strong>开源权重模型</strong>的参数量级持续上探，模型能力正从少数厂商的稀缺资源变为可获取的基础设施，竞争重心转向推理成本与部署工程。<strong>法</strong>：以开放权重换取生态采用和反馈数据，用规模参数建立能力基线，再通过托管服务和工具链变现，是平台型技术扩散的通用路径。<strong>术</strong>：评估2.66T参数模型的显存与量化部署成本；对比同规模闭源API的单位token价格；优先在可替换架构中接入，避免绑定单一推理栈。<strong>器</strong>：River-1-Base、vLLM、量化推理框架、开源权重托管平台。</p>
-<a class="source-link" href="https://river.ai/river-1-base" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：内核职责正在收缩，把高风险驱动移出内核是长期趋势，故障隔离与可替换性优先于性能极致。<strong>法</strong>：用用户态进程承载不稳定模块，通过进程边界换取崩溃隔离与快速迭代，适用于所有高故障率组件。<strong>术</strong>：梳理驱动与内核的接口边界；用IPC替代直接调用并测量延迟开销；在用户态实现崩溃重启与版本回滚。<strong>器</strong>：Linux内核、用户态驱动框架、virtio、eBPF、QEMU。</p>
+<a class="source-link" href="https://media.ccc.de/v/40c3-2663-the-kernel-is-optional-running-wi-fi-drivers-in-userspace" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
       <div class="entry" data-cat="ai" style="animation-delay: 0.98s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-1);"></div>
           <div class="info">
-            <h3>AI锁定的规避工具链</h3>
-            <div class="meta">Hacker News · 🔥 65 · 13小时前</div>
+            <h3><span class="badge-icon"> 🆕</span> Anthropic对未成年人设硬门槛</h3>
+            <div class="meta">36kr · 🔥 96 · 11小时前</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI应用层正在形成新的<strong>供应商锁定</strong>，模型、提示词和调用链的迁移成本成为企业采购的核心约束，可替换性本身正在变成产品竞争力。<strong>法</strong>：在架构层抽象模型调用，把提示词、评测集和业务逻辑与具体厂商解耦，用统一网关承接多模型路由，适用于所有依赖外部AI能力的系统。<strong>术</strong>：建立统一模型网关并保留多供应商密钥；将提示词与评测数据版本化独立存储；定期做跨模型回归测试验证切换可行性。<strong>器</strong>：LiteLLM、OpenRouter、LangChain/LlamaIndex抽象层、自建评测集。</p>
-<a class="source-link" href="https://news.ycombinator.com/item?id=51147014" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI监管正从原则倡导落到可执行的年龄与身份门槛，合规成本成为模型厂商的固定支出。<strong>法</strong>：以年龄验证前置替代事后审查，用准入限制换取法律风险可控，适用于所有面向公众的生成式服务。<strong>术</strong>：接入可靠的年龄验证与身份核验；对存量账户做分批复核并保留申诉通道；把限制条款写入注册流程与隐私政策。<strong>器</strong>：Claude、年龄验证服务商、KYC身份核验接口、合规审计日志系统。</p>
+<a class="source-link" href="https://www.36kr.com/p/4138259945448967" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
-      <div class="entry" data-cat="ai" style="animation-delay: 1.06s;">
-        <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-1);"></div>
-          <div class="info">
-            <h3>隐私开关失效暴露AI信任缺口</h3>
-            <div class="meta">The Decoder：AI News（RSS） · 🔥 100 · 18小时前</div>
-          </div>
-          <div class="expand-icon">▼</div>
-        </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：AI工具的数据边界正从用户授权转向厂商自律，隐私开关的失效说明<strong>信任成本</strong>正在成为产品竞争力的核心变量。<strong>法</strong>：任何涉及本地数据的AI产品，都需把数据流向做成可审计的默认项，而非可选项，用透明换取长期留存。<strong>术</strong>：1. 对已部署的AI桌面端做一次网络抓包，确认关闭隐私选项后无明文外传；2. 在合同与合规文档中要求厂商提供数据流向说明；3. 敏感代码库改用本地模型或隔离环境处理。<strong>器</strong>：Wireshark、Little Snitch、本地部署的开源模型、企业级DLP工具。</p>
-<a class="source-link" href="https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
-      </div>
-      <div class="entry" data-cat="sec" style="animation-delay: 1.1400000000000001s;">
-        <div class="entry-head">
-          <div class="bullet" style="background: var(--tab-3);"></div>
-          <div class="info">
-            <h3>TRELLIS.3指向3D生成基础设施化</h3>
-            <div class="meta">Hacker News · 🔥 82 · 10小时前</div>
-          </div>
-          <div class="expand-icon">▼</div>
-        </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：3D内容生成正从单点模型竞赛走向<strong>基础设施化</strong>，开源项目持续压低资产生产成本，长期看3D管线会像图像生成一样被标准化。<strong>法</strong>：在生成能力快速商品化的阶段，价值重心从模型本身转移到<strong>工作流集成</strong>与资产质量控制，谁掌握管线谁掌握定价权。<strong>术</strong>：1. 用TRELLIS.3跑一批自有素材，评估网格质量与拓扑可用性；2. 将输出接入现有DCC管线做自动化重拓扑与UV处理；3. 记录失败样本，判断是否需微调或混合方案。<strong>器</strong>：TRELLIS.3、Blender、Houdini、Meshy、Tripo。</p>
-<a class="source-link" href="https://microsoft.github.io/TRELLIS.3/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
-      </div>
-      <div class="entry" data-cat="dev" style="animation-delay: 1.2200000000000002s;">
+      <div class="entry" data-cat="dev" style="animation-delay: 1.06s;">
         <div class="entry-head">
           <div class="bullet" style="background: var(--tab-2);"></div>
           <div class="info">
-            <h3>闭源旗舰与开源同日对撞</h3>
+            <h3><span class="badge-icon"> 🔄</span> 闭源巨头与开源叛将同日对垒</h3>
             <div class="meta">Simon Willison 博客 · 🔥 100 · 昨天</div>
           </div>
           <div class="expand-icon">▼</div>
         </div>
-        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：头部闭源模型与开源模型同日发布，说明模型能力差距在收窄，<strong>开源追赶周期</strong>持续缩短，竞争焦点转向分发渠道与生态绑定。<strong>法</strong>：模型选型不应押注单一供应商，而应建立<strong>可替换的多模型抽象层</strong>，把切换成本压到最低，用组合策略对冲发布节奏。<strong>术</strong>：1. 为新模型建立统一评测集，覆盖自有业务场景而非公开榜单；2. 在网关层做模型路由，按任务类型分配闭源与开源；3. 对开源权重做本地部署验证，测算推理成本与延迟。<strong>器</strong>：Grok 5、River-1-Base、LiteLLM、vLLM、OpenRouter。</p>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：前沿模型竞争已从单点技术突破转向<strong>组织与人才流动驱动的能力扩散</strong>，闭源巨头与出走团队同日发布，说明模型能力正被快速复制，护城河从参数规模转向分发与生态。
+<strong>法</strong>：用<strong>开源对冲闭源</strong>，以低成本模型抢占开发者心智，再通过托管服务与生态绑定变现，适用于所有被巨头垄断的技术赛道。
+<strong>术</strong>：
+- 在巨头发布窗口期同步推出可商用开源权重，借势获取曝光
+- 优先适配主流推理框架与本地部署，降低迁移门槛
+- 用基准测试对比锁定差异化场景，避免正面参数竞赛
+<strong>器</strong>：Grok 5、River-1-Base、Hugging Face、vLLM、Ollama。</p>
 <a class="source-link" href="https://simonwillison.net/2026/Dec/31/grok-5-river-1/" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+      <div class="entry" data-cat="ai" style="animation-delay: 1.1400000000000001s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-1);"></div>
+          <div class="info">
+            <h3><span class="badge-icon"> 🆕</span> 自然语言直出多模态内容引擎</h3>
+            <div class="meta">GitHub Trending · 🔥 83 · 20小时前</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：内容生产正从<strong>工具操作</strong>转向<strong>意图表达</strong>，AI 把视频、3D、游戏等异构产物的生成统一到单一文本入口，长期看创作门槛下降会重塑内容供给结构。
+<strong>法</strong>：以<strong>统一渲染抽象层</strong>封装多模态生成能力，让用户只描述目标而非操作管线，适用于所有多步骤专业软件。
+<strong>术</strong>：
+- 用 TypeScript 定义场景描述 DSL，把文本意图映射为可执行渲染指令
+- 先打通视频与动效两条高频链路，3D 与游戏作为扩展
+- 输出标准格式文件，保证与现有剪辑、引擎工具链兼容
+<strong>器</strong>：raea Render Anything Engine、TypeScript、Three.js、FFmpeg。</p>
+<a class="source-link" href="https://github.com/shinyobjectz/raea" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
+      </div>
+      <div class="entry" data-cat="ai" style="animation-delay: 1.2200000000000002s;">
+        <div class="entry-head">
+          <div class="bullet" style="background: var(--tab-1);"></div>
+          <div class="info">
+            <h3><span class="badge-icon"> 🔄</span> AI Agent 技能评测与安全闸门</h3>
+            <div class="meta">GitHub Trending · 🔥 76 · 20小时前</div>
+          </div>
+          <div class="expand-icon">▼</div>
+        </div>
+        <div class="detail-wrap"><div class="detail-inner"><p><strong>道</strong>：Agent 生态从<strong>能力竞赛</strong>进入<strong>治理竞赛</strong>，技能与插件数量膨胀后，质量与安全评估会成为基础设施，谁掌握评测标准谁掌握分发入口。
+<strong>法</strong>：用<strong>分层质量闸门</strong>把评测前置到技能上架环节，以安全扫描与能力分级替代事后人工审核，适用于所有开放插件市场。
+<strong>术</strong>：
+- 按基础可用性、安全性、任务成功率三层设卡，未过闸门不予发布
+- 对插件做静态权限扫描与沙箱行为检测，标记高危调用
+- 建立可复现的基准任务集，定期回归评分并公开排名
+<strong>器</strong>：NVIDIA SkillEvaluator、Agent 插件市场、沙箱执行环境、CI 流水线。</p>
+<a class="source-link" href="https://github.com/NVIDIA/SkillEvaluator" target="_blank" rel="noopener noreferrer nofollow">阅读原文 ↗</a></div></div>
       </div>
     </div>
     <div class="footer">
-      <span>Generated by AI Hot Monitor v2 · DeepSeek · 11:00:57</span>
+      <span>Generated by AI Hot Monitor v2 · DeepSeek · 20:01:11</span>
       <span class="badge">💡 点击条目展开深度解读</span>
     </div>
   </div>
